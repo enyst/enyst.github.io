@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe key rotation · PR #5758 — Engel Nyst</title>
+  <meta name="description" content="OpenHands PR #5758: support encryption-key rotation, preserve saved secrets when a key is missing, and initialize warm-pool stores with the right keys.">
+  <meta property="og:title" content="Rotate keys without losing saved secrets">
+  <meta property="og:description" content="The original data-loss bug, current and previous keys, guarded writes, and when persisted files are re-encrypted.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://enyst.github.io/arch/warm-pool-cipher-refresh.html">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../arch.css">
+  <style>
+    .shell { max-width: 1040px; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); max-width: 19ch; text-wrap: balance; margin-top: 26px; }
+    h2 { text-transform: none; letter-spacing: -.01em; margin-top: 36px; }
+    a { color: var(--teal); text-underline-offset: .2em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    ::selection { background: var(--accent); color: var(--bg); }
+    .intro { max-width: 69ch; font-size: 1.08rem; margin: 20px 0 12px; }
+    .meta { margin-bottom: 26px; }
+    .setup { padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width: none; }
+    .setup p { margin: 0; }
+    .keys { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 10px; font-size: .85rem; color: #b7b1a6; }
+    .key { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 26px; }
+    .lane { min-width: 0; }
+    .lane h2 { font-family: var(--sans); font-size: 1.12rem; margin: 0 0 16px; border: 0; padding: 0; }
+    .before h2, .before .outcome strong { color: #ef987f; }
+    .after h2, .after .outcome strong { color: var(--teal); }
+    .flow { list-style: none; padding: 0; margin: 0; }
+    .flow li { position: relative; padding: 13px 16px; margin: 0 0 28px; border: 1px solid #48453d; border-radius: var(--border-radius); background: var(--card); font-size: .93rem; line-height: 1.5; }
+    .flow li:not(:last-child)::after { content: ""; position: absolute; left: 50%; top: calc(100% + 1px); width: 1px; height: 20px; background: #8a847a; }
+    .flow li:not(:last-child)::before { content: ""; position: absolute; left: calc(50% - 3px); top: calc(100% + 16px); width: 7px; height: 7px; border-right: 1px solid #8a847a; border-bottom: 1px solid #8a847a; transform: rotate(45deg); }
+    .flow li:last-child { margin-bottom: 0; }
+    .flow strong { display: block; }
+    .flow small { display: block; color: #b7b1a6; font-size: .84rem; margin-top: 3px; }
+    .flow .stale { border-color: #b96c58; }
+    .flow .refresh { border-color: var(--teal); }
+    .flow .outcome { background: transparent; }
+    code { overflow-wrap: anywhere; }
+    .flow code { border: 0; padding: 0; background: none; font-size: .9em; }
+    .note { color: #b7b1a6; font-size: .86rem; margin: 16px 0 0; }
+    .old-flow { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 22px; list-style: none; padding: 0; margin: 12px 0 4px; }
+    .old-flow li { position: relative; margin: 0; font-size: .9rem; color: #ef987f; }
+    .old-flow li + li::before { content: "→"; position: absolute; left: -20px; color: #b7b1a6; }
+    .old-flow strong { color: inherit; }
+    .migration { font-size: .9rem; }
+    .migration th { text-transform: none; font-family: var(--sans); font-size: .95em; letter-spacing: 0; }
+    .migration th:first-child { width: 30%; }
+    .warm-flow { color: var(--teal); font-weight: 700; }
+    .implementation { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+    pre.code { margin: 0; font-size: .76rem; padding: 16px; }
+    pre code { border: 0; padding: 0; background: none; font-size: inherit; }
+    .added { color: var(--teal); }
+    .implementation p { margin: 0 0 12px; }
+    .proof { margin: 30px 0 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .proof h2 { margin: 0 0 8px; border: 0; padding: 0; font-size: 1rem; }
+    .proof p { margin: 0; max-width: 72ch; }
+    footer { margin-top: 26px; border: 0; padding: 0; line-height: 1.9; }
+    @media (max-width: 700px) {
+      .shell { padding: 28px 20px 48px; }
+      .comparison, .implementation { grid-template-columns: 1fr; gap: 28px; }
+      h1 { max-width: 18ch; }
+      .old-flow { grid-template-columns: 1fr; }
+      .old-flow li + li::before { content: "↓"; position: static; display: block; margin: 4px 0; }
+    }
+  </style>
+</head>
+<body>
+<main class="shell">
+  <a class="back" href="../index.html#architecture-studies">← Architecture studies</a>
+  <header>
+    <h1>Rotate keys without losing saved secrets</h1>
+    <p class="intro">PR #5758 adds previous keys for decryption, moves saved values to the current key, and blocks destructive settings and secrets writes when no configured key can read the existing data.</p>
+    <p class="meta">OpenHands Agent Server · <a href="https://github.com/OpenHands/software-agent-sdk/pull/5758">PR #5758</a> · fixes <a href="https://github.com/OpenHands/software-agent-sdk/issues/5622">#5622</a> · 16 October 2026</p>
+  </header>
+
+  <section class="setup" aria-label="Original bug before this PR">
+    <p><strong>Before this PR: a key change could become permanent data loss.</strong></p>
+    <ol class="old-flow">
+      <li>Replace encryption key <strong>A</strong> with <strong>B</strong></li>
+      <li>Old secrets cannot decrypt; reads show them as unset</li>
+      <li>A later edit returns <strong>200</strong> and saves nulls over the ciphertext</li>
+    </ol>
+    <p class="note">After that overwrite, restoring A cannot recover the erased values.</p>
+  </section>
+
+  <section aria-labelledby="behavior-title">
+    <h2 id="behavior-title">After: two deliberate paths</h2>
+    <div class="comparison">
+      <div class="lane after">
+        <h2>Old key available · rotate</h2>
+        <ol class="flow">
+          <li><strong>Current key B + previous key A</strong><small>Try B first, then each previous key in order.</small></li>
+          <li class="refresh"><strong>Read the original values</strong><small>Old ciphertext stays usable through the shared cipher and secret serializers.</small></li>
+          <li class="outcome"><strong>Encrypt every new save with B</strong><small>Re-encryption moves readable old values onto the current key.</small></li>
+        </ol>
+      </div>
+      <div class="lane before">
+        <h2>Old key missing · preserve</h2>
+        <ol class="flow">
+          <li><strong>No configured key decrypts a value</strong><small>Ordinary reads still show the secret as unavailable.</small></li>
+          <li class="stale"><strong>Strict load before changing a store</strong><small>Settings and secrets updates stop if existing encrypted values cannot be read.</small></li>
+          <li class="outcome"><strong>Refuse the write; keep the file intact</strong><small>Settings PATCH: 409. Secret PUT/DELETE: 500. Restore or supply the missing key to recover.</small></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rotation-title">
+    <h2 id="rotation-title">Supply the old key, then restart</h2>
+    <div class="implementation">
+      <pre class="code" aria-label="Rotation configuration with illustrative placeholders"><code>OH_SECRET_KEY="&lt;new-key-B&gt;"
+OH_PREVIOUS_SECRET_KEYS='["&lt;old-key-A&gt;"]'</code></pre>
+      <p class="note">Previous keys are a JSON list; indexed variables such as <code>OH_PREVIOUS_SECRET_KEYS_0</code> also work. These placeholders illustrate the config.</p>
+    </div>
+    <table class="migration">
+      <caption class="note">When existing ciphertext moves to B</caption>
+      <thead><tr><th scope="col">When</th><th scope="col">Which files</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Startup / deferred init</th><td><code>settings.json</code> and <code>secrets.json</code>: rewrite only when stale tokens exist and all values decrypt, under a lock with atomic writes.</td></tr>
+        <tr><th scope="row">On the next save</th><td>Conversations, LLM profiles and provider connections.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Keep previous keys while older files still need them.</strong> This PR does not perform a full archive migration. Set <code>OH_SECRET_KEY</code> explicitly to separate encryption from session auth; otherwise rotating the first session key also rotates the cipher key.</p>
+  </section>
+
+  <section aria-labelledby="warm-title">
+    <h2 id="warm-title">Warm pools use the same rotation path</h2>
+    <p><code>POST /api/init</code> accepts <code>previous_secret_keys</code>. Changed config keys rebuild the cipher; startup-created stores must also be refreshed before services use them.</p>
+    <p class="warm-flow">Stop boot telemetry → reset cached stores → re-encrypt → start new consumers</p>
+    <p class="note">The cache reset preserves the files. This ordering fixes the follow-up bug where init returned 200 but stores still held the boot cipher.</p>
+  </section>
+
+  <aside class="proof" aria-labelledby="proof-title">
+    <h2 id="proof-title">Checked through the persistence lifecycle</h2>
+    <p>Tests cover previous-key reads, current-key writes, missing-key refusal, unchanged files on failure, and startup / init rotation. Live checks exercise both rotation and lost-key behavior; warm-pool checks also verify a restart with only the new key for settings and secrets. <a href="https://github.com/OpenHands/software-agent-sdk/pull/5758">PR and test details</a> · <a href="https://github.com/OpenHands/software-agent-sdk/blob/bdea6cd02039473754fca62a09d3bf9da34acdb2/.pr/live-verification.md">Warm-pool evidence</a>.</p>
+  </aside>
+
+  <footer>
+    Implementation at <a href="https://github.com/OpenHands/software-agent-sdk/commit/5012894096afccd56bca98710dc3e97f78ad851a">5012894</a> ·
+    <a href="https://github.com/OpenHands/software-agent-sdk/blob/5012894096afccd56bca98710dc3e97f78ad851a/openhands-sdk/openhands/sdk/utils/cipher.py">Cipher</a> ·
+    <a href="https://github.com/OpenHands/software-agent-sdk/blob/5012894096afccd56bca98710dc3e97f78ad851a/openhands-agent-server/openhands/agent_server/persistence/store.py">Store guards</a> ·
+    <a href="https://github.com/OpenHands/software-agent-sdk/blob/5012894096afccd56bca98710dc3e97f78ad851a/openhands-agent-server/openhands/agent_server/README.md#rotating-the-key">Rotation guide</a><br>
+    Related: <a href="openhands-deferred-init-runtime-boundary.html">Deferred-init runtime boundaries</a>
+  </footer>
+</main>
+</body>
+</html>

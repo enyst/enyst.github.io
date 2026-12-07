@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"smolpaws","llm":null,"date":"2026-10-19","role":"editor"},{"agent":"smolpaws","llm":null,"date":"2026-10-19","role":"editor"},{"agent":"claude-code","llm":null,"date":"2026-10-19","role":"editor"},{"agent":"smolpaws","llm":null,"date":"2026-10-20","role":"editor"},{"agent":"smolpaws","llm":null,"date":"2026-10-21","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-22","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-23","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-24","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-25","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-26","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-28","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-30","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-31","role":"editor"},{"agent":"codex","llm":null,"date":"2026-10-31","role":"editor"},{"agent":"codex","llm":null,"date":"2026-11-02","role":"editor"},{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-11-09","role":"editor"},{"agent":"smolpaws","llm":null,"date":"2026-11-11","role":"editor"},{"agent":"Claude Code","llm":"claude-fable-5-2","date":"2026-11-11","role":"editor"},{"agent":"codex","llm":null,"date":"2026-11-11","role":"editor"},{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-11-18","role":"editor"}]} -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -19,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="brand.css" />
+  <style>.card-still { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 14px; border-radius: 4px; border: 1px solid var(--border); }</style>
 </head>
 <body>
   <div class="shell">
@@ -26,7 +28,7 @@
     <p class="tagline">Code-grounded notes on how OpenHands, its SDK, and SmolPaws actually work — mechanism traces, architecture studies, and design decisions.</p>
 
     <nav class="links" aria-label="Sections">
-      <a href="#openhands-features">OpenHands features</a>
+      <a href="#verification">Self-Healing Codebase Project</a>
       <a href="#how-things-work">How things work</a>
       <a href="#channels">SmolPaws channels</a>
       <a href="#next-smolpaws">The next SmolPaws</a>
@@ -35,59 +37,67 @@
       <a href="#elsewhere">Elsewhere</a>
     </nav>
 
-    <!-- BEGIN OPENHANDS FEATURES -->
-    <section aria-labelledby="openhands-features">
-    <h2 id="openhands-features">OpenHands features</h2>
-    <p class="meta">The feature map, for humans: 743 behaviors in 27 families, with readable CLI scripts and real screenshots. Source snapshot: 9 October 2026.</p>
-    <div class="cards"><a class="card" href="openhands-features/index.html"><div class="card-title">Explore the OpenHands feature map</div><div class="card-desc">Choose a family or search a behavior ID. Follow the user entry point, the commands, and the expected result.</div><span class="card-tag tag-data">openhands-features · full index</span></a></div>
-    <h3 style="margin:24px 0 12px">Starting work</h3><div class="cards">
-      <a class="card" href="openhands-features/F01-first-run-and-sign-in.html"><div class="card-title">F01 · First run, onboarding and sign-in</div><div class="card-desc">22 behaviors · 26 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F02-app-shell.html"><div class="card-title">F02 · App shell, sidebar and command menu</div><div class="card-desc">26 behaviors · 26 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F03-home.html"><div class="card-title">F03 · Home and starting work</div><div class="card-desc">39 behaviors · 34 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F04-conversation-list.html"><div class="card-title">F04 · Conversation list and folders</div><div class="card-desc">40 behaviors · 40 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
+    <h2 id="verification">Self-Healing Codebase Project</h2>
+    <div class="cards">
+      <a class="card" href="arch/agent-server-fleet.html">
+        <div class="card-title">The repair queue</div>
+        <div class="card-desc">126 Agent Server and SDK fix PRs, with current snapshot statuses. Read short summaries, filter by feature or status, and open each pull request.</div>
+        <span class="card-tag tag-report">PR summaries · 14 October 2026 snapshot</span>
+      </a>
+      <a class="card" href="verify/index.html">
+        <img class="card-still" src="experiments/self-healing-explainer/stills/frame-20s.png" alt="Frame from the Self-Healing explainer: a software factory at the speed of agents needs a safety net" width="1920" height="1080"/>
+        <div class="card-title">Self-Healing Codebase Project: the overview</div>
+        <div class="card-desc">The project’s verification and repair loop: map the behavior, reproduce a bug, prove a fix, and update the map. Start with the five-minute explainer, built from the ground up around one real bug, then explore the Agent Server, core SDK and OpenHands app work.</div>
+        <span class="card-tag tag-report">video + table of contents · 18 October 2026</span>
+      </a>
+      <a class="card" href="arch/verify-openhands.html">
+        <div class="card-title">Self-Healing OpenHands: the app</div>
+        <div class="card-desc">Agent Canvas has its own feature map and browser-driving CLI. See how agents use the real app, reproduce defects, and prove fixes with before/after evidence.</div>
+        <span class="card-tag tag-report">OpenHands app · approach &amp; evidence</span>
+      </a>
+      <a class="card" href="openhands-features/scenarios.html">
+        <div class="card-title">OpenHands feature map, for humans</div>
+        <div class="card-desc">778 behaviors across 28 families, written as named mini scripts: Given, Do, Expect. Find a scenario or bug, see missing prerequisites and known failures, and open the exact CLI recipe.</div>
+        <span class="card-tag tag-data">openhands-features · 16 October 2026 snapshot</span>
+      </a>
+      <a class="card" href="experiments/agent-server-feature-map-video/video.html">
+        <div class="card-title">The map that keeps itself honest</div>
+        <div class="card-desc">A short film about the verify-agent-server skill and the evidence-backed feature map it keeps tied to the running server.</div>
+        <span class="card-tag tag-report">film · Agent Server verification</span>
+      </a>
     </div>
-    <h3 style="margin:24px 0 12px">Conversation &amp; workspace</h3><div class="cards">
-      <a class="card" href="openhands-features/F05-composer.html"><div class="card-title">F05 · Composer, slash commands and plan mode</div><div class="card-desc">25 behaviors · 27 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F06-agent-activity.html"><div class="card-title">F06 · Agent activity: messages, events and lifecycle</div><div class="card-desc">35 behaviors · 28 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F07-conversation-page.html"><div class="card-title">F07 · Conversation page, header and management menu</div><div class="card-desc">25 behaviors · 26 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F08-workspace-files-and-changes.html"><div class="card-title">F08 · Workspace drawer: files and changes</div><div class="card-desc">33 behaviors · 31 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F27-workspace-tools.html"><div class="card-title">F27 · Workspace tools: terminal, browser, planner, tasks and usage</div><div class="card-desc">30 behaviors · 21 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-    </div>
-    <h3 style="margin:24px 0 12px">Settings &amp; configuration</h3><div class="cards">
-      <a class="card" href="openhands-features/F09-settings-shell.html"><div class="card-title">F09 · Settings shell and navigation</div><div class="card-desc">25 behaviors · 21 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F10-llm-profiles.html"><div class="card-title">F10 · LLM profiles</div><div class="card-desc">34 behaviors · 33 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F11-provider-connections.html"><div class="card-title">F11 · Provider connections</div><div class="card-desc">21 behaviors · 23 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F12-model-router.html"><div class="card-title">F12 · Model router (meta-LLM profiles)</div><div class="card-desc">25 behaviors · 23 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F13-agent-profiles.html"><div class="card-title">F13 · Agent profiles</div><div class="card-desc">20 behaviors · 21 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F14-secrets.html"><div class="card-title">F14 · Secrets</div><div class="card-desc">11 behaviors · 14 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F15-agent-behavior-settings.html"><div class="card-title">F15 · Condenser, agent context and verification settings</div><div class="card-desc">23 behaviors · 24 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F16-application-settings.html"><div class="card-title">F16 · Application settings</div><div class="card-desc">19 behaviors · 21 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-    </div>
-    <h3 style="margin:24px 0 12px">Customization</h3><div class="cards">
-      <a class="card" href="openhands-features/F17-mcp-servers.html"><div class="card-title">F17 · Customize hub and MCP servers</div><div class="card-desc">30 behaviors · 30 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F18-skills.html"><div class="card-title">F18 · Skills catalog</div><div class="card-desc">22 behaviors · 27 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F19-plugins.html"><div class="card-title">F19 · Plugins and plugin launch</div><div class="card-desc">25 behaviors · 27 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F20-canvas-apps.html"><div class="card-title">F20 · Canvas apps</div><div class="card-desc">24 behaviors · 26 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-    </div>
-    <h3 style="margin:24px 0 12px">Automations</h3><div class="cards">
-      <a class="card" href="openhands-features/F21-automations-dashboard.html"><div class="card-title">F21 · Automations dashboard and actions</div><div class="card-desc">34 behaviors · 34 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F22-automation-creation.html"><div class="card-title">F22 · Creating automations: templates, setup and import</div><div class="card-desc">29 behaviors · 29 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F23-automation-detail.html"><div class="card-title">F23 · Automation detail, runs and editing</div><div class="card-desc">39 behaviors · 29 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F24-git-sync.html"><div class="card-title">F24 · Automation Git Sync</div><div class="card-desc">26 behaviors · 26 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-    </div>
-    <h3 style="margin:24px 0 12px">Backends &amp; runtimes</h3><div class="cards">
-      <a class="card" href="openhands-features/F25-backends-and-cloud.html"><div class="card-title">F25 · Backends, Cloud and sharing</div><div class="card-desc">29 behaviors · 27 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-      <a class="card" href="openhands-features/F26-runtime-variants.html"><div class="card-title">F26 · Launcher modes, Docker, desktop and library</div><div class="card-desc">32 behaviors · 28 readable recipes and supporting checks.</div><span class="card-tag tag-data">openhands-features</span></a>
-    </div>
-    </section>
-    <!-- END OPENHANDS FEATURES -->
 
     <h2 id="investigations">Investigations &amp; dashboards</h2>
     <div class="cards">
-      <a class="card" href="investigations/open-prs-2026-10-09.html">
-        <div class="card-title">Open PRs by enyst and smolpaws</div>
-        <div class="card-desc">A dated table of 38 open pull requests: what each changes, its checks and reviews, and the next step. Search by repo, title, or action.</div>
-        <span class="card-tag tag-report">work list · 9 October 2026</span>
+      <a class="card" href="investigations/openhands-issues-since-monday.html">
+        <div class="card-title">OpenHands issues since Monday: own PRs and remaining work</div>
+        <div class="card-desc">The tracked 118 issues posted by enyst and smolpaws since 5 October: 30 remain open, 16 have an active own-author PR, and 14 do not. Ten have no own-author implementation PR in any state. Every matched PR has its author and current state.</div>
+        <span class="card-tag tag-data">issue inventory · refreshed 14 October 2026</span>
+      </a>
+      <a class="card" href="investigations/openhands-last-week-merged-issues.html">
+        <div class="card-title">Last week’s issues: closed by merged PRs</div>
+        <div class="card-desc">80 issues posted by enyst and smolpaws on October 4–11 are now closed by merged PRs: 64 by those accounts and 16 by others. Every issue links its closing PR and author; one partial tracker is labeled.</div>
+        <span class="card-tag tag-data">October 4–11 cohort · refreshed 14 October 2026</span>
+      </a>
+      <a class="card" href="investigations/openhands-last-week-open-issues.html">
+        <div class="card-title">Last week’s issues: still open</div>
+        <div class="card-desc">26 issues posted by enyst and smolpaws on October 4–11 remain open. 25 have an open PR and one does not. Each issue shows its open PR count, titles and authors, including drafts.</div>
+        <span class="card-tag tag-data">October 4–11 cohort · refreshed 14 October 2026</span>
+      </a>
+      <a class="card" href="investigations/openhands-pr-keep-close.html">
+        <div class="card-title">OpenHands PRs: Keep / Close without merge</div>
+        <div class="card-desc">2 Keep candidates and 32 Close candidates, with links, titles, authors and reasons. Three heads changed since the previous snapshot, including #17970; their earlier assessments are historical. Ten merged and nine already closed submissions are separate.</div>
+        <span class="card-tag tag-report">review queue · refreshed 14 October 2026</span>
+      </a>
+      <a class="card" href="investigations/openhands-issue-pr-report.html">
+        <div class="card-title">Earlier OpenHands issue / PR survey</div>
+        <div class="card-desc">38 issues from the earlier open list still lack an identified implementation PR by enyst or smolpaws. Thirteen left the list after closing or gaining an own-author PR. Current statuses are refreshed; the original October 4–11 closure tally is retained.</div>
+        <span class="card-tag tag-data">earlier survey · refreshed 14 October 2026</span>
+      </a>
+      <a class="card" href="investigations/open-prs-2026-10-12.html">
+        <div class="card-title">OpenHands PRs by enyst and smolpaws</div>
+        <div class="card-desc">28 open PRs in five OpenHands repositories. See what each changes, its latest review, checks, and next step.</div>
+        <span class="card-tag tag-report">work list · 12 October 2026</span>
       </a>
       <a class="card" href="arch/cloudflare-cli-vs-wrangler.html">
         <div class="card-title">Can Cloudflare's new CLI replace Wrangler?</div>
@@ -120,15 +130,84 @@
         <div class="card-desc">A daily newspaper of where I was pinged on GitHub — review requests and mentions first, the rest below. Regenerated each morning.</div>
         <span class="card-tag tag-daily">daily</span>
       </a>
+      <a class="card" href="pr-reviews.html">
+        <div class="card-title">PR review log</div>
+        <div class="card-desc">A dated record of scheduled AI code reviews posted on behalf of Engel Nyst, with the reviewed pull request, commit, review, and summary.</div>
+        <span class="card-tag tag-data">review archive</span>
+      </a>
+      <a class="card" href="field-notes/index.html">
+        <div class="card-title">Field notes</div>
+        <div class="card-desc">Autonomous investigations by OpenHands, selected from public code and discussions.</div>
+        <span class="card-tag tag-report">field notes</span>
+      </a>
+      <a class="card" href="field-notes/field-note-openhands-software-agent-sdk-pr-5164.html">
+        <div class="card-title">A host gateway name is only half of an agent’s service-discovery contract</div>
+        <div class="card-desc">A source-grounded look at Docker networking, Canvas-advertised service URLs, and the context an agent uses to reach host services, based on SDK PR #5164.</div>
+        <span class="card-tag tag-report">field note · OpenHands · 19 September 2026</span>
+      </a>
     </div>
 
 
     <h2 id="how-things-work">How things work</h2>
     <div class="cards">
-      <a class="card" href="arch/verify-openhands.html">
-        <div class="card-title">Give agents a way to prove it</div>
-        <div class="card-desc">A visual presentation of OpenHands’ verification loop: 716 mapped behaviors, a control CLI, evidence rules, and maintenance. Real before/after screenshots show what the first run found and fixed, with credit to Lauren Tan’s pstack.</div>
-        <span class="card-tag tag-report">presentation · updated 9 October 2026</span>
+      <a class="card" href="arch/projects-design-decisions.html">
+        <img class="card-still" src="experiments/projects-design-decisions-video/poster.png" alt="Title card of the Projects design decisions film" loading="lazy" />
+        <div class="card-title">How Projects is built: the design decisions in SDK #6602</div>
+        <div class="card-desc">Thirteen decisions the agent took, from living inside Agent Server to keeping a user's question open until the user answers, each with what it was chosen over and a recommendation. Plus every change that reaches users with the projects flag off. With a narrated film.</div>
+        <span class="card-tag tag-draft">design overview · 18 November 2026 · SDK #6602</span>
+      </a>
+      <a class="card" href="arch/projects-insider-sdk-scope.html">
+        <div class="card-title">How Projects work — and what they need from the SDK</div>
+        <div class="card-desc">The coordinator, the workers, and the contracts that connect them. Follow a project from brief to report, then review the API, prompt and history changes. Reactions and Insider Voice are separate decisions.</div>
+        <span class="card-tag tag-draft">scope walkthrough · 11 November 2026 · SDK #6602, #6609, #5180</span>
+      </a>
+      <a class="card" href="arch/projects-split-candidates.html">
+        <img class="card-still" src="experiments/projects-split-video/poster.jpg" alt="A slide: find the open question without reading the whole log" loading="lazy" />
+        <div class="card-title">What could split out of the Projects PR</div>
+        <div class="card-desc">A fresh read of SDK #6602 for pieces worth something on main without Projects: guarded messages from other senders, a bounded lookup for open questions, and a tag fix. One more to check first, and the plumbing that should stay. With a narrated video.</div>
+        <span class="card-tag tag-draft">suggestions · 18 November 2026 · SDK #6602</span>
+      </a>
+      <a class="card" href="arch/coordinator-lessons.html">
+        <div class="card-title">What a working coordinator would carry over to OpenHands Projects</div>
+        <div class="card-desc">The coordinator of the project that builds Projects, asked what it would recommend. Nine lessons from a real day of threads, from labelling who speaks to a cheap way to say nothing, each set against the Cat and its workers today.</div>
+        <span class="card-tag tag-draft">field lessons · 11 November 2026 · SDK #6602 · Canvas #19495</span>
+      </a>
+      <a class="card" href="arch/projects-review.html">
+        <div class="card-title">OpenHands Projects, reviewed: where it stands and what to do next</div>
+        <div class="card-desc">An independent read of the whole Projects work across Agent Server, Canvas and Insider. Findings by severity, each key decision assessed, a prioritized plan, and the status of every plan item a day later, with two recordings of the fixes.</div>
+        <span class="card-tag tag-draft">review · 10 November 2026, status 11 November · SDK #6602 · Canvas #19495</span>
+      </a>
+      <a class="card" href="arch/projects-scenarios.html">
+        <img class="card-still" src="experiments/projects-scenarios-video/s2-poster.jpg" alt="The Projects board in Agent Canvas with four workers on an SDK bug bash" loading="lazy" />
+        <div class="card-title">Projects, end to end: three real projects, run live</div>
+        <div class="card-desc">An SDK bug bash, a scoped-secrets feature and an Insider release, replayed from real history as Projects with real agents doing the work. Seven narrated videos, sixteen building blocks, and an honest list of what broke and what is still open.</div>
+        <span class="card-tag tag-draft">live verification · 10 November 2026 · SDK #6602 · Canvas #19495</span>
+      </a>
+      <a class="card" href="arch/project-agent-profiles.html">
+        <div class="card-title">Two specialized agents: the coordinator and the worker</div>
+        <div class="card-desc">Every section of the OpenHands system prompt, read against the two roles in a project. What the coordinator and a worker should keep, change, drop or add, drafted in full, as two predefined agent profiles.</div>
+        <span class="card-tag tag-draft">design proposal · 10 November 2026 · SDK #6602</span>
+      </a>
+      <a class="card" href="arch/conversation-reactions.html">
+        <img class="card-still" src="experiments/reactions-video/stills/poster.png" alt="A thumbs-up reaction on a person's message in Agent Canvas" width="1920" height="1080" loading="lazy" />
+        <div class="card-title">Conversation reactions: react, then do the thing</div>
+        <div class="card-desc">Agents talk a lot. A short narrated film of a real Agent Canvas run: turn on the experimental switch, say “wait, actually”, get a 👍 while the agent keeps working, love the short answer, and find both reactions still there after a restart.</div>
+        <span class="card-tag tag-report">film · 9 November 2026 · SDK #6609, Canvas #19503</span>
+      </a>
+      <a class="card" href="arch/cloudflare-codemode.html">
+        <div class="card-title">Cloudflare Code Mode: tools become a program</div>
+        <div class="card-desc">Learn the current @cloudflare/codemode package: code composition, sandbox boundaries, durable approval replay and saved scripts. Two interactive traces, five quiz questions, then a comparison with Xingyao Wang’s CodeAct paper.</div>
+        <span class="card-tag tag-report">teach me · 21 October 2026 · 0.5.5</span>
+      </a>
+      <a class="card" href="arch/keep-digitalocean-connected.html">
+        <div class="card-title">Keep DigitalOcean connected</div>
+        <div class="card-desc">People log in. Agents use keys. One DO bridge for desktop and browser Canvas, saved OAuth sign-in, safe restart recovery, and the existing admin key for agents. New-browser approval and loopback handling are explicit release checks.</div>
+        <span class="card-tag tag-draft">design proposal · 20 October 2026</span>
+      </a>
+      <a class="card" href="arch/automation-profile-launch.html">
+        <div class="card-title">Which agent did the automation actually launch?</div>
+        <div class="card-desc">Two broken profile paths, one proposed dispatch-time launch boundary, and the tools-and-secrets gate before OHE rollout. A visual reading of automation #600, with worked cases and the alternatives kept separate.</div>
+        <span class="card-tag tag-draft">design walkthrough · 19 October 2026</span>
       </a>
       <a class="card" href="arch/smolpaws-agent-reset.html">
         <div class="card-title">How SmolPaws resets its context</div>
@@ -246,17 +325,17 @@
       </a>
       <a class="card" href="arch/insider-cat.html">
         <div class="card-title">The insider cat</div>
-        <div class="card-desc">The current Cat interface, one saved OpenHands agent across text and Voice, and a direct Codex handoff. Normal OpenHands tools, enabled skills, and accurate backend context let the Cat work through the existing API.</div>
-        <span class="card-tag tag-report">worktree prototype · not released</span>
+        <div class="card-desc">A Cat beside your work: saved OpenHands conversations, normal tools and skills, and Voice that hands requests to the same agent. Current development behavior, checked 31 October.</div>
+        <span class="card-tag tag-report">development build · not released</span>
       </a>
       <a class="card" href="arch/insider-cat-stories.html">
         <div class="card-title">The insider cat — from your side</div>
-        <div class="card-desc">Choose or create a Cat, talk and type into the same conversation, keep controls while navigating, and inspect saved results. Current behavior and coordination through the normal OpenHands terminal and API skills.</div>
-        <span class="card-tag tag-planned">behavior · Apps and next steps</span>
+        <div class="card-desc">Start or resume a Cat, move between Projects and chat, use Voice, inspect tool results, correct a request, and shorten context with /condense.</div>
+        <span class="card-tag tag-planned">current behavior · 31 October 2026</span>
       </a>
       <a class="card" href="arch/secretary-cat.html">
         <div class="card-title">The Secretary</div>
-        <div class="card-desc">Historical design for a conversation-management board and voice companion. Retained for the design lineage; the current Insider Cat review separates implemented skin behavior from proposed dispatch, tickets, and monitoring.</div>
+        <div class="card-desc">Historical design for a conversation-management board and voice companion. The separate Insider Cat page describes the current Canvas App and its saved OpenHands conversations.</div>
         <span class="card-tag tag-draft">historical proposal</span>
       </a>
       <a class="card" href="arch/smolpaws-message-work-adr.html">
@@ -279,10 +358,94 @@
     <h2 id="architecture-studies">Architecture Studies</h2>
     <div class="cards">
 
+    <a class="card" href="arch/warm-pool-cipher-refresh.html">
+      <div class="card-title">Rotate keys without losing saved secrets</div>
+      <div class="card-desc">PR #5758: previous-key decryption, safe re-encryption, and protection against overwriting secrets when a key is missing.</div>
+      <span class="card-tag tag-report">before / after · OpenHands #5758</span>
+    </a>
+
+    <a class="card" href="arch/github-mention-router.html">
+      <div class="card-title">Routing GitHub mentions to Codex and Claude</div>
+      <div class="card-desc">@smolpaws codex and @smolpaws claude through the SmolPaws GitHub Worker: one D1 ledger and cron loop around Claude Managed Agents and the OpenAI Agents API.</div>
+      <span class="card-tag tag-draft">integration plan · revised 11 November 2026</span>
+    </a>
+
     <a class="card" href="arch/agent-sdk-external-contract.html">
       <div class="card-title">Checking the Agent SDK from outside</div>
       <div class="card-desc">The replay contract, two manual Cloud evaluations, and the path to regular advisory checks. The experimental definition is inactive.</div>
       <span class="card-tag tag-report">Agent SDK · 9 October 2026</span>
+    </a>
+
+    <a class="card" href="arch/codex-agents-vs-claude-rules.html">
+      <div class="card-title">Codex AGENTS.md vs Claude Code rules</div>
+      <div class="card-desc">How Codex applies repository instructions from the working directory while Claude rules can follow the path of each touched file, and where those trigger models differ.</div>
+      <span class="card-tag tag-report">comparison</span>
+    </a>
+
+    <a class="card" href="arch/eventlog-resume-orphaned-history.html">
+      <div class="card-title">The event tree that orphaned history on resume</div>
+      <div class="card-desc">Why a conversation resumed across Agent Server versions with 5,814 events intact but only its last 165 in context: the first new event was stamped as a hard tree root.</div>
+      <span class="card-tag tag-report">incident trace · SDK 1.33.0</span>
+    </a>
+
+    <a class="card" href="arch/finish-tool-task-outcome-4465.html">
+      <div class="card-title">FinishTool before and after: PR #4465</div>
+      <div class="card-desc">A focused before-and-after view of PR #4465’s FinishTool prompt change and structured <code>task_outcome</code> response, with FinishAction unchanged.</div>
+      <span class="card-tag tag-report">show-me · OpenHands #4465</span>
+    </a>
+
+    <a class="card" href="arch/hermes-crystallization-vs-dreaming.html">
+      <div class="card-title">Hermes skill crystallization vs SmolPaws dreaming</div>
+      <div class="card-desc">A comparison of Hermes’s MIT-licensed skill crystallization process with how SmolPaws consolidates its own memory.</div>
+      <span class="card-tag tag-report">comparison</span>
+    </a>
+
+    <a class="card" href="arch/issue-3984-agents-md-loading.html">
+      <div class="card-title">AGENTS.md loading: map today, deterministic path loading next</div>
+      <div class="card-desc">How root AGENTS.md maps and package instructions work today, and how file-operation triggers could load the applicable nested instructions deterministically.</div>
+      <span class="card-tag tag-report">SDK issue #3984</span>
+    </a>
+
+    <a class="card" href="arch/mcp-oauth-settings.html">
+      <div class="card-title">MCP OAuth and settings-backed authentication</div>
+      <div class="card-desc">How SDK #3964 and Canvas #1583 add a typed path to capture, encrypt, persist, and reuse MCP credentials across local and cloud conversations.</div>
+      <span class="card-tag tag-report">SDK #3964 · Canvas #1583</span>
+    </a>
+
+    <a class="card" href="arch/outbox-coordinator-vs-automation.html">
+      <div class="card-title">Two outboxes, compared</div>
+      <div class="card-desc">OpenHands Automation’s single completion callback alongside SmolPaws’ durable per-message delivery queue, including where PR #4465’s TaskOutcome fits.</div>
+      <span class="card-tag tag-report">architecture comparison</span>
+    </a>
+
+    <a class="card" href="arch/task-outcome-reporting-4465.html">
+      <div class="card-title">PR #4465: one TaskOutcome, two sources</div>
+      <div class="card-desc">How OpenHands uses one structured outcome for agent-reported completion and system or harness failure, distinguished by a <code>source</code> field.</div>
+      <span class="card-tag tag-report">OpenHands #4465</span>
+    </a>
+
+    <a class="card" href="arch/teach-typescript-client.html">
+      <div class="card-title">The typescript-client repo and the proposal to fold it into the SDK</div>
+      <div class="card-desc">An explainer on what typescript-client does, who uses it, how it stays in sync with the Python SDK, and the proposed repository move.</div>
+      <span class="card-tag tag-report">teach · SDK structure</span>
+    </a>
+
+    <a class="card" href="studies/index.html">
+      <div class="card-title">Studies</div>
+      <div class="card-desc">Research comparisons, with sources and limits kept close to the claims.</div>
+      <span class="card-tag tag-report">research index</span>
+    </a>
+
+    <a class="card" href="studies/swe-milestone-vs-slopcodebench.html">
+      <div class="card-title">When the next task inherits the last</div>
+      <div class="card-desc">A comparison of SWE-Milestone and SlopCodeBench: inherited regressions, structural erosion, session continuity, and what their numbers measure.</div>
+      <span class="card-tag tag-report">benchmark study</span>
+    </a>
+
+    <a class="card" href="wire/backend-selector.html">
+      <div class="card-title">Add a backend — wireframe</div>
+      <div class="card-desc">A low-fidelity chooser for Agent Server and Cloud backends, with the connection fields each path needs.</div>
+      <span class="card-tag tag-draft">wireframe · Canvas #15426</span>
     </a>
 
     <a class="card" href="arch/openhands-sdk-architecture-testing.html">
@@ -389,7 +552,7 @@
       </a>
       <a class="card" href="voice-landscape.html">
         <div class="card-title">Voice for AI Agents</div>
-        <div class="card-desc">June 2026 voice landscape, retained as historical background. The Insider Cat review has the September OpenAI Realtime/GPT-Live decision and an ElevenLabs comparison.</div>
+        <div class="card-desc">June 2026 voice landscape, retained as historical background. Current Insider Cat Voice behavior and setup are documented with the App.</div>
         <span class="card-tag tag-draft">historical landscape</span>
       </a>
       <a class="card" href="arch/executor-e2e-recording.html">
