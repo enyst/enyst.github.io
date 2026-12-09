@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:03.400 --> 00:00:07.924
+Every request that reaches the agent server must answer one question.
+
+00:00:08.124 --> 00:00:09.405
+Who sent you?
+
+00:00:09.605 --> 00:00:14.087
+Until now, the answer was a single shared key, pasted into the page.
+
+00:00:14.287 --> 00:00:21.947
+Member sign-in changes that. Once you have signed in, the key should vanish, and every request should carry you, with your own role.
+
+00:00:24.447 --> 00:00:26.667
+Let's follow one small request.
+
+00:00:26.867 --> 00:00:33.289
+You press Save. It leaves the page, passes through the Canvas host, and arrives at the agent server.
+
+00:00:33.489 --> 00:00:36.947
+The agent server trusts one thing: a signed token.
+
+00:00:37.147 --> 00:00:39.473
+So who gives our request its token?
+
+00:00:41.973 --> 00:00:44.577
+The design doc said: the page should.
+
+00:00:44.777 --> 00:00:50.773
+The page asks the host for a token, keeps it fresh, and attaches it to every call it makes.
+
+00:00:50.973 --> 00:00:55.135
+It sounds simple, until you count the ways a page talks to a server.
+
+00:00:57.635 --> 00:01:05.849
+Most calls go through one shared client. It hard-codes the old key header, and about a hundred and ninety call sites sit behind it.
+
+00:01:06.049 --> 00:01:08.952
+A socket would need a token message of its own.
+
+00:01:09.152 --> 00:01:16.855
+And an image, or a frame, simply loads a URL. It cannot add a header at all, so it would need yet another cookie.
+
+00:01:17.055 --> 00:01:19.595
+Three doors. Three locks to change.
+
+00:01:22.095 --> 00:01:27.280
+The pull request takes another road. The page holds no token. The host does.
+
+00:01:27.480 --> 00:01:30.575
+Every request the host forwards passes one gate.
+
+00:01:30.775 --> 00:01:38.563
+If it brings no credential of its own, and the member's session is valid, the host stamps it with a signed token and sends it on.
+
+00:01:38.763 --> 00:01:40.919
+The session cookie stays behind.
+
+00:01:43.419 --> 00:01:45.937
+The stamp says very little, on purpose.
+
+00:01:46.137 --> 00:01:52.133
+Its audience: the agent server. Its scope: full access for a writer, read for a reader.
+
+00:01:52.333 --> 00:01:57.540
+It lives fifteen minutes, and the host reuses it until a minute before it runs out.
+
+00:01:57.740 --> 00:02:06.701
+But the session itself is checked on every request. Sign out, or lose your role, and the next request goes nowhere. Open sockets close.
+
+00:02:09.201 --> 00:02:11.741
+Now the three doors meet in one place.
+
+00:02:11.941 --> 00:02:16.935
+A client call. A socket's opening handshake. An image from the workspace.
+
+00:02:17.135 --> 00:02:22.576
+Each passes the host, and each arrives with a token, though none of them ever held one.
+
+00:02:22.776 --> 00:02:31.737
+Agents and scripts that bring their own token, or the old key, pass through untouched. And all of the auth code lives in one directory.
+
+00:02:34.237 --> 00:02:36.713
+There is a price, and the note names it.
+
+00:02:36.913 --> 00:02:40.115
+The session cookie now opens the agent server.
+
+00:02:40.315 --> 00:02:47.399
+Our sibling hosts share one site, and a browser will attach that cookie to a request a sibling page started.
+
+00:02:47.599 --> 00:02:57.541
+So every write, and every socket, must carry this host's exact origin. A match passes. A foreign or missing origin is refused, and logged.
+
+00:02:57.741 --> 00:03:03.780
+A read that names a foreign origin is refused too. The origin check is now load-bearing.
+
+00:03:06.280 --> 00:03:07.860
+Where does that leave us?
+
+00:03:08.060 --> 00:03:14.803
+A writer signs in with no key anywhere, adds a secret, starts a conversation, and watches it stream.
+
+00:03:15.003 --> 00:03:22.876
+A reader sees a plain message instead. The agent server still has to learn to enforce read access. That comes next.
+
+00:03:23.076 --> 00:03:32.251
+And the note asks the reviewer to weigh exactly this: three doors to change in the page, or one gate at the host, whose origin check must hold.
