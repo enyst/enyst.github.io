@@ -1,0 +1,38 @@
+The token and the gate: narration transcript
+
+Every request that reaches the agent server must answer one question.
+Who sent you?
+Until now, the answer was a single shared key, pasted into the page.
+Member sign-in changes that. Once you have signed in, the key should vanish, and every request should carry you, with your own role.
+Let's follow one small request.
+You press Save. It leaves the page, passes through the Canvas host, and arrives at the agent server.
+The agent server trusts one thing: a signed token.
+So who gives our request its token?
+The design doc said: the page should.
+The page asks the host for a token, keeps it fresh, and attaches it to every call it makes.
+It sounds simple, until you count the ways a page talks to a server.
+Most calls go through one shared client. It hard-codes the old key header, and about a hundred and ninety call sites sit behind it.
+A socket would need a token message of its own.
+And an image, or a frame, simply loads a URL. It cannot add a header at all, so it would need yet another cookie.
+Three doors. Three locks to change.
+The pull request takes another road. The page holds no token. The host does.
+Every request the host forwards passes one gate.
+If it brings no credential of its own, and the member's session is valid, the host stamps it with a signed token and sends it on.
+The session cookie stays behind.
+The stamp says very little, on purpose.
+Its audience: the agent server. Its scope: full access for a writer, read for a reader.
+It lives fifteen minutes, and the host reuses it until a minute before it runs out.
+But the session itself is checked on every request. Sign out, or lose your role, and the next request goes nowhere. Open sockets close.
+Now the three doors meet in one place.
+A client call. A socket's opening handshake. An image from the workspace.
+Each passes the host, and each arrives with a token, though none of them ever held one.
+Agents and scripts that bring their own token, or the old key, pass through untouched. And all of the auth code lives in one directory.
+There is a price, and the note names it.
+The session cookie now opens the agent server.
+Our sibling hosts share one site, and a browser will attach that cookie to a request a sibling page started.
+So every write, and every socket, must carry this host's exact origin. A match passes. A foreign or missing origin is refused, and logged.
+A read that names a foreign origin is refused too. The origin check is now load-bearing.
+Where does that leave us?
+A writer signs in with no key anywhere, adds a secret, starts a conversation, and watches it stream.
+A reader sees a plain message instead. The agent server still has to learn to enforce read access. That comes next.
+And the note asks the reviewer to weigh exactly this: three doors to change in the page, or one gate at the host, whose origin check must hold.
