@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-11","role":"author"}]} -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>An inbox for conversations: two choices · Engel's Notebook</title>
+  <meta name="description" content="Grouping conversations into Needs you, Working, Idle and Resolved outside the project view: what it takes for project conversations only, what it takes for every conversation, and a recommendation." />
+  <meta property="og:title" content="An inbox for conversations: two choices" />
+  <meta property="og:description" content="Needs you, Working, Idle, Resolved in the main sidebar. Project conversations only, or every conversation: what each implies in the SDK and in Canvas." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://enyst.github.io/arch/projects-inbox-choices.html" />
+  <link rel="canonical" href="https://enyst.github.io/arch/projects-inbox-choices.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../brand.css" />
+  <style>
+    .page-intro { color: var(--muted); font-size: var(--text-lg); margin-bottom: 28px; }
+    .prose { line-height: 1.65; }
+    .prose a { color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(107,191,171,0.3); }
+    .prose a:hover { border-bottom-color: var(--teal); }
+    .prose code { word-break: break-word; }
+    .prose h3 { font-family: var(--sans); font-weight: 700; font-size: 1.02em; margin: 26px 0 8px; color: var(--ink); }
+    .prose ol, .prose ul { padding-left: 22px; } .prose li { margin-bottom: 8px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0 18px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92em; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-family: var(--mono); font-size: 0.78em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .answer { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--border-radius); padding: 14px 18px; line-height: 1.6; }
+    .rec { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: var(--border-radius); padding: 14px 18px; line-height: 1.6; }
+    .quote { border-left: 3px solid var(--border); padding: 4px 0 4px 16px; color: var(--muted); font-style: italic; margin: 0 0 var(--space-md); }
+    .meta { color: var(--muted); font-size: 0.86em; margin-top: var(--space-lg); border-top: 1px solid var(--border); padding-top: 14px; }
+    .meta a { color: var(--teal); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="shell shell--wide">
+    <a class="back" href="../index.html">← Engel's Notebook</a>
+    <h1 class="page">An inbox for conversations: two choices</h1>
+    <p class="page-intro">In the main sidebar, outside any project, conversations would sit in four groups: Needs you, Working, Idle and Resolved. Projects already works out these statuses for its own conversations. This page sets out what it takes to show them in that inbox for project conversations only, and what it takes for every conversation. 11 December 2026.</p>
+
+    <p class="quote">“So the big question, it seems to me, is let's create such an inbox, and what does it imply? But only for conversations that belong into a project already. […] Or the second option would be try to apply to all conversations.”</p>
+
+    <div class="prose">
+      <h2>Short answer</h2>
+      <div class="answer">
+        <p>The UI alone can draw the inbox, but it can't fill it correctly, so it needs a small SDK change. Canvas loads the sidebar 20 conversations at a time, so any counts it works out on its own (“Idle · 10”) only cover what it happened to load. The server already keeps every conversation's status in memory, so one new route that returns the groups and their counts is cheap and reads no event log.</p>
+        <ul>
+          <li><b>Choice A</b> (project conversations only) is a small, clean change: one SDK route plus a new sidebar section in Canvas, all behind the <code>projects</code> flag.</li>
+          <li><b>Choice B</b> (every conversation) is a big feature in its own right. The machinery that works out what a conversation needs from the user would run on every conversation, including an LLM call after each finished turn, behind a new flag of its own.</li>
+        </ul>
+      </div>
+
+      <h2>Where the four statuses come from today</h2>
+      <p>Two of the four groups come for free from any conversation; the other two need Projects machinery. Read from software-agent-sdk main at <code>65b1889</code> and OpenHands main at <code>7ff6819</code>.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Group</th><th>Source</th><th>Works for every conversation today?</th></tr>
+        <tr><td>Needs you</td><td>Execution status (waiting for approval, paused, error, stuck), <b>plus</b> “asking”: the last turn ended with a question for the user</td><td>The status part does. “Asking” only works for project members</td></tr>
+        <tr><td>Working</td><td>Execution status running</td><td>Yes</td></tr>
+        <tr><td>Idle</td><td>Execution status finished or idle, not resolved</td><td>Yes, but without “asking” and “resolved”, Idle also holds conversations that are asking something or already done</td></tr>
+        <tr><td>Resolved</td><td><code>resolved</code> tag, set by the user (resolve button), by the worker itself, or by the resolution judge</td><td>Only project members</td></tr>
+      </table></div>
+      <p>How it works for project members:</p>
+      <ul>
+        <li>When a member goes live, <code>ProjectService.watch()</code> attaches <code>ConversationOutcomeSubscriber</code> to its events. It turns events into signals (<code>TurnTracker</code>) and writes the <code>turn</code>, <code>ask</code>, <code>resolved</code> and <code>resolvenote</code> tags. After each finished worker turn it asks the resolution judge, an LLM call.</li>
+        <li>The same subscriber also relays to the coordinator: user messages, reactions, answers, stops. That part only makes sense inside a project.</li>
+        <li>The rule that combines status and tags into one attention value is <code>_attention()</code> in <code>projects_router.py</code>. It reads only the in-memory catalog (tags plus a cached execution status), never an event log.</li>
+        <li><code>GET /api/projects/{id}/conversations</code> returns one project's board; <code>GET /api/projects/summaries</code> returns needs-you and working counts per project. No call returns the members of all projects grouped by attention.</li>
+      </ul>
+
+      <h2>Choice A: project conversations only</h2>
+      <p>A reuses everything that already works and adds one way to ask for it across all projects. Nothing changes for anyone with the <code>projects</code> flag off.</p>
+      <h3>In the SDK (openhands/software-agent-sdk)</h3>
+      <ol>
+        <li>Move the attention rule (<code>ProjectAttention</code> and <code>_attention()</code>) out of <code>projects_router.py</code> into a small module of its own, a pure function of execution status and tags. The board, the summaries route and the inbox then share one rule.</li>
+        <li>Add one route under the existing projects router, so the flag already guards it: <code>GET /api/projects/inbox</code>. It answers with the counts for all four groups, and one page of conversations for the group asked (<code>attention=needs_you&amp;limit=20&amp;page_id=…</code>). Each item carries what a sidebar row needs: id, title, project id and name, coordinator or worker, attention, the question when asking, updated time.</li>
+        <li>It reads the conversation catalog once through <code>list_tagged_conversations("project")</code>, as the summaries route does today. No event log, no full conversation state. Members whose project was deleted are left out.</li>
+        <li>No new cache: the catalog is already the cache. It is kept in memory, and execution statuses are refreshed only for conversations whose state file changed. Canvas polls it every 30 seconds, like the conversation list does now.</li>
+        <li>TypeScript client: <code>ProjectsClient.inbox()</code>, released with the next SDK release, then ported to enyst/openhands-agent-server.</li>
+      </ol>
+      <p>About 150 lines plus tests. No new tags, no change to the subscriber or the judge.</p>
+      <h3>In Canvas (enyst/openhands-experimental first, then openhands/openhands)</h3>
+      <ol>
+        <li>With <code>projects</code> on, the sidebar shows the inbox where the screenshot has it: four collapsible groups, Needs you, Working, Idle, Resolved, each with the server's count and its own Load more.</li>
+        <li>Rows reuse what the project sidebar already shows: the status line (Idle, Asks: …) and the project's name. A click opens the conversation in its project view.</li>
+        <li>Needs you and Working open by default; Idle and Resolved start collapsed.</li>
+        <li>One query hook and one component; no Projects code leaks into the normal conversation list.</li>
+      </ol>
+      <h3>What A leaves open</h3>
+      <p>Conversations outside any project have no place in the four groups. They stay in the ordinary Conversations list. There are two ways to do that, set out in the last section.</p>
+
+      <h2>Choice B: every conversation</h2>
+      <p>B needs everything in A. On top of that, it makes “what does this need from the user” a property of every conversation instead of a Projects feature. That is where most of the work and all of the risk sit.</p>
+      <h3>What B adds in the SDK</h3>
+      <ol>
+        <li><b>Split the subscriber.</b> <code>ConversationOutcomeSubscriber</code> does two jobs today. The attention half (turn tracker, <code>turn</code>/<code>ask</code>/<code>resolved</code> tags, the judge) gets attached to every live conversation. The relay half (messages to the coordinator) stays with project members.</li>
+        <li><b>Its own flag</b>, for example <code>attention</code>, separate from <code>projects</code>, because it touches every conversation, not only new project ones.</li>
+        <li><b>Attention as real conversation state.</b> Today it lives in tags that Projects reserves. For every conversation, it belongs in a typed field the server owns, so that search and count can filter on it: <code>GET /api/conversations/search?attention=needs_you</code> and counts per group. The inbox route from A then becomes this general one.</li>
+        <li><b>Resolve and Reopen for any conversation</b>, on <code>/api/conversations/{id}</code>, instead of only on project routes.</li>
+        <li><b>The judge on every finished turn.</b> This is the big one: one extra LLM call per finished turn on every conversation, including automation runs and sub-conversations. It costs money and time for every user who turns the flag on, and sends each reply to the <code>resolution_judge</code> profile. So far it has only been tuned on project workers.</li>
+      </ol>
+      <h3>What B adds in Canvas</h3>
+      <ul>
+        <li>The whole Conversations list becomes the inbox for anyone with the flag on. Search, sub-conversations shown under their parent, automation runs and archiving all have to find a place in the four groups.</li>
+        <li>Resolve and Reopen move out of the project view into every conversation.</li>
+      </ul>
+      <h3>Limits B cannot avoid</h3>
+      <ul>
+        <li><b>Old conversations</b> have no attention value until their next turn, so they show as Idle. Backfilling them would mean reading their event logs, which the standing rule forbids.</li>
+        <li><b>OpenHands Cloud</b> lists conversations through its own App API, not the agent server, so B there needs server work outside these repositories. (Projects is in the same position.)</li>
+      </ul>
+      <h3>A cheaper middle, not recommended</h3>
+      <p>This is B without the judge. Needs you, Working and Idle come from execution status. “Asking” counts only when an <code>ask_user</code> card is open, and Resolved happens only by hand. It costs no LLM calls. But when an agent ends its turn with a plain question in text, the conversation sits in Idle, so the inbox would quietly miss the cases it exists for.</p>
+
+      <h2>Recommendation</h2>
+      <div class="rec">
+        <p>Build A now, and shape it so that B later only widens which conversations are counted, not how they are counted. A is small, it uses statuses that have already been tested live, and it changes nothing for anyone without the <code>projects</code> flag. B's real cost is an LLM judgment on every turn of every conversation, and the judge should first prove itself on project workers. Concretely, A's SDK PR puts the attention rule in its own module and gives the inbox response a shape that doesn't depend on projects. B would then add the subscriber split, the flag and the judge without redoing A.</p>
+        <p>Order: SDK PR (route, rule module, TS client) → SDK release → Canvas PR in enyst/openhands-experimental → upstream Canvas PR.</p>
+      </div>
+      <h3>One choice left: where conversations outside projects go</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Option</th><th>Sidebar with <code>projects</code> on</th><th>SDK cost</th></tr>
+        <tr><td>1. Inbox on top, Conversations list unchanged below</td><td>Project conversations show twice: in their group and in the flat list</td><td>None beyond A</td></tr>
+        <tr><td>2. Inbox on top, Conversations list below shows only conversations outside projects (recommended)</td><td>Each conversation shows once</td><td>A search filter for “has no <code>project</code> tag”, about 20 lines</td></tr>
+      </table></div>
+      <p>Option 2 is the recommendation: seeing the same conversation in two places makes the inbox feel unreliable, and the filter is tiny.</p>
+    </div>
+
+    <p class="meta">Read from the code of <a href="https://github.com/OpenHands/software-agent-sdk">software-agent-sdk</a> and <a href="https://github.com/OpenHands/OpenHands">OpenHands</a> on 11 December 2026. Related: <a href="projects-design-decisions.html">How Projects is built</a>.</p>
+  </div>
+</body>
+</html>
