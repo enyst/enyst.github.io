@@ -8,7 +8,7 @@
 <meta name="author" content="Claude">
 <meta name="date" content="2026-12-10">
 <meta name="description" content="A one-page review of OpenHands PR 18707, with the narration transcript of an explainer film: what the DigitalOcean Node bridge does before and after, the three changes, whether each was needed, and what an agent holding the Canvas key can do.">
-<meta name="claude:search" content="A one-page explainer of an OpenHands pull request that lets agents drive DigitalOcean sessions through the Canvas Node bridge. It has a before-and-after diagram of the bridge, the three changes, whether each was needed, and a safety section on what an agent holding the key can do. Reads like a technical review memo.">
+<meta name="claude:search" content="A one-page explainer of an OpenHands pull request that lets agents drive DigitalOcean sessions through the Canvas Node bridge. It has a before-and-after diagram of the bridge, the three changes, whether each was needed, and a safety section on what an agent holding the key can do, and an independent review with recommended fixes. Reads like a technical review memo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ tr:last-child td{border-bottom:0}
       <div class="kicker"><a href="../../index.html">← Engel's Code Design Notebook</a></div>
       <div class="kicker">OpenHands/OpenHands · PR #18707 · open since Oct 20, last pushed Dec 10, 2026</div>
       <h1>The Node bridge still guards the door. This PR adds a lock that DigitalOcean now requires.</h1>
-      <p class="verdict"><strong>Short version.</strong> Most of the change was needed: DigitalOcean sessions now have their own key, and without this PR's “front” every <code style="background:#ffffff1a;color:#fff">/api</code> call through the tunnel answers 401, on <code style="background:#ffffff1a;color:#fff">main</code> too. The agent part lets an agent's SDK log in to sockets. The power it uses (create, stop, delete on your DO team) already sat behind the same Canvas key; there is still no narrower key.</p>
+      <p class="verdict"><strong>Short version.</strong> Most of the change was needed: DigitalOcean sessions now have their own key, and without this PR's “front” every <code style="background:#ffffff1a;color:#fff">/api</code> call through the tunnel answers 401, on <code style="background:#ffffff1a;color:#fff">main</code> too. The agent part lets an agent's SDK log in to sockets. The power it uses (create, stop and delete on your DO team, even swapping your DO credentials) already sat behind the same Canvas key; there is still no narrower key. To keep local agents out, set <code style="background:#ffffff1a;color:#fff">MARS_WEB_KEY</code> to a key they don't have.</p>
       <p><a href="https://github.com/OpenHands/OpenHands/pull/18707">Open the PR on GitHub</a> · design: <a href="https://enyst.github.io/arch/keep-digitalocean-connected.html">keep-digitalocean-connected</a></p>
     </div>
     <div>
@@ -90,7 +90,7 @@ tr:last-child td{border-bottom:0}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#bridge">The Node bridge</a><a href="#changes">The three changes</a><a href="#needed">Was it needed?</a><a href="#safety">Safety</a><a href="#consider">Before merging</a><a href="#files">Where things live</a>
+  <a href="#bridge">The Node bridge</a><a href="#changes">The three changes</a><a href="#needed">Was it needed?</a><a href="#safety">Safety</a><a href="#consider">Before merging</a><a href="#review">Review</a><a href="#files">Where things live</a>
 </nav>
 
 <section class="band" id="bridge">
@@ -112,7 +112,7 @@ tr:last-child td{border-bottom:0}
         <ul>
           <li>Reads the session's key from the page the session serves at <code>/</code> (<code>window.__AGENT_CANVAS_SESSION_API_KEY__</code>, written by our <code>static-server.mjs</code>).</li>
           <li>Adds <code>X-Session-API-Key</code> to every request and socket upgrade, replacing the caller's.</li>
-          <li>The key-bearing HTML is answered 404, so no caller can read it through the tunnel.</li>
+          <li>The key-bearing HTML is answered 404. That only stops the easy way to read it: anyone with the Canvas key can run <code>env</code> in the session and read the key there.</li>
           <li>Re-reads after a 401 and on each new socket (a restarted session mints a new key).</li>
         </ul>
       </div>
@@ -155,7 +155,8 @@ tr:last-child td{border-bottom:0}
       <div class="card">
         <h3>The key</h3>
         <p>The Canvas session key. Agents on Canvas's Local backend already have it as <code>$OPENHANDS_AUTOMATION_API_KEY</code>; on disk it is <code>~/.openhands/agent-canvas/api-key.txt</code> (a Docker deployment can set <code>MARS_WEB_KEY</code> instead).</p>
-        <p><strong>Whoever holds it can do anything Canvas can, on the active DO team:</strong> start sessions (they bill while running), stop them, delete agents, and run conversations inside sessions. There is no scoped key and no approval step.</p>
+        <p><strong>Whoever holds it can do anything Canvas can, on the active DO team:</strong> start sessions (they bill while running), stop them, delete agents, run commands and conversations inside sessions (and so read the session's key and every secret in the agent's manifest), and change or remove your DigitalOcean credentials (<code>savePat</code>, <code>setActiveConnection</code>, <code>signOut</code>). There is no scoped key and no approval step.</p>
+        <p><strong>To keep local agents out:</strong> set <code>MARS_WEB_KEY</code> to a key that is not <code>$OPENHANDS_AUTOMATION_API_KEY</code>. Then <code>/mars/*</code> wants that key, which agents don't hold.</p>
         <p class="foot">Important context: <code>/mars/rpc/*</code> already accepted this key over REST before the PR, with the same allow-list. The PR makes sockets work for agents and documents the calls. It makes the power usable and visible; it does not create it.</p>
       </div>
       <div class="card">
@@ -165,7 +166,8 @@ tr:last-child td{border-bottom:0}
           <li>The desktop app does not serve these calls to agents at all.</li>
           <li>Canvas listens on <code>127.0.0.1</code> by default, so only agents on your machine can reach it. An agent inside a DO session cannot.</li>
           <li>Nothing in an agent's system prompt mentions DigitalOcean; an agent has to be pointed at the doc.</li>
-          <li>The session's own key never leaves the Node process: not the page, not browser storage, not a caller.</li>
+          <li>The session's own key is never sent to the Canvas page or browser storage. A caller with the Canvas key can still read it from inside the session.</li>
+          <li><code>MARS_WEB_KEY</code>, set to a different key, keeps local agents out of <code>/mars/*</code>.</li>
           <li>Trust boundary for a session is unchanged: Canvas key + your DO sign-in, as before November.</li>
         </ul>
       </div>
@@ -175,10 +177,13 @@ tr:last-child td{border-bottom:0}
         <thead><tr><th>Risk</th><th>Level</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Agent starts sessions</td><td class="lvl hi">Cost</td><td><code>createSession</code> bills while it runs. Canvas adds no cap of its own.</td></tr>
+          <tr><td>Agent swaps your DO sign-in</td><td class="lvl hi">Credentials</td><td><code>savePat</code>, <code>setActiveConnection</code> and <code>signOut</code> are in the allow-list too, already on <code>main</code>.</td></tr>
+          <tr><td>Agent reads session secrets</td><td class="lvl hi">Secrets</td><td>Running a command in a session exposes its environment: the session key and the manifest's secrets.</td></tr>
           <tr><td>Agent stops or deletes</td><td class="lvl hi">Destructive</td><td><code>destroySession</code> and <code>deleteAgentConfig</code> are in the allow-list. The UI confirms these; the RPC does not.</td></tr>
           <tr><td>Key read from a page</td><td class="lvl mid">Fragile</td><td>DigitalOcean never documented where a client gets the session key. If the template changes, Canvas falls back to “no key” and calls answer 401.</td></tr>
           <tr><td>Remote reach</td><td class="lvl lo">Low</td><td>Loopback by default, and off unless <code>MARS_WEB=1</code>.</td></tr>
-          <tr><td>Key leaking to a page</td><td class="lvl lo">Low</td><td>Held in Node only; the key-bearing HTML is answered 404 through the front.</td></tr>
+          <tr><td>Other programs on your machine</td><td class="lvl mid">Medium</td><td>Once a tunnel is open, the front adds the session key to any loopback request, with no Host check, so a local process or a DNS-rebinding page could use it. Mostly true on <code>main</code> already; the review recommends a Host check.</td></tr>
+          <tr><td>Key leaking to a page</td><td class="lvl lo">Low</td><td>Not sent to the Canvas page; the key-bearing HTML is answered 404 through the front.</td></tr>
         </tbody>
       </table>
     </div>
@@ -189,11 +194,38 @@ tr:last-child td{border-bottom:0}
   <div class="wrap">
     <h2>What I'd consider before merging</h2>
     <div class="grid2">
-      <div class="card"><h3>1 · Keep <code>MARS_WEB</code> off when you aren't using it</h3><p>It is the main switch for everything agents can do here.</p></div>
+      <div class="card"><h3>1 · Keep <code>MARS_WEB</code> off, or set <code>MARS_WEB_KEY</code></h3><p><code>MARS_WEB</code> is the main switch for everything agents can do here. When it's on, a separate <code>MARS_WEB_KEY</code> keeps local agents out.</p></div>
       <div class="card"><h3>2 · Scope the calls that cost or destroy</h3><p>A narrower key for agents, or a confirmation for <code>createSession</code>, <code>destroySession</code> and <code>deleteAgentConfig</code>. The PR description says plainly it adds no scoped key or approval tier.</p></div>
       <div class="card"><h3>3 · Ask DigitalOcean for an API field</h3><p>The session record has no key field. Reading it from the session's HTML works, but a documented field would be sturdier. The PR lists this as a follow-up on #18704.</p></div>
       <div class="card"><h3>4 · Consider shipping the front alone</h3><p><code>main</code> has the same 401 for new sessions. The front fixes people's sessions now; the agent half could follow after a decision on scoping.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="review" style="padding-top:0">
+  <div class="wrap">
+    <h2>Independent review, 11 December: merge after small fixes</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Merge state and tests</h3>
+        <ul>
+          <li>Head <code>d0c17f64</code> merges cleanly into current <code>main</code>; no file overlaps.</li>
+          <li>The three focused test files pass, 122 of 122, also on a trial merge with <code>main</code>. The only failures are two bind timeouts that fail on unchanged <code>main</code> too.</li>
+          <li>Not yet done: a live run against a real DigitalOcean session.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Recommended fixes</h3>
+        <ul>
+          <li>Keep the last good session key when a re-read fails, and answer 503 when none could be read. Today a failed read forwards the request with no key.</li>
+          <li>Add a Host check to the front.</li>
+          <li>Correct the “never reaches a caller” wording, and say prominently that agents hold the key by default and that <code>MARS_WEB_KEY</code> keeps them out.</li>
+          <li>Drop the unrelated Windows build change; refresh the PR description and <code>.pr/</code> evidence.</li>
+          <li>Follow up with a scoped agent key limited to the five documented calls.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot" style="margin-top:14px">Correction, 11 December: the walkthrough and the first version of this page said the session key never reaches a caller. That overstated it; see Safety.</p>
   </div>
 </section>
 
