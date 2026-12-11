@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-10","role":"author"}]} -->
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-10","role":"author"},{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-11","role":"editor"}]} -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PR 18707 explained</title>
 <meta name="author" content="Claude">
 <meta name="date" content="2026-12-10">
-<meta name="description" content="An 8-minute narrated explainer and one-page review of OpenHands PR 18707: what the DigitalOcean Node bridge does before and after, the three changes, whether each was needed, and what an agent holding the Canvas key can do.">
-<meta name="claude:search" content="A one-page explainer of an OpenHands pull request that lets agents drive DigitalOcean sessions through the Canvas Node bridge. It has a narrated video, a before-and-after diagram of the bridge, the three changes, whether each was needed, and a safety section on what an agent holding the key can do. Reads like a technical review memo.">
+<meta name="description" content="A one-page review of OpenHands PR 18707, with the narration transcript of an explainer film: what the DigitalOcean Node bridge does before and after, the three changes, whether each was needed, and what an agent holding the Canvas key can do.">
+<meta name="claude:search" content="A one-page explainer of an OpenHands pull request that lets agents drive DigitalOcean sessions through the Canvas Node bridge. It has a before-and-after diagram of the bridge, the three changes, whether each was needed, and a safety section on what an agent holding the key can do. Reads like a technical review memo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@
    PICTURE before/after diagram of the Node bridge path, drawn large
    COLOUR oxford blue band, white panels, magenta for what is new or risky
    TYPE Red Hat Display + Red Hat Text, Red Hat Mono for identifiers
-   LAYOUT band (title + verdict | video), diagram full width, then two-column panels; stacks under 760px */
+   LAYOUT band (title + verdict | still from the walkthrough), diagram full width, then two-column panels; stacks under 760px */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0f1a3a);--ink:light-dark(#0b1f4b,#e9eefb);--mute:light-dark(#4d5b7c,#9fb0d6);--line:light-dark(#d5dcec,#22305a);--band:#0b1f4b;--mag:#e0115f;--blue:light-dark(#1f5fd6,#7aa7ff);--ok:light-dark(#137a4a,#5fd39a);--warn:light-dark(#a35a00,#f2b25c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -38,7 +38,7 @@ a{color:var(--blue)}
 .top .verdict{border-left:4px solid var(--mag);padding:4px 0 4px 16px;margin:20px 0;color:#fff}
 .top a{color:#ffb3cd}
 .kicker{font:500 15px "Red Hat Text";color:#a9b8e0;margin-bottom:10px}
-video{width:100%;border-radius:12px;display:block;background:#000;box-shadow:0 0 0 1px #ffffff22}
+.still{width:100%;height:auto;border-radius:12px;display:block;background:#000;box-shadow:0 0 0 1px #ffffff22}
 .vidnote{font-size:14px;color:#a9b8e0;margin-top:8px}
 nav.scroll{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:12px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line)}
 nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
@@ -83,8 +83,8 @@ tr:last-child td{border-bottom:0}
       <p><a href="https://github.com/OpenHands/OpenHands/pull/18707">Open the PR on GitHub</a> · design: <a href="https://enyst.github.io/arch/keep-digitalocean-connected.html">keep-digitalocean-connected</a></p>
     </div>
     <div>
-      <video controls preload="metadata" poster="video/poster.jpg"><source src="video/pr-18707-explained.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="video/pr-18707-explained.vtt"></video>
-      <div class="vidnote">8-minute narrated walkthrough (Kokoro voice, captions burned in) · <a href="video/pr-18707-explained.mp4">MP4</a> · <a href="video/pr-18707-explained.vtt">captions</a> · <a href="video/transcript.txt">transcript</a></div>
+      <img class="still" src="video/poster.jpg" alt="A frame from the narrated walkthrough: the front door on every tunnel, between the Node bridge and the DigitalOcean session" width="1280" height="720">
+      <div class="vidnote">A frame from the 8-minute narrated walkthrough · <a href="video/transcript.txt">narration transcript</a></div>
     </div>
   </div>
 </header>
