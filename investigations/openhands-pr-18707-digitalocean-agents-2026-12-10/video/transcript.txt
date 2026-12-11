@@ -1,0 +1,97 @@
+Welcome back.
+This is a short tour of pull request #18707 in OpenHands: let agents with the session key drive DigitalOcean sessions.
+It's been a while, so we'll go slowly.
+Who's who, how it worked before, what broke, what the PR changes, and then the part you care about most: what an agent can and can't do.
+
+There are four players.
+On the left, the Canvas page: the UI you click in, in a browser or in the desktop app.
+On the right, a DigitalOcean session.
+It's a small virtual machine that DigitalOcean starts for you, running an OpenHands agent-server with its own disk and conversations.
+Above it, DigitalOcean's API, which creates, pauses and stops those sessions.
+In the middle sits the Node bridge.
+It's Node code running on your machine: inside the Electron main process in the desktop app, or inside the Canvas web server in the browser build.
+Why does it exist? Three reasons.
+DigitalOcean's API sends no CORS headers, so a page can't call it.
+The tunnel to a session needs a real Node process.
+And your DigitalOcean token must never reach the page.
+So the bridge holds the token, talks to DigitalOcean, and holds the tunnels.
+
+Here's how it worked before this PR, and how main still works today.
+The page calls the bridge at /mars/rpc, with a method name from a fixed allow-list: list agents, create a session, open a tunnel, pause, stop, delete.
+Every call must carry the Canvas session key.
+To open a session, the bridge dials a port-forward tunnel to the session's port 8000.
+Then it proxies everything under /mars/sessions to that tunnel.
+The Canvas key is stripped on the way, and the session didn't ask for a key of its own.
+The real lock was your DigitalOcean credential, which is needed to dial the tunnel.
+And on every connect, the page also ran a little sandbox prep.
+It restarted the agent-server with a secret key, and moved the terminal off tmux, to work around two gaps in DigitalOcean's template.
+
+Then two things broke.
+First: since early November, DigitalOcean's template gives every session its own key.
+Canvas never sent it, so every API call through the tunnel answered 401, and a new session showed “Invalid API key”.
+Notice this has nothing to do with agents. It hits main today, for people.
+Second, agents.
+The OpenHands Python SDK and the TypeScript client open their event socket without a key, and send the key as their first message.
+The bridge refused those bare sockets with a 401, so an agent's Conversation simply timed out after thirty seconds.
+
+The first fix is a new file: mars-guest-front.mjs.
+Every tunnel now gets a small front door on your side.
+The raw tunnel listens on a hidden port of its own, and the port everyone is given is the front's.
+Everyone who reaches a session goes through it: the desktop app, the browser build, and agents.
+The front reads the session's key from the page the session serves at its root.
+That page is our own static server, which DigitalOcean now runs inside the session, and it writes the key into the HTML.
+The front keeps the key in memory, in the Node process, and adds it to every request and socket it passes on, replacing any key the caller sent.
+Some safety details.
+The key never goes to the Canvas page, to browser storage, or to any caller.
+If a caller asks for that key-bearing page through the tunnel, the front answers 404 instead.
+After a 401, and on each new socket, it reads the key again, because a restarted session mints a new one.
+And a session without a key on its page, from an older template, gets nothing added.
+Now notice what this does to trust.
+Before November, the Canvas key plus your DigitalOcean sign-in got a caller into the session.
+With the front, it's exactly the same. It restores the old boundary; it doesn't widen it.
+
+The second fix is in mars-web-bridge.mjs.
+A socket that arrives with no header and no cookie is now accepted, but nothing reaches the session yet.
+The bridge waits up to ten seconds for a first message of type auth, carrying the key.
+It compares the key in constant time.
+If it's wrong or missing, the socket closes with code 4001, “Authentication failed”, just like the agent-server does, and the session is never touched.
+Only when the key is right does the bridge dial the session, through the front, and relay both ways.
+The login message itself stays at the bridge. It's never forwarded.
+There are limits too.
+At most thirty-two sockets may wait to log in, each may send at most 64 KiB before it does, and a slow reader can't make the bridge buffer without bound.
+A wrong header or a stale cookie is still refused at once.
+
+Third, a removal.
+DigitalOcean's template now sets the secret key and the tmux directory itself, so the sandbox prep is gone.
+Canvas no longer restarts anything inside your session when it connects. Less code touching the guest is a good thing.
+And there's a new doc for agents, DIGITALOCEAN_AGENTS.md.
+It lists the five calls an agent needs: list agent configs, list a config's sessions, create a session, open a tunnel, and pause the session.
+
+So, did it need to change how things work? Mostly, yes.
+The front is a bug fix. Without it, new DigitalOcean sessions don't work on main. It could even land on its own.
+First-message login is needed only if you want agents to drive sessions with the SDK.
+And removing the sandbox prep is a tidy-up, possible because DigitalOcean fixed their template.
+
+Now, what could an agent do?
+The key here is the Canvas session key. On the local backend, agents already hold it, as OPENHANDS_AUTOMATION_API_KEY.
+Whoever holds it can do anything Canvas can on your active DigitalOcean team: start sessions, which bill while they run, stop them, and delete agents.
+There's no narrower key, and no approval step.
+Two honest points.
+The REST door was already open before this PR: the same key could already call create session, or delete agent, with curl.
+What this PR adds is that sockets work for agents, and a doc that tells them how.
+It doesn't create the power; it makes it usable, and visible.
+And here are the guards in place.
+It's all off unless Canvas starts with MARS_WEB=1, and the desktop app doesn't serve it at all.
+Canvas listens on loopback by default, so only agents on your machine can reach it.
+Nothing in an agent's prompt mentions DigitalOcean.
+And the session's own key never leaves the Node process.
+
+If you'd like to feel safer before merging, here's what I'd consider.
+One: keep MARS_WEB off unless you're actively using it.
+Two: a scoped key, or a confirmation, for the calls that cost money or destroy things: create, stop, delete.
+Three: the session key is read from a web page, which DigitalOcean never documented. It works, but ask them for a proper API field.
+Four: main has the same 401, so the front could ship on its own, and people wouldn't wait on the agent part.
+That's the whole story.
+The Node bridge was, and still is, your machine's careful middleman.
+It holds the DigitalOcean token, the tunnels, and now the session's key, so nothing else has to.
+Thanks for watching.

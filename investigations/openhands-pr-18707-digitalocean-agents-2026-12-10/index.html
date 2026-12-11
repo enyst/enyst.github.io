@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-10","role":"author"}]} -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR 18707 explained</title>
+<meta name="author" content="Claude">
+<meta name="date" content="2026-12-10">
+<meta name="description" content="An 8-minute narrated explainer and one-page review of OpenHands PR 18707: what the DigitalOcean Node bridge does before and after, the three changes, whether each was needed, and what an agent holding the Canvas key can do.">
+<meta name="claude:search" content="A one-page explainer of an OpenHands pull request that lets agents drive DigitalOcean sessions through the Canvas Node bridge. It has a narrated video, a before-and-after diagram of the bridge, the three changes, whether each was needed, and a safety section on what an agent holding the key can do. Reads like a technical review memo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review memo for the author, coming back after months away
+   IDEA a lab poster: one band with the finding, then panels you can scan
+   PICTURE before/after diagram of the Node bridge path, drawn large
+   COLOUR oxford blue band, white panels, magenta for what is new or risky
+   TYPE Red Hat Display + Red Hat Text, Red Hat Mono for identifiers
+   LAYOUT band (title + verdict | video), diagram full width, then two-column panels; stacks under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0f1a3a);--ink:light-dark(#0b1f4b,#e9eefb);--mute:light-dark(#4d5b7c,#9fb0d6);--line:light-dark(#d5dcec,#22305a);--band:#0b1f4b;--mag:#e0115f;--blue:light-dark(#1f5fd6,#7aa7ff);--ok:light-dark(#137a4a,#5fd39a);--warn:light-dark(#a35a00,#f2b25c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+code{font:14.5px "Red Hat Mono",ui-monospace,monospace;background:color-mix(in srgb,var(--blue) 10%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--band);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.top p{color:#d3dcf4;font-size:17px}
+.top .verdict{border-left:4px solid var(--mag);padding:4px 0 4px 16px;margin:20px 0;color:#fff}
+.top a{color:#ffb3cd}
+.kicker{font:500 15px "Red Hat Text";color:#a9b8e0;margin-bottom:10px}
+video{width:100%;border-radius:12px;display:block;background:#000;box-shadow:0 0 0 1px #ffffff22}
+.vidnote{font-size:14px;color:#a9b8e0;margin-top:8px}
+nav.scroll{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:12px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--mag);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.fig{position:relative;min-height:420px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14.5px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card.new{border-color:color-mix(in srgb,var(--mag) 60%,var(--line))}
+.tag{display:inline-block;font:700 13px "Red Hat Text";padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.t-yes{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.t-opt{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.t-tidy{background:color-mix(in srgb,var(--mute) 18%,transparent);color:var(--mute)}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 14px "Red Hat Text";color:var(--mute);background:color-mix(in srgb,var(--blue) 6%,var(--panel))}
+tr:last-child td{border-bottom:0}
+.risk td:first-child{font-weight:700;white-space:nowrap}
+.lvl{font-weight:700;white-space:nowrap}
+.hi{color:var(--mag)}.mid{color:var(--warn)}.lo{color:var(--ok)}
+.foot{color:var(--mute);font-size:14.5px}
+@media(max-width:760px){.top .wrap,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.fig{min-height:620px}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:700}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><a href="../../index.html">← Engel's Code Design Notebook</a></div>
+      <div class="kicker">OpenHands/OpenHands · PR #18707 · open since Oct 20, last pushed Dec 10, 2026</div>
+      <h1>The Node bridge still guards the door. This PR adds a lock that DigitalOcean now requires.</h1>
+      <p class="verdict"><strong>Short version.</strong> Most of the change was needed: DigitalOcean sessions now have their own key, and without this PR's “front” every <code style="background:#ffffff1a;color:#fff">/api</code> call through the tunnel answers 401, on <code style="background:#ffffff1a;color:#fff">main</code> too. The agent part lets an agent's SDK log in to sockets. The power it uses (create, stop, delete on your DO team) already sat behind the same Canvas key; there is still no narrower key.</p>
+      <p><a href="https://github.com/OpenHands/OpenHands/pull/18707">Open the PR on GitHub</a> · design: <a href="https://enyst.github.io/arch/keep-digitalocean-connected.html">keep-digitalocean-connected</a></p>
+    </div>
+    <div>
+      <video controls preload="metadata" poster="video/poster.jpg"><source src="video/pr-18707-explained.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="video/pr-18707-explained.vtt"></video>
+      <div class="vidnote">8-minute narrated walkthrough (Kokoro voice, captions burned in) · <a href="video/pr-18707-explained.mp4">MP4</a> · <a href="video/pr-18707-explained.vtt">captions</a> · <a href="video/transcript.txt">transcript</a></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#bridge">The Node bridge</a><a href="#changes">The three changes</a><a href="#needed">Was it needed?</a><a href="#safety">Safety</a><a href="#consider">Before merging</a><a href="#files">Where things live</a>
+</nav>
+
+<section class="band" id="bridge">
+  <div class="wrap">
+    <h2>The Node bridge: same job, one new part in front of each tunnel</h2>
+    <p>The bridge is Node code on your machine: the Electron main process in the desktop app, or the Canvas web server (<code>static-server.mjs</code> / <code>ingress.mjs</code>) in the browser build. It exists because DigitalOcean's API sends no CORS headers, a tunnel needs a real Node process, and the DO token must never reach the page. Before and after, it holds the DO token, calls DigitalOcean, and holds tunnels. After this PR it also holds each session's own key, in memory.</p>
+    <div class="fig" id="fig" role="img" aria-label="Diagram: callers go through the Node bridge to DigitalOcean and to a session. After the PR a new front between the bridge and the tunnel adds the session's own key."><svg id="sv"></svg></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>existed before</span><span><i style="background:var(--mag)"></i>new in this PR</span><span><i style="background:var(--mute)"></i>removed by this PR</span></div>
+  </div>
+</section>
+
+<section class="band" id="changes" style="padding-top:0">
+  <div class="wrap">
+    <h2>The three changes</h2>
+    <div class="grid3">
+      <div class="card new">
+        <h3>1 · A front on every tunnel</h3>
+        <p><code>scripts/mars-guest-front.mjs</code>. The raw port-forward listens on a hidden port; the port everyone is given is the front's.</p>
+        <ul>
+          <li>Reads the session's key from the page the session serves at <code>/</code> (<code>window.__AGENT_CANVAS_SESSION_API_KEY__</code>, written by our <code>static-server.mjs</code>).</li>
+          <li>Adds <code>X-Session-API-Key</code> to every request and socket upgrade, replacing the caller's.</li>
+          <li>The key-bearing HTML is answered 404, so no caller can read it through the tunnel.</li>
+          <li>Re-reads after a 401 and on each new socket (a restarted session mints a new key).</li>
+        </ul>
+      </div>
+      <div class="card new">
+        <h3>2 · First-message socket login</h3>
+        <p><code>scripts/mars-web-bridge.mjs</code>. The SDK and TS client send <code>{"type":"auth","session_api_key":…}</code> as their first message instead of a header.</p>
+        <ul>
+          <li>A bare upgrade is accepted, but nothing reaches the session until the key arrives (10 s window, constant-time compare).</li>
+          <li>Wrong or missing key: close 4001, session never dialed. The login frame is never forwarded.</li>
+          <li>Limits: 32 waiting sockets, 64 KiB before login, 1 MiB back-pressure. Wrong header or stale cookie still 401.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3 · Sandbox prep removed, doc added</h3>
+        <ul>
+          <li>Gone: the renderer's <code>mars-sandbox-setup.ts</code>, which restarted the agent-server with a secret key and moved the terminal off tmux. DO's template now sets <code>OH_SECRET_KEY</code> and <code>TMUX_TMPDIR</code>.</li>
+          <li>New: <code>docs/DIGITALOCEAN_AGENTS.md</code>, the five calls for agents: <code>listAgentConfigs</code>, <code>listConfigSessions</code>, <code>createSession</code>, <code>openTunnel</code>, <code>pauseSession</code>.</li>
+          <li>Unrelated passenger: <code>electron-builder.config.mjs</code> retries a Windows <code>rm</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="needed" style="padding-top:0">
+  <div class="wrap">
+    <h2>Did it need to change how things work? Mostly yes</h2>
+    <div class="grid3">
+      <div class="card"><span class="tag t-yes">Needed</span><h3>The front</h3><p>A bug fix. Since early November, DigitalOcean's <code>openhands</code> template starts each session with <code>OH_SESSION_API_KEYS_0</code>. Canvas sent none, so new sessions show “Invalid API key”. This affects <code>main</code> for people, not only agents, and could land on its own.</p></div>
+      <div class="card"><span class="tag t-opt">Needed for agents</span><h3>First-message login</h3><p>Only required if agents should use the SDK. Before it, <code>Conversation(...)</code> gave up after 30 s because the bridge refused key-less upgrades.</p></div>
+      <div class="card"><span class="tag t-tidy">Tidy-up</span><h3>Removing the prep</h3><p>Not strictly required, but correct: the two workarounds are now done by DigitalOcean's template, and Canvas no longer restarts anything inside your session.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="safety" style="padding-top:0">
+  <div class="wrap">
+    <h2>Safety: what an agent holding the key can do</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>The key</h3>
+        <p>The Canvas session key. Agents on Canvas's Local backend already have it as <code>$OPENHANDS_AUTOMATION_API_KEY</code>; on disk it is <code>~/.openhands/agent-canvas/api-key.txt</code> (a Docker deployment can set <code>MARS_WEB_KEY</code> instead).</p>
+        <p><strong>Whoever holds it can do anything Canvas can, on the active DO team:</strong> start sessions (they bill while running), stop them, delete agents, and run conversations inside sessions. There is no scoped key and no approval step.</p>
+        <p class="foot">Important context: <code>/mars/rpc/*</code> already accepted this key over REST before the PR, with the same allow-list. The PR makes sockets work for agents and documents the calls. It makes the power usable and visible; it does not create it.</p>
+      </div>
+      <div class="card">
+        <h3>Guards in place</h3>
+        <ul>
+          <li>The web bridge mounts only with <code>MARS_WEB=1</code>; it is off by default.</li>
+          <li>The desktop app does not serve these calls to agents at all.</li>
+          <li>Canvas listens on <code>127.0.0.1</code> by default, so only agents on your machine can reach it. An agent inside a DO session cannot.</li>
+          <li>Nothing in an agent's system prompt mentions DigitalOcean; an agent has to be pointed at the doc.</li>
+          <li>The session's own key never leaves the Node process: not the page, not browser storage, not a caller.</li>
+          <li>Trust boundary for a session is unchanged: Canvas key + your DO sign-in, as before November.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:20px">
+      <table class="stack risk">
+        <thead><tr><th>Risk</th><th>Level</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Agent starts sessions</td><td class="lvl hi">Cost</td><td><code>createSession</code> bills while it runs. Canvas adds no cap of its own.</td></tr>
+          <tr><td>Agent stops or deletes</td><td class="lvl hi">Destructive</td><td><code>destroySession</code> and <code>deleteAgentConfig</code> are in the allow-list. The UI confirms these; the RPC does not.</td></tr>
+          <tr><td>Key read from a page</td><td class="lvl mid">Fragile</td><td>DigitalOcean never documented where a client gets the session key. If the template changes, Canvas falls back to “no key” and calls answer 401.</td></tr>
+          <tr><td>Remote reach</td><td class="lvl lo">Low</td><td>Loopback by default, and off unless <code>MARS_WEB=1</code>.</td></tr>
+          <tr><td>Key leaking to a page</td><td class="lvl lo">Low</td><td>Held in Node only; the key-bearing HTML is answered 404 through the front.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="consider" style="padding-top:0">
+  <div class="wrap">
+    <h2>What I'd consider before merging</h2>
+    <div class="grid2">
+      <div class="card"><h3>1 · Keep <code>MARS_WEB</code> off when you aren't using it</h3><p>It is the main switch for everything agents can do here.</p></div>
+      <div class="card"><h3>2 · Scope the calls that cost or destroy</h3><p>A narrower key for agents, or a confirmation for <code>createSession</code>, <code>destroySession</code> and <code>deleteAgentConfig</code>. The PR description says plainly it adds no scoped key or approval tier.</p></div>
+      <div class="card"><h3>3 · Ask DigitalOcean for an API field</h3><p>The session record has no key field. Reading it from the session's HTML works, but a documented field would be sturdier. The PR lists this as a follow-up on #18704.</p></div>
+      <div class="card"><h3>4 · Consider shipping the front alone</h3><p><code>main</code> has the same 401 for new sessions. The front fixes people's sessions now; the agent half could follow after a decision on scoping.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="files" style="padding-top:0">
+  <div class="wrap">
+    <h2>Where things live</h2>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>File</th><th>Role</th><th>In this PR</th></tr></thead>
+        <tbody>
+          <tr><td><code>scripts/mars-tunnel-bridge.mjs</code></td><td>The bridge itself: DO API client, OAuth, tunnel registry</td><td>Opens every tunnel through the front</td></tr>
+          <tr><td><code>scripts/mars-web-bridge.mjs</code></td><td>Browser build: <code>/mars/rpc/*</code> and the <code>/mars/sessions/&lt;id&gt;/…</code> proxy</td><td>First-message login, socket relay, limits</td></tr>
+          <tr><td><code>scripts/mars-guest-front.mjs</code></td><td>Front door on each tunnel</td><td>New</td></tr>
+          <tr><td><code>scripts/tunnel-client.mjs</code></td><td>The raw port-forward to the session</td><td>Unchanged; now behind the front</td></tr>
+          <tr><td><code>src/api/mars/mars-sandbox-setup.ts</code></td><td>Old sandbox prep, run on connect</td><td>Deleted</td></tr>
+          <tr><td><code>docs/DIGITALOCEAN_AGENTS.md</code></td><td>How agents use the five calls</td><td>New</td></tr>
+          <tr><td><code>src/api/mars/AGENTS.md</code></td><td>Developer notes for the MARS area</td><td>Adds “Guest session key”</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot" style="margin-top:16px">Read from the PR head <code>d0c17f64</code> (Dec 10), diffed against <code>7d4a988f</code>, the merge of #18706. 29 files, +2053 / −215, most of it tests and <code>.pr/</code> evidence.</p>
+  </div>
+</section>
+
+<script>
+{
+const s = document.getElementById('sv');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight;
+  const narrow = W < 700;
+  const ink = 'var(--ink)', mute = 'var(--mute)', blue = 'var(--blue)', mag = 'var(--mag)', line = 'var(--line)';
+  const box = (x, y, w, h, t, sub, c, dash) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--panel)" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="7 6"' : ''}/>` +
+    `<text x="${x + w / 2}" y="${y + h / 2 - (sub ? 8 : -5)}" text-anchor="middle" font-family="Red Hat Display" font-weight="700" font-size="15" fill="${ink}">${t}</text>` +
+    (sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 14}" text-anchor="middle" font-size="13.5" fill="${mute}">${sub}</text>` : '');
+  const arr = (x1, y1, x2, y2, c, lab, dash) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5" marker-end="url(#h${c === mag ? 'm' : 'b'})" ${dash ? 'stroke-dasharray="6 5"' : ''}/>` +
+    (lab ? `<text x="${(x1 + x2) / 2}" y="${Math.min(y1, y2) - 8}" text-anchor="middle" font-size="13" fill="${mute}">${lab}</text>` : '');
+  let g = `<defs><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker></defs>`;
+  g += `<style>text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-family:"Red Hat Text",sans-serif}</style>`;
+  if (!narrow) {
+    const m = 24, cw = W - 2 * m, bw = Math.min(170, cw * 0.14), bh = 60;
+    const gap = (cw - 5 * bw) / 4, X = i => m + i * (bw + gap);
+    const y1 = H * 0.22, y2 = H * 0.7;
+    const lab = (i, y, t, c) => `<text x="${X(i) + bw + gap / 2}" y="${y + bh / 2 + 22}" text-anchor="middle" font-size="13" fill="${c || mute}">${t}</text>`;
+    g += `<text x="${m}" y="${y1 - 44}" font-family="Red Hat Display" font-weight="700" font-size="16" fill="${ink}">Before (and main today)</text>`;
+    g += `<text x="${m}" y="${y2 - 44}" font-family="Red Hat Display" font-weight="700" font-size="16" fill="${ink}">After this PR</text>`;
+    g += `<line x1="${m}" y1="${y1 + bh / 2 + 88}" x2="${W - m}" y2="${y1 + bh / 2 + 88}" stroke="${line}" stroke-width="1"/>`;
+    g += box(X(0), y1 - bh / 2, bw, bh, 'Canvas page', 'browser or desktop', blue);
+    g += box(X(1), y1 - bh / 2, bw, bh, 'Node bridge', 'DO token · tunnels', blue);
+    g += box(X(3), y1 - bh / 2, bw, bh, 'Raw tunnel', 'port-forward', blue);
+    g += box(X(4), y1 - bh / 2, bw, bh, 'Session :8000', 'asked for no key', blue);
+    g += box(X(1), y1 + bh / 2 + 36, bw, 36, 'sandbox prep', '', mute, true);
+    g += arr(X(0) + bw, y1, X(1) - 4, y1, blue) + lab(0, y1, 'Canvas key');
+    g += arr(X(1) + bw, y1, X(3) - 4, y1, blue) + `<text x="${X(2) + bw / 2}" y="${y1 + bh / 2 + 22}" text-anchor="middle" font-size="13" fill="${mute}">Canvas key stripped</text>`;
+    g += arr(X(3) + bw, y1, X(4) - 4, y1, blue) + lab(3, y1, 'DO sign-in dials it');
+    g += box(X(0), y2 - bh / 2, bw, bh, 'Callers', 'page · agent · SDK', blue);
+    g += box(X(1), y2 - bh / 2, bw, bh, 'Node bridge', '+ 1st-message login', mag);
+    g += box(X(2), y2 - bh / 2, bw, bh, 'Front', 'holds session key', mag);
+    g += box(X(3), y2 - bh / 2, bw, bh, 'Raw tunnel', 'hidden port', blue);
+    g += box(X(4), y2 - bh / 2, bw, bh, 'Session', 'own key, :18000', blue);
+    g += arr(X(0) + bw, y2, X(1) - 4, y2, blue) + lab(0, y2, 'Canvas key');
+    g += arr(X(1) + bw, y2, X(2) - 4, y2, blue);
+    g += arr(X(2) + bw, y2, X(3) - 4, y2, mag) + lab(2, y2, '+ session key', mag);
+    g += arr(X(3) + bw, y2, X(4) - 4, y2, blue);
+    g += `<text x="${X(2) + bw / 2}" y="${y2 + bh / 2 + 48}" text-anchor="middle" font-size="13" fill="${mag}">reads the key from the session's page, keeps it in Node</text>`;
+  } else {
+    const m = 16, bw = W - 2 * m, bh = 44;
+    let y = 24;
+    const step = (t, sub, c) => { const r = box(m, y, bw, bh, t, sub, c); y += bh + 20; return r; };
+    g += `<text x="${m}" y="${y + 4}" font-family="Red Hat Display" font-weight="700" font-size="15" fill="${ink}">Before</text>`; y += 16;
+    g += step('Canvas page → Node bridge', 'Canvas key', blue);
+    g += step('Raw tunnel → Session :8000', 'session asked for no key', blue);
+    y += 18;
+    g += `<text x="${m}" y="${y + 4}" font-family="Red Hat Display" font-weight="700" font-size="15" fill="${ink}">After</text>`; y += 16;
+    g += step('Page · agent · SDK → Node bridge', 'header, cookie or first message', blue);
+    g += step('Front (new)', 'adds the session’s own key', mag);
+    g += step('Raw tunnel → Session', 'page :8000 · agent-server :18000', blue);
+  }
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  s.innerHTML = g;
+};
+const ro = new ResizeObserver(draw);
+ro.observe(s);
+}
+</script>
+</body>
+</html>
