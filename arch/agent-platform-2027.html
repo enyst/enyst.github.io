@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude","llm":"claude-opus-5-5","date":"2026-12-13","role":"author"}]} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent platform 2027, explained · Engel's Notebook</title>
+<meta name="description" content="A plain-language walkthrough of the Agent platform 2027 notes: agents as actors, borrowed computers, a shared filesystem with permissions, code-written workflows, forkable apps, conversations apart from sessions, an inbox, and listeners. Eight ideas, each with a diagram.">
+<meta property="og:title" content="Agent platform 2027, explained">
+<meta property="og:description" content="An agent platform that works like an operating system, in eight ideas and eight diagrams.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://enyst.github.io/arch/agent-platform-2027.html">
+<link rel="canonical" href="https://enyst.github.io/arch/agent-platform-2027.html">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#121212,#f1f1f1);--grey:light-dark(#5f5f66,#a6a6ad);--red:light-dark(#e4002b,#ff4d5f);--tint:light-dark(#f2f2f2,#1c1c1d);--line:light-dark(#d9d9d9,#343434)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6vw,52px);margin-bottom:18px}h2{font-size:clamp(26px,3.4vw,36px);max-width:24ch;margin-bottom:8px}h3{font-size:19px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px);border-top:3px solid var(--ink)}.wrap{max-width:1240px;margin:auto}
+.two{display:grid;gap:22px 56px;margin-top:30px}@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.tag{color:var(--red);font-weight:600;font-size:15px;margin-bottom:8px}
+.tp{display:grid;gap:10px;margin:0 0 18px;max-width:66ch}@media(min-width:560px){.tp{grid-template-columns:1fr 1fr}}.tp div{background:var(--tint);padding:14px 16px;border-radius:8px;font-size:16px}.tp b{display:block;font-size:14px;margin-bottom:2px}.tp .p b{color:var(--red)}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;max-width:520px;color:var(--ink)}figcaption{color:var(--grey);font-size:14px;line-height:1.45;margin-top:10px;max-width:520px}
+svg text{font-size:13px;fill:currentColor}.b{font-weight:700}.s{font-size:11.5px}.q{fill:var(--grey)}.r{fill:var(--red)}.c{text-anchor:middle}.e{text-anchor:end}.m{font-family:ui-monospace,Menlo,Consolas,monospace}
+.k{fill:none;stroke:currentColor;stroke-width:1.25}.t{fill:var(--tint);stroke:currentColor;stroke-width:1.25}.f{fill:var(--bg);stroke:currentColor;stroke-width:1.25}.rb{fill:var(--red);fill-opacity:.1;stroke:var(--red);stroke-width:2}.rl{fill:none;stroke:var(--red);stroke-width:1.75}.g{fill:none;stroke:var(--grey);stroke-width:1}.d{stroke-dasharray:4 4}.rf{fill:var(--red)}.dot{fill:currentColor}.qd{fill:var(--grey)}
+.refs{list-style:none;padding:0;margin:32px 0 0;font-size:15px;border-top:1px solid var(--line)}.refs li{padding:9px 0;border-bottom:1px solid var(--line)}.refs b{margin-right:4px}
+nav.scroll{display:flex;gap:6px 22px;overflow-x:auto;white-space:nowrap;padding:14px max(5vw,16px);border-top:3px solid var(--ink);font-weight:600;font-size:15px}nav.scroll a{flex:none;text-decoration:none;padding-block:6px}nav.scroll a:hover{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>.hero{display:grid;gap:28px 56px;align-items:center}@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.lead{font-size:clamp(18px,2vw,21px);line-height:1.5}header.band{border-top-width:10px}.back{display:inline-block;color:var(--grey);font-size:15px;font-weight:600;text-decoration:none;margin-bottom:14px}.back:hover{color:var(--red)}</style>
+<header class="band">
+<div class="wrap hero">
+<div>
+<a class="back" href="../index.html">← Engel's Notebook</a>
+<h1>Agent platform 2027</h1>
+<p class="lead">The author's bet: the agent product that wins next works like an operating system. Agents run as isolated processes, borrow computers when they need them, share one filesystem with permissions built in, write their own automations and triggers, and build the screens people use. People see a tidy conversation and an inbox, not the raw machinery.</p>
+<p>Each of the eight ideas below gets the same treatment: what happens today, what the author proposes, why it matters, and a diagram. Jargon is explained in the glossary at the end.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 432" role="img" aria-label="The agent platform as an operating system: you on top, then conversations and inbox, apps, agents, workflows and listeners, a shared filesystem, and borrowed computers">
+<defs><marker id="h-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="k" x="140" y="4" width="80" height="30" rx="15"/><text class="b c" x="180" y="24">You</text>
+<path class="k" d="M180 34V58" marker-end="url(#h-a)"/>
+<path class="rl" d="M32 60H24V392H32"/>
+<text class="r b c" transform="rotate(-90 16 226)" x="16" y="226">the agent platform</text>
+<rect class="t" x="40" y="60" width="296" height="56" rx="8"/>
+<text class="b" x="54" y="83">Conversations + inbox</text><text class="q s e" x="322" y="83">≈ desktop</text>
+<text class="q s" x="54" y="103">What you read, approve and answer</text>
+<rect class="k" x="40" y="128" width="296" height="56" rx="8"/>
+<text class="b" x="54" y="151">Apps</text><text class="q s e" x="322" y="151">≈ applications</text>
+<text class="q s" x="54" y="171">Every screen, each user's own copy</text>
+<rect class="k" x="40" y="196" width="92" height="60" rx="8"/><rect class="k" x="142" y="196" width="92" height="60" rx="8"/><rect class="k" x="244" y="196" width="92" height="60" rx="8"/>
+<text class="b c" x="86" y="221">Agents</text><text class="b c" x="188" y="221">Workflows</text><text class="b c" x="290" y="221">Listeners</text>
+<text class="q s c" x="86" y="240">≈ processes</text><text class="q s c" x="188" y="240">≈ scripts</text><text class="q s c" x="290" y="240">≈ event hooks</text>
+<rect class="k" x="40" y="268" width="296" height="56" rx="8"/>
+<text class="b" x="54" y="291">Shared filesystem</text><text class="q s e" x="322" y="291">≈ disk</text>
+<text class="q s" x="54" y="311">Permissions live on the files</text>
+<rect class="k" x="40" y="336" width="92" height="56" rx="8"/><rect class="k" x="142" y="336" width="92" height="56" rx="8"/><rect class="k" x="244" y="336" width="92" height="56" rx="8"/>
+<text class="b c" x="86" y="360">Sandbox</text><text class="b c" x="188" y="360">Sandbox</text><text class="b c" x="290" y="360">Your laptop</text>
+<text class="q s c" x="86" y="378">cloned</text><text class="q s c" x="188" y="378">cloned</text><text class="q s c" x="290" y="378">local</text>
+<text class="q s c" x="188" y="416">Computers, borrowed as needed · ≈ hardware</text>
+</svg>
+<figcaption>The whole proposal in one stack. Each layer has its own section below; the grey labels name the operating-system part it plays.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#actors">Actors</a><a href="#computers">Computers</a><a href="#files">Filesystem</a><a href="#workflows">Workflows</a><a href="#apps">Apps</a><a href="#conversations">Conversations</a><a href="#inbox">Inbox</a><a href="#listeners">Listeners</a><a href="#glossary">Glossary</a>
+</nav>
+
+<section class="band" id="actors"><div class="wrap">
+<p class="tag">Agents as actors</p>
+<h2>Each agent gets its own small, isolated runtime</h2>
+<div class="two">
+<div>
+<div class="tp">
+<div><b>Today</b>Agents that run at scale are usually jobs inside a workflow engine such as Temporal, which records every step so a long job can resume after a crash. Every agent shares that one engine.</div>
+<div class="p"><b>Proposed</b>Each agent runs as an actor: a small, long-lived process with its own state and code, which talks to other actors only by sending messages.</div>
+</div>
+<p>The reason is self-improving agents: agents that write new tools or hooks for themselves while they work. Code written on the fly is untested by definition. Inside its own actor, a broken hook can only break that one agent.</p>
+<p>The same isolation lets different agent loops (different harnesses) run side by side on one backend, even for a single customer.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 284" role="img" aria-label="Today every agent loop is a job in one shared engine; proposed, each agent is an isolated actor that talks only by messages">
+<text class="b q" x="24" y="18">Today</text>
+<rect class="k" x="24" y="28" width="312" height="94" rx="8"/>
+<text x="36" y="50">Shared workflow engine, e.g. Temporal</text>
+<rect class="k" x="36" y="64" width="88" height="42" rx="6"/><rect class="k" x="136" y="64" width="88" height="42" rx="6"/><rect class="k" x="236" y="64" width="88" height="42" rx="6"/>
+<text class="s c" x="80" y="89">agent loop</text><text class="s c" x="180" y="89">agent loop</text><text class="s c" x="280" y="89">agent loop</text>
+<text class="b r" x="24" y="150">Proposed</text>
+<rect class="k" x="24" y="162" width="92" height="74" rx="14"/><rect class="k" x="134" y="162" width="92" height="74" rx="14"/><rect class="k" x="244" y="162" width="92" height="74" rx="14"/>
+<text class="b c" x="70" y="186">Agent A</text><text class="q s c" x="70" y="204">loop v1</text>
+<text class="b c" x="180" y="186">Agent B</text><text class="q s c" x="180" y="204">loop v2</text>
+<rect class="rb" x="146" y="210" width="68" height="18" rx="9"/><text class="r s c" x="180" y="223">new hook</text>
+<text class="b c" x="290" y="186">Agent C</text><text class="q s c" x="290" y="204">custom loop</text>
+<path class="k d" d="M70 236V252M180 236V252M290 236V252M70 252H290"/>
+<text class="q s c" x="180" y="272">messages only, no shared memory</text>
+</svg>
+<figcaption>Today, every agent loop is a job on one shared engine. Proposed: each agent is its own actor, so a hook an agent writes for itself (red) can only affect that agent.</figcaption>
+</figure>
+</div>
+
+<div class="two">
+<div>
+<h3>Keep the recipe apart from the cooking</h3>
+<p>The platform should separate three things. The <b>definition</b> is the recipe: prompt, model, tools, extensions. An <b>instance</b> is a running agent built from that recipe. A <b>session</b> is one stretch of work by that instance. In programming terms: a class, an object, and a call.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 246" role="img" aria-label="One definition spawns instances; each instance runs sessions">
+<defs><marker id="df-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="t" x="60" y="10" width="240" height="54" rx="8"/>
+<text class="b c" x="180" y="33">Definition</text><text class="q s c" x="180" y="52">prompt, model, tools, extensions</text>
+<path class="k" d="M180 64V84H94V102" marker-end="url(#df-a)"/><path class="k" d="M180 84H266V102" marker-end="url(#df-a)"/>
+<text class="q s" x="188" y="78">spawns</text>
+<rect class="k" x="24" y="104" width="140" height="48" rx="8"/><rect class="k" x="196" y="104" width="140" height="48" rx="8"/>
+<text class="b c" x="94" y="124">Instance</text><text class="q s c" x="94" y="142">for team A</text>
+<text class="b c" x="266" y="124">Instance</text><text class="q s c" x="266" y="142">for team B</text>
+<path class="k" d="M94 152V170H57V186" marker-end="url(#df-a)"/><path class="k" d="M94 170H131V186" marker-end="url(#df-a)"/>
+<path class="k" d="M266 152V170H229V186" marker-end="url(#df-a)"/><path class="k" d="M266 170H303V186" marker-end="url(#df-a)"/>
+<text class="q s" x="100" y="165">runs</text><text class="q s" x="272" y="165">runs</text>
+<rect class="k" x="24" y="188" width="66" height="44" rx="6"/><rect class="k" x="98" y="188" width="66" height="44" rx="6"/><rect class="k" x="196" y="188" width="66" height="44" rx="6"/><rect class="k" x="270" y="188" width="66" height="44" rx="6"/>
+<text class="b s c" x="57" y="206">Session</text><text class="b s c" x="131" y="206">Session</text><text class="b s c" x="229" y="206">Session</text><text class="b s c" x="303" y="206">Session</text>
+<text class="q s c" x="57" y="222">task 1</text><text class="q s c" x="131" y="222">task 2</text><text class="q s c" x="229" y="222">task 1</text><text class="q s c" x="303" y="222">task 2</text>
+</svg>
+<figcaption>One definition, many running copies, many stretches of work.</figcaption>
+</figure>
+</div>
+
+<div class="two">
+<div>
+<h3>One big agent, or many small ones?</h3>
+<p>Some people want a single mega-agent that holds every tool; others want many agents, each built for one job. Anthropic argues publicly for the mega-agent.</p>
+<p>The author points to Anthropic's own project that formalized Fermat's Last Theorem, where Claude agents worked largely on their own for about eleven days to produce a computer-checked proof. By the author's account, each agent there had only a shell and a file editor: no email, no Drive, no web search.</p>
+<p>The conclusion: even mega-agent advocates, when they build something serious, define small agents in code, each with a job. The author calls this the "Grokbot" model, after xAI's Grok Bot, where every bot is created with a name and a job of its own.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 180" role="img" aria-label="One mega-agent with every tool, versus many focused agents with a shell and an editor each">
+<text class="b" x="24" y="18">One mega-agent</text>
+<rect class="k" x="24" y="30" width="44" height="22" rx="11"/><rect class="k" x="74" y="30" width="44" height="22" rx="11"/><rect class="k" x="124" y="30" width="44" height="22" rx="11"/>
+<text class="s c" x="46" y="45">Gmail</text><text class="s c" x="96" y="45">Drive</text><text class="s c" x="146" y="45">Search</text>
+<path class="k" d="M46 52V70M96 52V70M146 52V70M46 112V128M96 112V128M146 112V128"/>
+<rect class="t" x="24" y="70" width="144" height="42" rx="8"/><text class="b c" x="96" y="95">Agent</text>
+<rect class="k" x="24" y="128" width="44" height="22" rx="11"/><rect class="k" x="74" y="128" width="44" height="22" rx="11"/><rect class="k" x="124" y="128" width="44" height="22" rx="11"/>
+<text class="s c" x="46" y="143">shell</text><text class="s c" x="96" y="143">editor</text><text class="s c" x="146" y="143">…</text>
+<text class="b r" x="192" y="18">Many focused agents</text>
+<rect class="k" x="192" y="30" width="68" height="40" rx="8"/><rect class="k" x="268" y="30" width="68" height="40" rx="8"/>
+<rect class="k" x="192" y="78" width="68" height="40" rx="8"/><rect class="k" x="268" y="78" width="68" height="40" rx="8"/>
+<rect class="k" x="192" y="126" width="68" height="40" rx="8"/><rect class="k" x="268" y="126" width="68" height="40" rx="8"/>
+<text class="s c" x="226" y="46"><tspan x="226">shell +</tspan><tspan x="226" dy="14">editor</tspan></text>
+<text class="s c" x="302" y="46"><tspan x="302">shell +</tspan><tspan x="302" dy="14">editor</tspan></text>
+<text class="s c" x="226" y="94"><tspan x="226">shell +</tspan><tspan x="226" dy="14">editor</tspan></text>
+<text class="s c" x="302" y="94"><tspan x="302">shell +</tspan><tspan x="302" dy="14">editor</tspan></text>
+<text class="s c" x="226" y="142"><tspan x="226">shell +</tspan><tspan x="226" dy="14">editor</tspan></text>
+<text class="s c" x="302" y="142"><tspan x="302">shell +</tspan><tspan x="302" dy="14">editor</tspan></text>
+</svg>
+<figcaption>Anthropic's stated preference is on the left. The author reads the Fermat swarm as evidence for the right.</figcaption>
+</figure>
+</div>
+
+<ul class="refs">
+<li><b>Cloudflare Durable Objects</b> Small stateful servers, one per key: the classic actor building block.</li>
+<li><b>Pi Durable × extensions</b> A durable harness for the open-source pi coding agent, running on Cloudflare, that installs extensions.</li>
+<li><b>Vercel eve</b> Vercel's open-source agent framework: an agent is a folder of files, with durable sessions built in.</li>
+<li><b>Rivet</b> Open-source actors aimed at agents: one actor per agent, with state that survives restarts.</li>
+<li><b>Also named</b> DeepSeek Agent.</li>
+</ul>
+</div></section>
+
+<section class="band" id="computers"><div class="wrap">
+<p class="tag">Environments and computers</p>
+<h2>Agents borrow computers instead of owning one</h2>
+<div class="two">
+<div>
+<p>The platform has to handle two kinds of computer. One is a cloud sandbox cloned from a saved snapshot (a checkpoint), from whichever provider. The other is a person's own machine.</p>
+<p>The relationship is many-to-many: any number of agents on any number of computers. One agent might spin up five sandboxes to try five setups at once. Each coding agent might get a full VM of its own. A swarm of 1,000 agents might share 100 VMs.</p>
+<p>And agents should be able to set these environments up themselves, without a person writing the configuration.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 420" role="img" aria-label="Two kinds of computer, snapshot clones and your own; and three ways agents map onto computers">
+<defs><marker id="cp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="b" x="24" y="18">Two kinds of computer</text>
+<rect class="t" x="24" y="38" width="92" height="48" rx="8"/><text class="b c" x="70" y="59">Snapshot</text><text class="q s c" x="70" y="76">saved state</text>
+<rect class="k" x="148" y="32" width="72" height="20" rx="4"/><rect class="k" x="148" y="56" width="72" height="20" rx="4"/><rect class="k" x="148" y="80" width="72" height="20" rx="4"/>
+<text class="s c" x="184" y="46">clone</text><text class="s c" x="184" y="70">clone</text><text class="s c" x="184" y="94">clone</text>
+<path class="k" d="M116 56L146 43" marker-end="url(#cp-a)"/><path class="k" d="M116 62H146" marker-end="url(#cp-a)"/><path class="k" d="M116 68L146 89" marker-end="url(#cp-a)"/>
+<text class="q s c" x="184" y="118">on any provider</text>
+<rect class="k" x="256" y="36" width="68" height="46" rx="4"/><path class="k" d="M244 88H336L330 96H250Z"/>
+<text class="b s c" x="290" y="118">Your computer</text>
+<path class="g" d="M24 136H336"/>
+<text class="b" x="24" y="162">Many agents on many computers</text>
+<text class="b" x="24" y="196">1 → 5</text><text class="q s" x="24" y="212">one agent tests</text><text class="q s" x="24" y="228">five setups at once</text>
+<circle class="dot" cx="186" cy="210" r="7"/>
+<path class="k" d="M193 210L282 186M193 210L282 198M193 210H282M193 210L282 222M193 210L282 234"/>
+<rect class="k" x="282" y="182" width="44" height="8" rx="2"/><rect class="k" x="282" y="194" width="44" height="8" rx="2"/><rect class="k" x="282" y="206" width="44" height="8" rx="2"/><rect class="k" x="282" y="218" width="44" height="8" rx="2"/><rect class="k" x="282" y="230" width="44" height="8" rx="2"/>
+<text class="b" x="24" y="276">1 → 1</text><text class="q s" x="24" y="292">a full VM for</text><text class="q s" x="24" y="308">each coding agent</text>
+<circle class="dot" cx="186" cy="272" r="6"/><circle class="dot" cx="186" cy="290" r="6"/><circle class="dot" cx="186" cy="308" r="6"/>
+<path class="k" d="M192 272H282M192 290H282M192 308H282"/>
+<rect class="k" x="282" y="266" width="44" height="12" rx="2"/><rect class="k" x="282" y="284" width="44" height="12" rx="2"/><rect class="k" x="282" y="302" width="44" height="12" rx="2"/>
+<text class="b" x="24" y="362">1,000 → 100</text><text class="q s" x="24" y="378">a swarm shares</text><text class="q s" x="24" y="394">a pool of VMs</text>
+<path class="g" d="M206 356L282 354M206 356L282 370M206 356L282 386M206 356L282 402M206 366L282 354M206 366L282 370M206 366L282 386M206 366L282 402M206 376L282 354M206 376L282 370M206 376L282 386M206 376L282 402M206 386L282 354M206 386L282 370M206 386L282 386M206 386L282 402"/>
+<circle class="dot" cx="172" cy="356" r="2.5"/><circle class="dot" cx="182" cy="356" r="2.5"/><circle class="dot" cx="192" cy="356" r="2.5"/><circle class="dot" cx="202" cy="356" r="2.5"/>
+<circle class="dot" cx="172" cy="366" r="2.5"/><circle class="dot" cx="182" cy="366" r="2.5"/><circle class="dot" cx="192" cy="366" r="2.5"/><circle class="dot" cx="202" cy="366" r="2.5"/>
+<circle class="dot" cx="172" cy="376" r="2.5"/><circle class="dot" cx="182" cy="376" r="2.5"/><circle class="dot" cx="192" cy="376" r="2.5"/><circle class="dot" cx="202" cy="376" r="2.5"/>
+<circle class="dot" cx="172" cy="386" r="2.5"/><circle class="dot" cx="182" cy="386" r="2.5"/><circle class="dot" cx="192" cy="386" r="2.5"/><circle class="dot" cx="202" cy="386" r="2.5"/>
+<rect class="f" x="282" y="349" width="44" height="10" rx="2"/><rect class="f" x="282" y="365" width="44" height="10" rx="2"/><rect class="f" x="282" y="381" width="44" height="10" rx="2"/><rect class="f" x="282" y="397" width="44" height="10" rx="2"/>
+</svg>
+<figcaption>Dots are agents, boxes are computers. The same platform has to handle all three patterns.</figcaption>
+</figure>
+</div>
+<ul class="refs">
+<li><b>Cursor Agent</b> Cursor's coding agents that work in their own cloud machines.</li>
+<li><b>Cua</b> Open-source sandboxes and tooling for computer-use agents.</li>
+<li><b>Also named</b> Claude Remote.</li>
+</ul>
+</div></section>
+
+<section class="band" id="files"><div class="wrap">
+<p class="tag">RBAC-ed filesystem</p>
+<h2>One shared drive for all agents, with permissions on the files themselves</h2>
+<div class="two">
+<div>
+<p>Two terms first. <b>POSIX</b> means ordinary Unix-style files and folders, so every normal tool works. <b>RBAC</b> is role-based access control: what you may read or write depends on your role.</p>
+<p>Swarms of agents work on one shared filesystem in the cloud. The access rules belong to the filesystem, not to the computer that mounts it, so the same rules apply whichever sandbox an agent lands in.</p>
+<p>It is part GitHub (code agents wrote, their extensions and definitions) and part Google Drive (uploads, downloads, generated files, and apps). Because it is a real filesystem, you can keep <code>.env</code> secret files there and version each folder with git or jj.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 372" role="img" aria-label="Sandboxes and laptops mount one shared filesystem through a permission check">
+<defs><marker id="fs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="k" x="24" y="10" width="92" height="36" rx="8"/><rect class="k" x="134" y="10" width="92" height="36" rx="8"/><rect class="k" x="244" y="10" width="92" height="36" rx="8"/>
+<text class="b c" x="70" y="33">Sandbox</text><text class="b c" x="180" y="33">Sandbox</text><text class="b c" x="290" y="33">Laptop</text>
+<path class="k" d="M70 46V78" marker-end="url(#fs-a)"/><path class="k" d="M180 46V78" marker-end="url(#fs-a)"/><path class="k" d="M290 46V78" marker-end="url(#fs-a)"/>
+<text class="q s" x="188" y="66">mount</text>
+<rect class="rb" x="24" y="80" width="312" height="36" rx="8"/><text class="c" x="180" y="103">Permission check on every read and write</text>
+<path class="k" d="M180 116V130" marker-end="url(#fs-a)"/>
+<rect class="k" x="24" y="132" width="312" height="226" rx="8"/>
+<text class="b" x="40" y="156">Shared filesystem (POSIX)</text>
+<text class="q s" x="40" y="182">Like GitHub</text>
+<text class="b s m" x="40" y="204">/agents</text><text class="s" x="112" y="204">definitions and extensions</text>
+<text class="b s m" x="40" y="226">/code</text><text class="s" x="112" y="226">agent-written code, in git or jj</text>
+<text class="q s" x="40" y="256">Like Google Drive</text>
+<text class="b s m" x="40" y="278">/files</text><text class="s" x="112" y="278">uploads, downloads, outputs</text>
+<text class="b s m" x="40" y="300">/apps</text><text class="s" x="112" y="300">the screens you use</text>
+<path class="g" d="M40 316H320"/>
+<text class="b s m" x="40" y="340">.env</text><text class="s" x="112" y="340">secrets, readable by some roles</text>
+</svg>
+<figcaption>Whichever computer an agent runs on, it sees the same files under the same rules. Folder names are illustrative.</figcaption>
+</figure>
+</div>
+<div class="two">
+<div>
+<h3>Whose permissions count?</h3>
+<p>Organizations will want different setups. Either each agent is treated like an employee with a role of its own, or the agent acts with the permissions of whoever started this turn of work, or a mix of both.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 156" role="img" aria-label="Two permission models: the agent has its own role, or it acts with the role of whoever asked">
+<defs><marker id="fi-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="b" x="24" y="18">Own identity</text><text class="q s" x="24" y="34">like an employee</text>
+<rect class="k" x="24" y="46" width="146" height="38" rx="8"/><text class="b" x="38" y="70">Agent</text>
+<rect class="rb" x="88" y="55" width="72" height="20" rx="10"/><text class="r s c" x="124" y="69">role: ops</text>
+<path class="k" d="M97 84V110" marker-end="url(#fi-a)"/><text class="q s" x="104" y="102">reads, writes</text>
+<rect class="k" x="24" y="112" width="146" height="34" rx="8"/><text class="b s m c" x="97" y="133">/files</text>
+<text class="b" x="190" y="18">Your identity</text><text class="q s" x="190" y="34">whoever asked this turn</text>
+<rect class="k" x="190" y="46" width="52" height="38" rx="19"/><text class="b c" x="216" y="70">You</text>
+<path class="k" d="M242 65H258" marker-end="url(#fi-a)"/>
+<rect class="k" x="260" y="46" width="76" height="38" rx="8"/><text class="b c" x="298" y="62">Agent</text><text class="r s c" x="298" y="77">acts as you</text>
+<path class="k" d="M298 84V110" marker-end="url(#fi-a)"/>
+<rect class="k" x="190" y="112" width="146" height="34" rx="8"/><text class="b s m c" x="263" y="133">/files</text>
+</svg>
+<figcaption>The two basic permission models. Real organizations may mix them.</figcaption>
+</figure>
+</div>
+<ul class="refs">
+<li><b>Archil</b> Turns an S3 bucket into a POSIX disk that many sandboxes can mount at once.</li>
+<li><b>S3 filesystems</b> For example Amazon S3 Files: a shared POSIX view over data in S3.</li>
+<li><b>JuiceFS</b> An open-source POSIX filesystem stored on object storage.</li>
+</ul>
+</div></section>
+
+<section class="band" id="workflows"><div class="wrap">
+<p class="tag">Workflows</p>
+<h2>Automations should be code the agent writes, not boxes you drag</h2>
+<div class="two">
+<div>
+<p>Many business processes run for days or weeks and mix two kinds of step: <b>deterministic</b> steps, plain code that always does the same thing, and <b>agentic</b> steps, where a model uses judgment.</p>
+<p>Agents should be able to set up such long-running, crash-proof (durable) workflows for each tenant, meaning each customer's walled-off space on the platform.</p>
+<p>The author finds drag-and-drop builders like n8n or the original Zapier worse than plain code. Since the platform already routes the data through its APIs and MCP connectors, it is the natural home for workflows, written as code, by the agent.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 388" role="img" aria-label="Example workflow that mixes code steps, an agent step, and a person's approval">
+<defs><marker id="wf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="k d" x="24" y="10" width="312" height="44" rx="8"/><text x="40" y="37">An invoice email arrives</text>
+<rect class="k" x="264" y="22" width="60" height="20" rx="10"/><text class="s c" x="294" y="36">trigger</text>
+<path class="k" d="M180 54V72" marker-end="url(#wf-a)"/>
+<rect class="k" x="24" y="74" width="312" height="44" rx="8"/><text x="40" y="101">Pull out vendor, amount, date</text>
+<rect class="k" x="264" y="86" width="60" height="20" rx="10"/><text class="s c" x="294" y="100">code</text>
+<path class="k" d="M180 118V136" marker-end="url(#wf-a)"/>
+<rect class="rb" x="24" y="138" width="312" height="44" rx="8"/><text x="40" y="165">Check it against the contract</text>
+<rect class="rb" x="264" y="150" width="60" height="20" rx="10"/><text class="r s c b" x="294" y="164">agent</text>
+<path class="k" d="M180 182V200" marker-end="url(#wf-a)"/>
+<rect class="k" x="24" y="202" width="312" height="44" rx="8"/><text x="40" y="229">Over the limit? Ask a person</text>
+<rect class="k" x="264" y="214" width="60" height="20" rx="10"/><text class="s c" x="294" y="228">code</text>
+<path class="k" d="M180 246V264" marker-end="url(#wf-a)"/><text class="q s" x="188" y="260">may wait for days</text>
+<rect class="k" x="24" y="266" width="312" height="44" rx="8"/><text x="40" y="293">Approve or reject in the inbox</text>
+<rect class="k" x="264" y="278" width="60" height="20" rx="10"/><text class="s c" x="294" y="292">person</text>
+<path class="k" d="M180 310V328" marker-end="url(#wf-a)"/>
+<rect class="k" x="24" y="330" width="312" height="44" rx="8"/><text x="40" y="357">Pay and file the invoice</text>
+<rect class="k" x="264" y="342" width="60" height="20" rx="10"/><text class="s c" x="294" y="356">code</text>
+</svg>
+<figcaption>A made-up example. Most steps are plain code; one needs judgment; one waits on a person. The whole thing survives restarts while it waits.</figcaption>
+</figure>
+</div>
+<ul class="refs">
+<li><b>Zapier Zaps</b> Zapier's automations, originally built in a visual editor.</li>
+<li><b>Rivet Workflows</b> Durable multi-step operations that replay after a crash instead of starting over.</li>
+</ul>
+</div></section>
+
+<section class="band" id="apps"><div class="wrap">
+<p class="tag">Apps, also called artifacts</p>
+<h2>Every screen is an app you can copy and change</h2>
+<div class="two">
+<div>
+<div class="tp">
+<div><b>Today</b>Replit is seen as one category; Claude Artifacts, ChatGPT Apps and in-chat widgets as others.</div>
+<div class="p"><b>Proposed</b>They are all the same thing: an app, stored in your filesystem, that you can customize.</div>
+</div>
+<p>Even the platform's own screens, such as the list of conversations, should be apps. Each user gets their own copy of the code to extend or change, the way an operating system ships default apps you can replace.</p>
+<p>Should generated interfaces be JSON components, an HTML-like language, or Rune apps (Rune is OpenCode's native UI framework)? The author's answer: the platform supports all of them as "apps", and the format matters less than people think.</p>
+</div>
+<div>
+<h3>Why an OS inside your OS?</h3>
+<p>Because of customization. Ten accounting firms all "review a tax form", but each does it its own way. Ideally each could fork Excel and build its own interface.</p>
+<p>Vertical SaaS (software built for one industry) assumes firms in a field work alike. The author calls that broken as an investment thesis: the best vertical SaaS products turn into configurable platforms, with consultants and deployment teams setting them up for each customer. So why not use a general platform where the agent does that configuring, on request?</p>
+<p>Your normal operating system makes this kind of tinkering awkward. A separate app, in the browser or on the desktop, can be built for it. T3, customizable Claude workspaces, and installable Claude Artifacts already point this way.</p>
+</div>
+</div>
+<div class="two">
+<figure>
+<svg viewBox="0 0 360 376" role="img" aria-label="Vertical SaaS needs consultants to configure one app per firm; an agent platform lets each firm fork a default app and have its agent edit it">
+<defs><marker id="ap-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="b q" x="24" y="18">Vertical SaaS today</text><text class="q s e" x="336" y="18">set up per customer</text>
+<rect class="k" x="100" y="28" width="160" height="34" rx="8"/><text class="c" x="180" y="50">Vendor's app</text>
+<path class="k" d="M180 62V80" marker-end="url(#ap-a)"/>
+<rect class="k" x="70" y="82" width="220" height="34" rx="8"/><text class="c" x="180" y="104">Consultants configure it</text>
+<path class="k" d="M180 116V128H70V144" marker-end="url(#ap-a)"/><path class="k" d="M180 128V144" marker-end="url(#ap-a)"/><path class="k" d="M180 128H290V144" marker-end="url(#ap-a)"/>
+<rect class="k" x="24" y="146" width="92" height="34" rx="8"/><rect class="k" x="134" y="146" width="92" height="34" rx="8"/><rect class="k" x="244" y="146" width="92" height="34" rx="8"/>
+<text class="c" x="70" y="168">Firm A</text><text class="c" x="180" y="168">Firm B</text><text class="c" x="290" y="168">Firm C</text>
+<path class="g" d="M24 200H336"/>
+<text class="b r" x="24" y="226">Agent platform</text><text class="q s e" x="336" y="226">each firm forks it</text>
+<rect class="t" x="70" y="236" width="220" height="34" rx="8"/><text class="c" x="180" y="258">Default app, in your files</text>
+<path class="k" d="M180 270V282H70V298" marker-end="url(#ap-a)"/><path class="k" d="M180 282V298" marker-end="url(#ap-a)"/><path class="k" d="M180 282H290V298" marker-end="url(#ap-a)"/>
+<rect class="k" x="24" y="300" width="92" height="62" rx="8"/><rect class="k" x="134" y="300" width="92" height="62" rx="8"/><rect class="k" x="244" y="300" width="92" height="62" rx="8"/>
+<text class="b c" x="70" y="320">Firm A</text><text class="b c" x="180" y="320">Firm B</text><text class="b c" x="290" y="320">Firm C</text>
+<text class="q s c" x="70" y="337">own copy</text><text class="q s c" x="180" y="337">own copy</text><text class="q s c" x="290" y="337">own copy</text>
+<text class="r s c" x="70" y="354">agent edits</text><text class="r s c" x="180" y="354">agent edits</text><text class="r s c" x="290" y="354">agent edits</text>
+</svg>
+<figcaption>The same customization, done by consultants on one shared product versus by each firm's agent on its own copy.</figcaption>
+</figure>
+<div>
+<style>.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:22px 16px;margin:6px 0 24px}.apps svg{display:block;width:100%;max-width:200px;height:auto;color:var(--ink)}.apps b{display:block;font-size:15px;margin-top:8px}.apps span{display:block;font-size:14px;color:var(--grey);line-height:1.4}</style>
+<h3>Where apps will show up</h3>
+<p>Apps need containers, and a container can itself be an app. These are already common:</p>
+<div class="apps">
+<div><svg viewBox="0 0 120 80" role="img" aria-label="Split terminal panes"><rect class="k" x="2" y="2" width="116" height="76" rx="4"/><path class="k" d="M62 2V78M62 40H118"/><path class="g" d="M10 14H44M10 24H52M10 34H38M10 44H48M10 54H30M70 14H104M70 24H96M70 52H108M70 62H90"/></svg><b>Split panes</b><span>Like tmux; the better coding-agent apps already work this way.</span></div>
+<div><svg viewBox="0 0 120 80" role="img" aria-label="An app inside a chat message"><rect class="k" x="2" y="2" width="116" height="76" rx="4"/><rect class="g" x="10" y="9" width="58" height="12" rx="6"/><rect class="g" x="52" y="26" width="58" height="12" rx="6"/><rect class="rb" x="10" y="44" width="72" height="28" rx="6"/><path class="rl" d="M22 66V58M32 66V53M42 66V60M52 66V51M62 66V56"/></svg><b>App inside a message</b><span>The default pattern; apps in a sidebar became standard in 2025–26.</span></div>
+<div><svg viewBox="0 0 120 80" role="img" aria-label="An app with chat in a sidebar"><rect class="k" x="2" y="2" width="116" height="76" rx="4"/><path class="k" d="M86 2V78"/><rect class="rl" x="8" y="8" width="72" height="64" rx="3"/><path class="g" d="M8 20H80M8 32H80M8 44H80M8 56H80M32 8V72M56 8V72"/><rect class="g" x="92" y="10" width="20" height="8" rx="4"/><rect class="g" x="92" y="24" width="20" height="8" rx="4"/><rect class="g" x="92" y="38" width="20" height="8" rx="4"/></svg><b>App first, chat on the side</b><span>The app leads and chat assists, as in Claude in Excel.</span></div>
+</div>
+<p>And these are coming too:</p>
+<div class="apps">
+<div><svg viewBox="0 0 120 80" role="img" aria-label="An infinite canvas with scattered cards"><g class="qd"><circle cx="8" cy="8" r="1"/><circle cx="24" cy="8" r="1"/><circle cx="40" cy="8" r="1"/><circle cx="56" cy="8" r="1"/><circle cx="72" cy="8" r="1"/><circle cx="88" cy="8" r="1"/><circle cx="104" cy="8" r="1"/><circle cx="8" cy="24" r="1"/><circle cx="24" cy="24" r="1"/><circle cx="40" cy="24" r="1"/><circle cx="56" cy="24" r="1"/><circle cx="72" cy="24" r="1"/><circle cx="88" cy="24" r="1"/><circle cx="104" cy="24" r="1"/><circle cx="8" cy="40" r="1"/><circle cx="24" cy="40" r="1"/><circle cx="40" cy="40" r="1"/><circle cx="56" cy="40" r="1"/><circle cx="72" cy="40" r="1"/><circle cx="88" cy="40" r="1"/><circle cx="104" cy="40" r="1"/><circle cx="8" cy="56" r="1"/><circle cx="24" cy="56" r="1"/><circle cx="40" cy="56" r="1"/><circle cx="56" cy="56" r="1"/><circle cx="72" cy="56" r="1"/><circle cx="88" cy="56" r="1"/><circle cx="104" cy="56" r="1"/><circle cx="8" cy="72" r="1"/><circle cx="24" cy="72" r="1"/><circle cx="40" cy="72" r="1"/><circle cx="56" cy="72" r="1"/><circle cx="72" cy="72" r="1"/><circle cx="88" cy="72" r="1"/><circle cx="104" cy="72" r="1"/></g><path class="g" d="M42 24C52 24 48 42 58 42M90 44C98 44 94 62 100 62"/><rect class="f" x="12" y="14" width="30" height="20" rx="3"/><rect class="rb" x="58" y="31" width="32" height="22" rx="3"/><rect class="f" x="100" y="52" width="34" height="20" rx="3"/></svg><b>Infinite canvas</b><span>Like tldraw: room for ComfyUI-style pipelines or Figma-like designs, each piece an app.</span></div>
+<div><svg viewBox="0 0 120 80" role="img" aria-label="Overlapping desktop windows"><rect class="f" x="6" y="6" width="62" height="42" rx="3"/><path class="k" d="M6 14H68"/><rect class="f" x="28" y="20" width="62" height="42" rx="3"/><path class="k" d="M28 28H90"/><rect class="f" x="52" y="32" width="62" height="42" rx="3"/><rect class="rl" x="52" y="32" width="62" height="42" rx="3"/><path class="rl" d="M52 40H114"/></svg><b>Overlapping windows</b><span>The classic desktop.</span></div>
+<div><svg viewBox="0 0 120 80" role="img" aria-label="A grid of resizable panels"><rect class="k" x="4" y="4" width="62" height="42" rx="3"/><rect class="k" x="70" y="4" width="46" height="19" rx="3"/><rect class="k" x="70" y="27" width="46" height="19" rx="3"/><rect class="k" x="4" y="50" width="112" height="26" rx="3"/><path class="g" d="M14 40V30M24 40V22M34 40V26M44 40V16M54 40V24"/><path class="rl" d="M10 70L28 62L46 66L64 58L82 61L108 56"/></svg><b>Resizable panels</b><span>A fixed grid of panels, like a Metabase dashboard.</span></div>
+</div>
+</div>
+</div>
+<ul class="refs">
+<li><b>OpenCode Rune</b> OpenCode's new native desktop app, rewritten in Rust on the team's own UI framework, Rune.</li>
+<li><b>Also named</b> Rex.</li>
+</ul>
+</div></section>
+
+<section class="band" id="conversations"><div class="wrap">
+<p class="tag">Separation of session and conversation</p>
+<h2>You talk in a conversation; the agent works in a session</h2>
+<div class="two">
+<div>
+<div class="tp">
+<div><b>Today</b>Most coding-agent apps show you the agent session itself: every tool call and every intermediate message.</div>
+<div class="p"><b>Proposed</b>What you see is a separate conversation, like a Slack channel, an iMessage chat, a WhatsApp thread or an email thread.</div>
+</div>
+<p>The agent posts to the conversation on purpose, through a tool, instead of everything it says being piped to you. The session still exists, but opening it is like reading source code: a way to inspect and debug, not the main screen.</p>
+<p>The author expects the agentic development environments of 2025–26 that wrap coding-agent sessions, such as T3, to hit the same wall Cursor hit. Most, they suspect, won't survive the shift, because of the innovator's dilemma: it is hard to rebuild around a new model while the current product still works.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 322" role="img" aria-label="The session holds every step; only deliberate post_message calls reach the conversation">
+<defs><marker id="se-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="rf" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="b" x="24" y="18">Session</text><text class="q s" x="24" y="34">every step the agent takes</text>
+<text class="b" x="212" y="18">Conversation</text><text class="q s" x="212" y="34">what you read</text>
+<rect class="k" x="24" y="46" width="164" height="244" rx="8"/>
+<text class="s m" x="36" y="70">read 3 files</text>
+<text class="s m" x="36" y="94">grep 'login'</text>
+<text class="s m" x="36" y="118">edit auth.ts</text>
+<text class="s m" x="36" y="142">run tests: 2 fail</text>
+<text class="s m r b" x="36" y="166">post_message</text>
+<text class="s m" x="36" y="190">edit auth.ts</text>
+<text class="s m" x="36" y="214">run tests: pass</text>
+<text class="s m" x="36" y="238">open pull request</text>
+<text class="s m r b" x="36" y="262">post_message</text>
+<rect class="t" x="212" y="46" width="124" height="244" rx="8"/>
+<rect class="f" x="220" y="141" width="108" height="42" rx="12"/><text class="s" x="230" y="158">Found the bug.</text><text class="s" x="230" y="174">Fixing it now.</text>
+<rect class="f" x="220" y="237" width="108" height="42" rx="12"/><text class="s" x="230" y="254">Fixed. The PR</text><text class="s" x="230" y="270">is ready.</text>
+<path class="rl" d="M130 162H217" marker-end="url(#se-r)"/><path class="rl" d="M130 258H217" marker-end="url(#se-r)"/>
+<text class="q s" x="24" y="312">open the session to debug, like code</text>
+</svg>
+<figcaption>A made-up coding task. Nine steps happen in the session; two messages reach you, and only because the agent chose to send them.</figcaption>
+</figure>
+</div>
+<ul class="refs">
+<li><b>Claude Duet</b> Anthropic's proactive agent app, in research preview since October 2026; it keeps working in the cloud and checks in before acting.</li>
+<li><b>Grok Bot</b> xAI's always-on agents: each bot has a name, a job, and a cloud computer of its own.</li>
+<li><b>Dots</b> OpenAI's always-on agents inside ChatGPT, launched September 2026.</li>
+</ul>
+</div></section>
+
+<section class="band" id="inbox"><div class="wrap">
+<p class="tag">Inbox</p>
+<h2>Day to day, you work from an inbox</h2>
+<div class="two">
+<div>
+<p>Rather than reading through conversations, people will mostly act on a focused inbox of approvals and questions.</p>
+<p>The inbox should also host apps specific to each organization, for reviewing work in progress that needs a human. An accounting firm might have its own screen for checking a tax form an agent has flagged.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 320" role="img" aria-label="Agents and workflows send approvals, questions and reviews to one inbox; a review opens the firm's own app">
+<defs><marker id="ib-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ib-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="rf" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="k" x="24" y="10" width="92" height="34" rx="8"/><rect class="k" x="134" y="10" width="92" height="34" rx="8"/><rect class="k" x="244" y="10" width="92" height="34" rx="8"/>
+<text class="c" x="70" y="32">Agent</text><text class="c" x="180" y="32">Agent</text><text class="c" x="290" y="32">Workflow</text>
+<path class="k" d="M70 44V72" marker-end="url(#ib-a)"/><path class="k" d="M180 44V72" marker-end="url(#ib-a)"/><path class="k" d="M290 44V72" marker-end="url(#ib-a)"/>
+<rect class="t" x="24" y="74" width="312" height="170" rx="8"/><text class="b" x="40" y="98">Inbox</text>
+<rect class="f" x="40" y="110" width="280" height="34" rx="6"/><text x="52" y="132"><tspan class="b">Approve:</tspan> send the quote to Acme?</text>
+<rect class="f" x="40" y="152" width="280" height="34" rx="6"/><text x="52" y="174"><tspan class="b">Answer:</tspan> which supplier to use?</text>
+<rect class="rb" x="40" y="194" width="280" height="34" rx="6"/><text x="52" y="216"><tspan class="b">Review:</tspan> a flagged tax form</text>
+<path class="rl" d="M180 228V264" marker-end="url(#ib-r)"/><text class="q s" x="188" y="258">opens</text>
+<rect class="rb" x="70" y="266" width="220" height="40" rx="8"/><text class="b c" x="180" y="291">Your firm's review app</text>
+</svg>
+<figcaption>Made-up inbox items. Approvals and questions are generic; reviews open an app built for that organization.</figcaption>
+</figure>
+</div>
+<ul class="refs">
+<li><b>Also named</b> MS Today by @nicbstme.</li>
+</ul>
+</div></section>
+
+<section class="band" id="listeners"><div class="wrap">
+<p class="tag">Listeners, monitors, single-tenant data</p>
+<h2>Agents should set up their own triggers</h2>
+<div class="two">
+<div>
+<p>Agents should be able to subscribe to streams of events from the outside world, per tenant: live WebSocket feeds, Kafka streams, CDC (an event for every change in a database), and so on.</p>
+<p>A listener turns raw events into signals worth acting on, with plain code or with an agent's judgment. It should be buildable on the spot, rather than waiting for the platform to add a new integration. The doc's example is a request that keeps changing:</p>
+<ul>
+<li>"Run my agent on every incoming email, after a filter."</li>
+<li>"Actually, batch emails across all my accounts."</li>
+<li>"For the next week, handle anything from acmecorp.com right away. It's time-sensitive."</li>
+</ul>
+<p>Today, agent products such as Grok Bot, Meta's Muse and Instinct mostly offer an hourly scheduled run, or custom webhook plugins. A listener is a strict superset: a scheduled run is just a listener whose only event is the clock.</p>
+</div>
+<figure>
+<svg viewBox="0 0 360 276" role="img" aria-label="Many event sources feed a listener that filters and decides; its signal starts an agent run; the clock is just one source">
+<defs><marker id="ls-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="k" x="24" y="12" width="132" height="34" rx="8"/><rect class="k" x="24" y="56" width="132" height="34" rx="8"/><rect class="k" x="24" y="100" width="132" height="34" rx="8"/><rect class="k" x="24" y="144" width="132" height="34" rx="8"/><rect class="k d" x="24" y="188" width="132" height="34" rx="8"/>
+<text x="38" y="34">New email</text><text x="38" y="78">Kafka stream</text><text x="38" y="122">DB change (CDC)</text><text x="38" y="166">WebSocket feed</text><text class="q" x="38" y="210">Clock (cron)</text>
+<path class="k" d="M156 29L194 92" marker-end="url(#ls-a)"/><path class="k" d="M156 73L194 104" marker-end="url(#ls-a)"/><path class="k" d="M156 117L194 116" marker-end="url(#ls-a)"/><path class="k" d="M156 161L194 128" marker-end="url(#ls-a)"/><path class="k d" d="M156 205L194 140" marker-end="url(#ls-a)"/>
+<rect class="rb" x="196" y="80" width="140" height="70" rx="8"/>
+<text class="b c" x="266" y="104">Listener</text><text class="q s c" x="266" y="122">filters and decides,</text><text class="q s c" x="266" y="138">by code or by agent</text>
+<path class="k" d="M266 150V186" marker-end="url(#ls-a)"/><text class="q s" x="274" y="172">signal</text>
+<rect class="k" x="196" y="188" width="140" height="34" rx="8"/><text class="b c" x="266" y="210">Agent run</text>
+<text class="q s" x="24" y="246">Today the clock is often</text><text class="q s" x="24" y="262">the only trigger.</text>
+</svg>
+<figcaption>The listener (red) is the new piece. A clock-based schedule becomes one event source among many.</figcaption>
+</figure>
+</div>
+<ul class="refs">
+<li><b>Claude Code Monitor</b> A Claude Code tool for watching a background process and reacting as output arrives.</li>
+<li><b>Grok Bot</b> The doc mentions a planned feature in this direction.</li>
+</ul>
+</div></section>
+
+<style>dl.gl{display:grid;gap:2px 28px;margin:24px 0 0}@media(min-width:760px){dl.gl{grid-template-columns:max-content minmax(0,1fr)}}dl.gl dt{font-weight:700}dl.gl dd{margin:0 0 12px;max-width:66ch}</style>
+<section class="band" id="glossary"><div class="wrap">
+<h2>Glossary</h2>
+<dl class="gl">
+<dt>Actor</dt><dd>A small independent process with its own state that communicates only by messages.</dd>
+<dt>Harness</dt><dd>The code around a model that runs the agent loop: prompts, tools, memory, hooks.</dd>
+<dt>Temporal</dt><dd>An open-source durable-execution engine. It records each step so long jobs survive crashes and restarts.</dd>
+<dt>Tenant</dt><dd>One customer's walled-off space on a shared platform.</dd>
+<dt>Sandbox, snapshot</dt><dd>A disposable cloud computer, and its saved state, which can be cloned.</dd>
+<dt>VM</dt><dd>Virtual machine: a whole computer simulated in software.</dd>
+<dt>POSIX</dt><dd>The standard behind Unix-style files, folders and permissions.</dd>
+<dt>RBAC</dt><dd>Role-based access control: rights depend on your role.</dd>
+<dt>jj</dt><dd>Jujutsu, a newer version-control tool that works with git repositories.</dd>
+<dt>MCP</dt><dd>Model Context Protocol: a standard way to connect agents to tools and data.</dd>
+<dt>Deterministic step</dt><dd>Code that gives the same result every time, with no model judgment.</dd>
+<dt>Vertical SaaS</dt><dd>Subscription software built for one industry.</dd>
+<dt>ADE</dt><dd>Agentic development environment: an app built around coding agents.</dd>
+<dt>Innovator's dilemma</dt><dd>A successful product struggles to adopt a new approach that undercuts what already works.</dd>
+<dt>WebSocket (WSS)</dt><dd>A live, two-way connection between programs.</dd>
+<dt>Kafka</dt><dd>A widely used system for high-volume streams of events.</dd>
+<dt>CDC</dt><dd>Change data capture: an event for every change in a database.</dd>
+<dt>Cron, webhook</dt><dd>A cron job runs on a fixed schedule; a webhook is a URL another service calls when something happens.</dd>
+<dt>tmux, tldraw, Metabase, n8n</dt><dd>A terminal splitter, an infinite-canvas whiteboard, a dashboard tool, and a drag-and-drop automation builder.</dd>
+</dl>
+</div></section>
+
+<style>footer p,footer li{font-size:15px;color:var(--grey)}footer ul{padding-left:18px;margin:0}</style>
+<footer class="band"><div class="wrap">
+<p>Rewritten from the "Agent platform 2027" notes. The opinions are the author's. Notes on named products were checked against public sources in December 2026; items under "Also named" could not be confirmed and are left as the doc lists them.</p>
+<ul>
+<li><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem">Anthropic: Formalizing Fermat's Last Theorem</a></li>
+<li><a href="https://www.mindstudio.ai/blog/grokbot-xai-persistent-ai-agents/">What is Grokbot? (MindStudio)</a></li>
+<li><a href="https://www.rivet.dev/actors">Rivet Actors</a></li>
+<li><a href="https://thenewstack.io/vercel-launches-eve-an-open-source-framework-that-treats-agents-as-directories/">Vercel launches eve (The New Stack)</a></li>
+<li><a href="https://developers.cloudflare.com/agents/harnesses/pi/extensions/">Pi Durable extensions (Cloudflare docs)</a></li>
+<li><a href="https://e2b.dev/docs/storage/archil">Archil storage (E2B docs)</a></li>
+<li><a href="https://aws.amazon.com/blogs/storage/orchestrating-multi-agent-ai-architectures-with-amazon-s3-files/">Amazon S3 Files for multi-agent pipelines (AWS)</a></li>
+<li><a href="https://alphasignal.ai/news/opencode-rune-rebuilds-its-desktop-client-in-rust-for-100x-faster-performance">OpenCode Rune (AlphaSignal)</a></li>
+<li><a href="https://siliconangle.com/2026/10/22/anthropic-introduces-claude-duet-a-proactive-ai-agent-for-professionals/">Claude Duet (SiliconANGLE)</a></li>
+<li><a href="https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/">OpenAI Dots (TechCrunch)</a></li>
+</ul>
+</div></footer>
+
+</body>
+</html>
