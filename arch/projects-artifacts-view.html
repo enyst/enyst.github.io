@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifacts view prototypes</title>
+<meta name="claude:search" content="Six clickable prototypes of an artifacts view for OpenHands Canvas: a right-side tab, a folded Project tab, a sidebar shelf, a split pane, a project desk and an open command. Each mock app lets you open, keep and filter agent-made files, inside a project and in a plain conversation. Paper-toned, book-like interface mockups with a recommendation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#f3e7d3,#241c17);--raised:light-dark(#f8f0e1,#352c25);--shade:light-dark(#ebdcc4,#2c231d);--deep:light-dark(#dfceb4,#1b1511);
+--ink:light-dark(#241c17,#f3e7d3);--ink2:light-dark(#5a4d42,#cabca6);--muted:light-dark(#615448,#b5a590);--faint:#8c7d6d;--onink:light-dark(#f8f0e1,#241c17);
+--rule:light-dark(#cabca6,#51453c);--rule2:light-dark(#daceba,#3d332b);--strong:light-dark(#826f5d,#8c7d6d);--hover:light-dark(#e1cfb5,#3d332b);--sel:light-dark(#e9d0b5,#453b33);
+--spot:light-dark(#9a2616,#c9b974);--spotsoft:light-dark(#ead4c0,#3e3526);--ok:light-dark(#45572f,#c3d4a6);--oksoft:light-dark(#e2d9c3,#3d392e);--warn:light-dark(#724d16,#dba25c);--warnsoft:light-dark(#e6d8c0,#413122);--note:light-dark(#5b4130,#c9ab94);--imp:light-dark(#6a3b56,#cfa6bd);
+--shadow:0 1px 2px rgba(36,28,23,.08),0 12px 32px rgba(36,28,23,.14);
+--serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+button{font:500 15px/20px var(--serif);color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--spot);outline-offset:2px}
+a{color:var(--spot)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{padding:48px 0 20px}
+h1{font-size:44px;line-height:1.05;font-weight:500;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:20px;line-height:1.5;color:var(--ink2);max-width:40em;margin:0;text-wrap:pretty}
+.note{font-style:italic;color:var(--muted);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--strong);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:0 14px;height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--onink)}
+.opts{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px;scroll-snap-type:x mandatory}
+.opts button{flex:none;scroll-snap-align:start;border:1px solid var(--rule);background:var(--raised);border-radius:6px;padding:10px 14px;text-align:left;min-height:44px;width:180px}
+.opts button b{display:block;font-weight:600}
+.opts button span{font-size:13px;color:var(--muted);font-style:italic}
+.opts button[aria-pressed=true]{background:var(--sel);border-color:var(--ink)}
+.rec{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--spot);margin-left:6px}
+/* mock window */
+.app{border:1px solid var(--rule);border-radius:8px;background:var(--page);display:grid;grid-template-columns:200px minmax(0,1fr) auto;height:560px;overflow:hidden;position:relative}
+.side{background:var(--shade);border-right:1px solid var(--rule);padding:12px 10px;overflow:auto;font-size:14px}
+.side .back{color:var(--muted);font-size:13px;margin-bottom:10px}
+.side h4{font-size:18px;margin:0 0 10px;font-weight:500}
+.side .lab{font:600 10.5px/16px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.row{display:flex;gap:8px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:6px 8px;border-radius:4px;font-size:14px;min-height:34px}
+.row:hover{background:var(--hover)}.row.on{background:var(--sel);font-weight:600}
+.row small{margin-left:auto;font:500 10.5px var(--mono);color:var(--muted)}
+.main{display:flex;flex-direction:column;overflow:hidden}
+.mhead{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--rule);min-height:48px;flex-wrap:wrap}
+.mhead .t{font-weight:600}
+.mhead .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--strong);border-radius:100px;padding:2px 10px;background:var(--raised);font-size:13px;min-height:28px}
+.chat{flex:1;overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:34em;font-size:15.5px;line-height:1.5}
+.msg.me{align-self:flex-end;background:var(--shade);border-radius:6px;padding:8px 12px}
+.msg .who{font:600 10.5px/16px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.achip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--raised);border-radius:4px;padding:2px 8px;font-size:14px;margin:2px 0;color:var(--ink)}
+.achip:hover{border-color:var(--ink)}
+.composer{margin:0 16px 14px;border:1px solid var(--strong);border-radius:8px;background:var(--raised);padding:10px 14px;color:var(--muted);font-style:italic;font-size:15px}
+.drawer{width:340px;border-left:1px solid var(--rule);background:var(--page);display:flex;flex-direction:column;overflow:hidden}
+.drawer.wide{width:460px}
+.strip{display:flex;gap:2px;border-bottom:1px solid var(--rule);padding:6px 8px 0;overflow-x:auto}
+.strip button{border:0;background:transparent;padding:6px 10px;border-bottom:2px solid transparent;font-size:14px;flex:none}
+.strip button.on{border-color:var(--ink);font-weight:600}
+.strip button.dim{color:var(--muted)}
+.dbody{flex:1;overflow:auto;padding:12px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tools button{border:1px solid var(--rule);background:var(--raised);border-radius:100px;padding:2px 10px;font-size:13px;min-height:30px}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tile{border:1px solid var(--rule);border-radius:6px;background:var(--raised);padding:0;text-align:left;overflow:hidden}
+.tile:hover{border-color:var(--ink)}
+.tile .thumb{height:70px;background:var(--deep);display:block;position:relative;overflow:hidden}
+.tile .cap{padding:6px 8px;font-size:13.5px;line-height:1.3;display:block}
+.tile .cap i{display:block;color:var(--muted);font-size:12px}
+.list .row{border-bottom:1px solid var(--rule2);border-radius:0;min-height:44px}
+.ico{flex:none;width:26px;height:26px;border-radius:4px;display:grid;place-items:center;font:500 9.5px var(--mono);border:1px solid var(--rule);background:var(--raised);color:var(--ink2)}
+.ico.ap{border-color:var(--ink);color:var(--ink)}
+.meta{display:block;font-size:12px;color:var(--muted);font-style:italic;font-weight:400}
+.viewer{display:flex;flex-direction:column;height:100%}
+.vhead{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.vhead .t{font-weight:600}
+.vhead .sp{flex:1}
+.vbtn{border:1px solid var(--strong);background:var(--raised);border-radius:4px;padding:0 10px;height:32px;font-size:13.5px}
+.vbtn.pri{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.vbody{flex:1;overflow:auto;padding:14px 16px;background:var(--raised)}
+.prov{font-size:12.5px;color:var(--muted);font-style:italic;padding:6px 12px;border-top:1px solid var(--rule2)}
+.pop{position:absolute;z-index:5;background:var(--raised);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);width:320px;padding:8px}
+.pal{position:absolute;inset:0;background:rgba(36,28,23,.45);display:flex;justify-content:center;align-items:flex-start;padding-top:70px;z-index:6}
+.pal .box{width:min(520px,92%);background:var(--raised);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;font:16px var(--serif);padding:14px 16px;color:var(--ink)}
+.desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.desk .tile .thumb{height:96px}
+/* artifact renderings */
+.dash h5{margin:0 0 8px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.kpis div{background:var(--page);border:1px solid var(--rule2);border-radius:4px;padding:6px 8px;font-size:12px;color:var(--muted)}
+.kpis b{display:block;font-size:20px;color:var(--ink);font-weight:500}
+.brow{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:3px 0}
+.brow span:first-child{width:90px;color:var(--ink2)}
+.brow i{display:block;height:10px;background:var(--ink);border-radius:2px}
+.brow i.w{background:var(--warn)}
+.doc h5{font-size:20px;margin:0 0 8px;font-weight:500}.doc p{margin:0 0 10px;font-size:15px}.doc li{font-size:15px}
+table.csv{border-collapse:collapse;font:12.5px var(--mono);width:100%}
+table.csv td,table.csv th{border-bottom:1px solid var(--rule2);padding:4px 6px;text-align:left}
+.mono{flex:none;width:26px;height:26px;border-radius:6px;background:var(--ink);color:var(--onink);display:grid;place-items:center;font:600 14px var(--serif)}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px;max-width:900px}
+.states>div{background:var(--shade);border-radius:6px;padding:6px}
+.states p{margin:4px 8px 4px;font-size:13.5px;color:var(--ink2)}
+@media(max-width:700px){.states{grid-template-columns:minmax(0,1fr)}}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--spot);margin-right:5px;vertical-align:1px}
+.live{font:500 10px var(--mono);color:var(--ok);background:var(--oksoft);border-radius:2px;padding:1px 5px}
+/* write-up */
+section.why{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin:22px 0 10px}
+section.why h3{font-size:22px;margin:0 0 6px;font-weight:500}
+section.why p{margin:0 0 10px;text-wrap:pretty}
+.facts{border-top:1px solid var(--ink);margin:0}
+.facts div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;border-bottom:1px solid var(--rule2);padding:7px 0;font-size:15px}
+.facts dt{color:var(--muted);font-style:italic}.facts dd{margin:0}
+.recbox{margin:40px 0 20px;border-top:1px solid var(--ink);padding-top:18px}
+.recbox h2{font-size:30px;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+.recbox ol{padding-left:22px;max-width:44em}.recbox li{margin-bottom:8px}
+.scale{display:grid;gap:6px;margin:14px 0;max-width:640px}
+.scale div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.scale i{display:block;height:12px;background:var(--ink);border-radius:2px}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}.side{display:none}.drawer,.drawer.wide{width:auto;border-left:0;border-top:1px solid var(--rule);max-height:520px}.chat{max-height:340px}section.why{grid-template-columns:minmax(0,1fr)}.desk{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Six ways to find what the agents made</h1>
+<p class="lede">Two users asked for a running list of what an agent produced. Here are six shapes for it, each a working mock: open an artifact, add an app, switch between a project and a plain conversation. My pick is at the bottom: no new right-side tab; the apps agents make live in the left sidebar under <b>Apps</b>, beside the conversations, and everything else folds into the Project tab.</p>
+<div class="bar">
+<div class="seg" role="group" aria-label="Context">
+<button id="cx-project" aria-pressed="true">Inside a project</button>
+<button id="cx-plain" aria-pressed="false">Plain conversation</button>
+</div>
+<span class="note">Sample project and files, made up for the mock.</span>
+</div>
+<div class="opts" id="opts" role="group" aria-label="Prototype"></div>
+</header>
+
+<div class="app" id="app"></div>
+
+<section class="why" id="why"></section>
+
+<div class="recbox">
+<h2>What I would build first</h2>
+<p style="max-width:44em;margin:0 0 10px">C and B together. They add no tab to the crowded right side, they treat a dashboard or a small app as something you return to and use, not a file you dig up, and they give the plain conversation only the smallest thing: a count chip and the links already in the messages.</p>
+<div class="scale" aria-label="New screen space each option takes, relative">
+<div><span>F · Open command</span><i style="width:4%"></i></div>
+<div><span>B · Folded Project tab</span><i style="width:10%"></i></div>
+<div><span>C · Shelf in the sidebar</span><i style="width:22%"></i></div>
+<div><span>D · Side-by-side pane</span><i style="width:45%"></i></div>
+<div><span>A · Artifacts tab</span><i style="width:55%"></i></div>
+<div><span>E · Project desk</span><i style="width:80%"></i></div>
+</div>
+<p class="note" style="margin:0 0 14px">Bars show how much new, always-present screen each option asks for, by my estimate.</p>
+<h3 style="font-size:20px;font-weight:500;margin:18px 0 6px">Every state of an Apps row</h3>
+<div class="states">
+<div><div class="row"><span class="mono" aria-hidden="true">R</span><span>Release dashboard</span></div><p>A page, nothing new. Says nothing.</p></div>
+<div><div class="row"><span class="mono" aria-hidden="true">R</span><span>Release dashboard<span class="meta"><b class="dot" aria-hidden="true"></b>Updated</span></span></div><p>A new version since you last opened it.</p></div>
+<div><div class="row"><span class="mono" aria-hidden="true">I</span><span>Issue triage board<span class="meta">Running</span></span></div><p>A served app, up.</p></div>
+<div><div class="row"><span class="mono" aria-hidden="true">I</span><span>Issue triage board<span class="meta">Starting…</span></span></div><p>After you press Start.</p></div>
+<div><div class="row"><span class="mono" aria-hidden="true">I</span><span>Issue triage board<span class="meta">Stopped</span></span></div><p>The workspace is down or you stopped it. Opening offers Start.</p></div>
+<div><div class="row"><span class="mono" aria-hidden="true">I</span><span>Issue triage board<span class="meta" style="color:var(--spot)">Didn’t start</span></span></div><p>Start failed. Opening shows the last lines of output and “Ask Build triage board to fix it”.</p></div>
+</div>
+<ol>
+<li><b>Apps</b> is the one new idea. An HTML page or an app an agent built gets a row in the project’s sidebar under “Apps”, opens in the main area like a conversation, and always shows its latest version. Where it came from moves into a menu and the one-line “Ask … to change this”.</li>
+<li><b>Everything else</b> lives where project files already are: the Project tab’s Files list becomes “Files”, with a <i>Made by agents / Added by you</i> filter and a scope switch for <i>This conversation / Whole project</i>. No new tab.</li>
+<li><b>Plain conversations</b> get a count chip in the header (“3 files”), opening a short popover list. No panel, no Apps: the chip is also the nudge to “Turn into project”.</li>
+<li><b>Later</b>: the open command (F) for search across projects, once there are enough artifacts to need it.</li>
+</ol>
+<p class="note">Server work this needs: an artifact record with an <code>in_apps</code> mark and a stable name across versions (the agent rewriting <code>release-dashboard.html</code> updates the app instead of adding a second one). A served app also needs its start command and port recorded, and a way for Canvas to reach that port. Today’s project files have none of these.</p>
+</div>
+<footer>Prototypes for discussion; nothing here is built. Colours and type follow the Paper theme.</footer>
+</div>
+
+<script>
+{
+const A=[
+{id:'dash',name:'Release dashboard',file:'release-dashboard.html',kind:'app',run:'page',by:'Track CI for 1.64',when:'updated 12 min ago',v:7,mine:false,conv:'w1'},
+{id:'chg',name:'Changelog draft',file:'CHANGELOG-1.64.md',kind:'doc',by:'Coordinator',when:'2 h ago',v:3,mine:false,conv:'c'},
+{id:'perf',name:'Startup time, before and after',file:'startup-perf.html',kind:'app',run:'page',by:'Profile cold start',when:'yesterday',v:2,mine:false,conv:'w2'},
+{id:'plan',name:'Settings migration plan',file:'migration-plan.md',kind:'doc',by:'Plan settings migration',when:'yesterday',v:1,mine:false,conv:'w3'},
+{id:'bench',name:'Benchmark results',file:'bench.csv',kind:'data',by:'Profile cold start',when:'yesterday',v:1,mine:false,conv:'w2'},
+{id:'tri',name:'Issue triage board',file:'apps/triage, served by npm run dev on port 5173',kind:'app',run:'server',port:5173,by:'Build triage board',when:'running since 9:40',v:4,mine:false,conv:'w4'},
+{id:'brief',name:'Release brief',file:'release-brief.pdf',kind:'doc',by:'You',when:'3 days ago',v:1,mine:true,conv:'c'}
+];
+const CONV=[{id:'c',t:'Coordinator',s:'Working'},{id:'w1',t:'Track CI for 1.64',s:'Needs you'},{id:'w2',t:'Profile cold start',s:'Idle'},{id:'w3',t:'Plan settings migration',s:'Resolved'},{id:'w4',t:'Build triage board',s:'Working'}];
+const PLAIN=['chg','plan','bench'];
+const OPTS=[
+{k:'A',t:'Artifacts tab',s:'a new right-side tab'},
+{k:'B',t:'Folded into Project',s:'no new tab',rec:1},
+{k:'C',t:'Apps in the sidebar',s:'pages and running apps beside conversations',rec:1},
+{k:'D',t:'Side-by-side pane',s:'opens beside the chat'},
+{k:'E',t:'Project desk',s:'outputs are the front page'},
+{k:'F',t:'Open command',s:'no screen at all'}
+];
+const WHY={
+A:{h:'A new tab on the right, as you first suggested',p:['The drawer gets an <b>Artifacts</b> tab. Apps sit on top as tiles with a live thumbnail; below, everything made, newest first, with a scope switch for this conversation or the whole project. Opening one fills the drawer; “Open wide” gives it the main area.','It is the most familiar shape and the quickest to build. It also adds a fifth tab to a strip you already find crowded, and it keeps artifacts one level away: you have to remember the tab is there.'],f:[['Where','Right drawer, new tab'],['Provenance','A line under each row; a filter by worker'],['Living apps','Tiles under “Apps”, open in the drawer'],['Plain chat','Same tab, this conversation only'],['Cost','Small: reuses the Files preview']]},
+B:{h:'No new tab: the Project tab’s Files learns what was made',p:['The Project tab already lists project files. It becomes the one place for them, with two quiet filters: <i>Made by agents / Added by you</i> and <i>This conversation / Whole project</i>. Apps pin to the top of the same list.','Nothing new to learn and nothing new on screen. The weakness is that a dashboard you use every day is still a row in a list inside a tab.'],f:[['Where','Right drawer, existing Project tab'],['Provenance','One italic line, filter chips'],['Living apps','Pinned to the top of the list'],['Plain chat','A count chip in the header, popover list'],['Cost','Smallest of all']]},
+C:{h:'Apps in the left sidebar, beside the conversations',p:['Two kinds of thing count as an app: an <b>HTML page</b> an agent wrote (a dashboard, a report with controls) and a <b>running app</b> an agent built and serves from the workspace. Either can be added to <b>Apps</b>, by you or on an agent’s suggestion; Markdown, CSV and PDF stay files.','An app opens in the main area, full size, like a conversation, and always at its latest version. The bar on top is thin: its name, whether it is running, Reload, Open in new window, and a menu for versions, the source file and the conversation that made it. At the foot, one line asks that conversation to change it. Try the triage board: stop it from the ⋯ menu, then start it again.','The sidebar row says something only when it matters: <i>Updated</i> with a dot when a new version arrived, <i>Running</i> or <i>Stopped</i> for a served app. A page that is just there says nothing.'],f:[['Where','Left sidebar, an “Apps” group'],['What fits','HTML pages and apps the agents serve'],['Provenance','In the ⋯ menu and the “Ask …” line'],['Plain chat','No Apps: chips in messages, a count chip'],['Cost','Medium: an app page, a start command, a port proxy']]},
+D:{h:'A pane that opens beside the chat, only when you open something',p:['There is no list until you need one. Clicking a file link in a message opens a pane next to the chat, with a switcher at its top to step through everything made so far. Close it and it is gone.','This is the gentlest on screen space and keeps you in the conversation. It does little for the dashboard you want tomorrow, and it leans toward the single-conversation habit you would rather not encourage.'],f:[['Where','Split pane, on demand'],['Provenance','In the switcher, per item'],['Living apps','Usable while chatting, not kept'],['Plain chat','Works the same'],['Cost','Medium: a resizable split']]},
+E:{h:'The project opens on its outputs',p:['The project page leads with a desk of what it has produced: its apps rendered live, documents as cards, then the coordinator’s conversation underneath. You come back to a project to use what it made, and talk to the coordinator from there.','The boldest change, and the clearest statement that projects are where work lives now. It costs the most screen space and needs a project page that is not just the coordinator’s chat.'],f:[['Where','Project home, above the coordinator'],['Provenance','On hover and in the opened view'],['Living apps','Live tiles, the main event'],['Plain chat','Not offered: turn it into a project'],['Cost','Large: a new project home']]},
+F:{h:'No view at all: one command to open anything',p:['Ctrl+O, or “Open…” in the header, brings up a search over everything agents made, recent and Apps first, across all projects. Type two letters, press Enter, the artifact opens wide.','Zero screen space and very fast once learned. Hard to discover, and nothing reminds you a thing exists. Best as a companion to C later on.'],f:[['Where','A command palette'],['Provenance','Project and worker under each result'],['Living apps','Apps ranked first'],['Plain chat','Searches it too'],['Cost','Small: Ctrl+K already exists']]}
+};
+let S={opt:'C',cx:'project',open:null,kept:new Set(['dash','tri']),stopped:new Set(),fresh:new Set(['dash']),menu:false,mine:'all',scope:'project',tab:'art',pop:false,pal:false,q:'',conv:'c'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>A.find(a=>a.id===id);
+const ext=a=>a.file.split('.').pop().toUpperCase().slice(0,4);
+const ico=a=>`<span class="ico ${a.kind==='app'?'ap':''}" aria-hidden="true">${a.kind==='app'?'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 5.5h13M4 11V9M7 11V7.5M10 11V8.5"/></svg>':ext(a)}</span>`;
+const pool=()=>{let l=S.cx==='plain'?A.filter(a=>PLAIN.includes(a.id)):A.slice();
+ if(S.mine==='agents')l=l.filter(a=>!a.mine);if(S.mine==='you')l=l.filter(a=>a.mine);
+ if(S.cx==='project'&&S.scope==='conv')l=l.filter(a=>a.conv===S.conv);return l};
+const thumb=a=>a.kind==='app'?`<span class="thumb" aria-hidden="true">${[70,45,88,30,60].map((w,i)=>`<i style="position:absolute;left:8px;top:${10+i*11}px;height:6px;width:${w}%;background:${i==3?'var(--warn)':'var(--ink)'};opacity:.75;border-radius:2px"></i>`).join('')}</span>`
+ :`<span class="thumb" aria-hidden="true" style="background:var(--page)">${[80,92,64,85].map((w,i)=>`<i style="position:absolute;left:10px;top:${12+i*12}px;height:4px;width:${w}%;background:var(--rule);border-radius:2px"></i>`).join('')}</span>`;
+const isLive=a=>a.run==='server'&&!S.stopped.has(a.id);
+const mono=a=>`<span class="mono" aria-hidden="true">${esc(a.name[0])}</span>`;
+const appState=a=>a.run==='server'?(S.stopped.has(a.id)?'Stopped':'Running'):(S.fresh.has(a.id)?'Updated':'');
+const appRow=a=>{const st=appState(a);return `<button class="row ${S.wideId===a.id?'on':''}" data-wide="${a.id}">${mono(a)}<span>${esc(a.name)}${st?`<span class="meta">${st==='Updated'?'<b class="dot" aria-hidden="true"></b>':''}${st}</span>`:''}</span></button>`};
+const tile=a=>`<button class="tile" data-open="${a.id}">${thumb(a)}<span class="cap">${esc(a.name)}<i>${isLive(a)?'<span class="live">RUNNING</span> ':''}${esc(a.when)}</i></span></button>`;
+const row=(a,prov=true)=>`<button class="row" data-open="${a.id}">${ico(a)}<span>${esc(a.name)}${prov?`<span class="meta">${a.mine?'Added by you':esc(a.by)} · ${esc(a.when)}</span>`:''}</span>${S.kept.has(a.id)?'<small>in Apps</small>':''}</button>`;
+function render(a){
+ if(a.kind==='app'&&a.id==='dash')return `<div class="dash"><h5>Release 1.64 <span class="live">LIVE</span></h5><div class="kpis"><div><b>38/41</b>checks green</div><div><b>2</b>PRs ready</div><div><b>1</b>needs you</div></div>${[['sdk',92],['canvas',78],['docker',40,1],['docs',100],['e2e',64]].map(r=>`<div class="brow"><span>${r[0]}</span><i class="${r[2]?'w':''}" style="width:${r[1]*0.6}%"></i><span>${r[1]}%</span></div>`).join('')}<p class="note" style="margin-top:10px">Docker build waiting on a snapshot mirror. Refreshes as the worker pushes.</p></div>`;
+ if(a.id==='tri')return `<div class="dash"><h5>Triage, 1.64 milestone</h5><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${[['New',['Socket drops on sleep','Fork title lost']],['Next',['Inbox empty state','Ctrl+K misses projects']],['Done',['Padding on All projects']]].map(c=>`<div style="background:var(--page);border:1px solid var(--rule2);border-radius:4px;padding:6px"><div class="meta" style="font-style:normal;font-weight:600">${c[0]} · ${c[1].length}</div>${c[1].map(t=>`<div style="background:var(--raised);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;margin-top:6px;font-size:13px">${t}</div>`).join('')}</div>`).join('')}</div><p class="note" style="margin-top:10px">Drag cards between columns; the app writes labels back to GitHub.</p></div>`;
+ if(a.kind==='app')return `<div class="dash"><h5>Cold start, ms</h5>${[['before',100],['after',58]].map(r=>`<div class="brow"><span>${r[0]}</span><i style="width:${r[1]*0.6}%"></i><span>${r[1]==100?'2,140':'1,240'}</span></div>`).join('')}<p class="note">Drag the slider in the real page to replay runs.</p></div>`;
+ if(a.kind==='data')return `<table class="csv"><tr><th>run</th><th>before</th><th>after</th></tr>${[[1,2140,1251],[2,2098,1236],[3,2177,1229]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`;
+ if(a.id==='brief')return `<div class="doc"><h5>Release brief</h5><p class="note">PDF, 4 pages. Shown in the browser’s viewer.</p></div>`;
+ return `<div class="doc"><h5>${esc(a.name)}</h5><p>${a.id==='chg'?'Projects stay behind the experimental switch. Workers start from an agent profile; reactions and edits are on for everyone.':'Move saved settings to agent profiles in two steps, keeping the old file readable for one release.'}</p><ul><li>${a.id==='chg'?'Inbox groups every conversation by what it needs from you.':'Step one: read both, write the new one.'}</li><li>${a.id==='chg'?'Archive or delete a project and its conversations.':'Step two: drop the old reader.'}</li></ul></div>`;
+}
+function viewer(a,{wide=false,prov=true,back=true}={}){
+ const k=S.kept.has(a.id);
+ return `<div class="viewer">${'<div class="vhead">'}${back?'<button class="vbtn" data-close aria-label="Back to list">‹ Back</button>':''}<span class="t">${esc(a.name)}</span>${isLive(a)?'<span class="live">RUNNING</span>':''}<span class="sp"></span>${S.cx==='project'&&a.kind==='app'?`<button class="vbtn ${k?'':'pri'}" data-keep="${a.id}" aria-pressed="${k}">${k?'In Apps':'Add to Apps'}</button>`:''}${wide?'':'<button class="vbtn" data-wide="'+a.id+'">Open wide</button>'}</div><div class="vbody">${render(a)}</div>${prov?`<div class="prov">${a.mine?'Added by you':'Made by '+esc(a.by)} · version ${a.v} · ${esc(a.when)} · ${esc(a.file)}</div>`:''}</div>`;
+}
+function sidebar(extra=''){
+ if(S.cx==='plain')return `<nav class="side" aria-label="Sidebar"><div class="lab">Conversations</div><button class="row on">Fix flaky e2e test</button><button class="row">Draft the 1.64 notes</button><button class="row">Explain the socket fallback</button></nav>`;
+ return `<nav class="side" aria-label="Project sidebar"><div class="back">‹ All projects</div><h4>Release 1.64</h4>${extra}<div class="lab">Conversations</div>${CONV.map(c=>`<button class="row ${S.conv===c.id&&!S.wideId?'on':''}" data-conv="${c.id}"><span>${esc(c.t)}<span class="meta">${c.s}</span></span></button>`).join('')}</nav>`;
+}
+function chat(){
+ const c=S.cx==='plain'?{t:'Fix flaky e2e test'}:CONV.find(x=>x.id===S.conv);
+ const ids=S.cx==='plain'?['plan','bench']:(S.conv==='c'?['chg','dash']:A.filter(a=>a.conv===S.conv).map(a=>a.id));
+ return `<div class="chat"><div class="msg me">Where are we on the release?</div><div class="msg"><div class="who">${S.cx==='plain'?'Agent':esc(c.t)}</div>${ids.length?`I wrote it up and kept the numbers current: ${ids.map(i=>`<button class="achip" data-open="${i}">${ico(byId(i))} ${esc(byId(i).name)}</button>`).join(' ')}`:'Nothing made here yet.'}</div><div class="msg me">Thanks. I’ll check back after lunch.</div></div><div class="composer">Message ${S.cx==='plain'?'the agent':esc(c.t)}…</div>`;
+}
+function head(extra=''){
+ const c=S.cx==='plain'?'Fix flaky e2e test':CONV.find(x=>x.id===S.conv).t;
+ return `<div class="mhead"><span class="t">${esc(c)}</span><span class="sp"></span>${extra}</div>`;
+}
+function plainChip(){
+ const n=A.filter(a=>PLAIN.includes(a.id)).length;
+ return `<button class="chip" data-pop aria-expanded="${S.pop}">${n} files</button>`;
+}
+function popover(){
+ if(!S.pop)return '';
+ return `<div class="pop" style="right:16px;top:52px" role="dialog" aria-label="Files from this conversation"><div class="list">${A.filter(a=>PLAIN.includes(a.id)).map(a=>row(a,true)).join('')}</div><p class="note" style="margin:8px 6px 2px">Want these shared with other agents, and a place for the apps it makes? <a href="#" data-nop>Turn into project</a></p></div>`;
+}
+function filters(){
+ const sc=S.cx==='project'?`<button aria-pressed="${S.scope==='project'}" data-scope="project">Whole project</button><button aria-pressed="${S.scope==='conv'}" data-scope="conv">This conversation</button>`:'';
+ return `<div class="tools">${sc}<button aria-pressed="${S.mine==='all'}" data-mine="all">All</button><button aria-pressed="${S.mine==='agents'}" data-mine="agents">Made by agents</button><button aria-pressed="${S.mine==='you'}" data-mine="you">Added by you</button></div>`;
+}
+function wideMain(a,provLine=true){
+ return `<div class="main">${viewer(a,{wide:true,prov:provLine,back:false}).replace('<div class="vhead">','<div class="vhead"><button class="vbtn" data-unwide aria-label="Close">‹ '+(S.cx==='plain'?'Conversation':'Back')+'</button>')}${S.cx==='project'?`<div class="composer" style="margin-top:8px">Ask about this… <span style="font-style:normal">(goes to ${esc(a.by==='You'?'Coordinator':a.by)})</span></div>`:''}</div>`;
+}
+function appMain(a){
+ const st=appState(a),stopped=a.run==='server'&&S.stopped.has(a.id);
+ const pill=a.run==='server'?(stopped?'<span class="chip" style="border-color:var(--rule)">Stopped</span>':`<span class="live">RUNNING :${a.port}</span>`):`<span class="meta" style="font-style:normal">Page · version ${a.v}</span>`;
+ const menu=S.menu?`<div class="pop" style="right:12px;top:46px;width:260px" role="menu"><div class="list">${(a.run==='server'&&!stopped?['Stop the app']:[]).concat([`Versions (${a.v})`,'Show source in Files',`Open ${a.by}`,'Remove from Apps']).map(t=>`<button class="row" role="menuitem" ${t==='Stop the app'?`data-stop="${a.id}"`:t==='Remove from Apps'?`data-keep="${a.id}"`:'data-nop'}>${esc(t)}</button>`).join('')}</div></div>`:'';
+ const body=stopped?`<div style="display:grid;place-items:center;height:100%;text-align:center"><div><p style="margin:0 0 4px;font-size:18px">${esc(a.name)} is not running.</p><p class="note" style="margin:0 0 14px">It starts with <code>npm run dev</code> in the project workspace.</p><button class="vbtn pri" data-start="${a.id}">Start</button></div></div>`:render(a);
+ return `<div class="main" style="position:relative"><div class="vhead">${mono(a)}<span class="t">${esc(a.name)}</span>${pill}<span class="sp"></span>${stopped?'':'<button class="vbtn" data-nop>Reload</button>'}<button class="vbtn" data-nop>Open in new window</button><button class="vbtn" data-menu aria-expanded="${S.menu}" aria-label="More">⋯</button></div>${menu}<div class="vbody">${body}</div><div class="composer" style="margin-top:8px">Ask ${esc(a.by)} to change this…</div></div>`;
+}
+function draw(){
+ const o=S.opt;let h='';
+ const open=S.open&&byId(S.open);
+ const wide=S.wideId&&byId(S.wideId);
+ const strip=(on)=>`<div class="strip" role="tablist">${(S.cx==='project'?['Project','Artifacts','Browser','Usage']:['Files','Artifacts','Commits','Terminal','Browser']).filter(t=>o==='A'||t!=='Artifacts').map(t=>`<button role="tab" class="${t===on?'on':'dim'}" aria-selected="${t===on}">${t}</button>`).join('')}</div>`;
+ if(o==='A'){
+  const l=pool();const kept=l.filter(a=>S.kept.has(a.id));
+  const body=open?viewer(open):`${filters()}${S.cx==='project'&&kept.length?`<div class="lab note" style="margin:2px 0 6px">Apps</div><div class="tiles">${kept.map(tile).join('')}</div>`:''}<div class="note" style="margin:2px 0 4px">${S.cx==='project'?'Everything made':'Made in this conversation'}</div><div class="list">${l.map(a=>row(a)).join('')||'<p class="note">Nothing here yet.</p>'}</div>`;
+  h=sidebar()+(wide?wideMain(wide):`<div class="main">${head()}${chat()}</div>`)+`<aside class="drawer" aria-label="Drawer">${strip('Artifacts')}<div class="dbody" style="${open?'padding:0':''}">${body}</div></aside>`;
+ }
+ if(o==='B'){
+  if(S.cx==='plain'){h=sidebar()+(wide?wideMain(wide):`<div class="main" style="position:relative">${head(plainChip())}${chat()}${popover()}</div>`);}
+  else{const l=pool();const kept=l.filter(a=>S.kept.has(a.id)),rest=l.filter(a=>!S.kept.has(a.id));
+  const body=open?viewer(open):`<div class="tools" style="margin-bottom:6px"><button aria-pressed="true">Files</button><button>PRs</button></div>${filters()}<div class="list">${kept.map(a=>row(a)).join('')}${kept.length?'<div style="border-top:1px solid var(--ink);margin:2px 0"></div>':''}${rest.map(a=>row(a)).join('')||''}</div>`;
+  h=sidebar()+(wide?wideMain(wide):`<div class="main">${head()}${chat()}</div>`)+`<aside class="drawer" aria-label="Drawer">${strip('Project')}<div class="dbody" style="${open?'padding:0':''}">${body}</div></aside>`;}
+ }
+ if(o==='C'){
+  if(S.cx==='plain'){h=sidebar()+(wide?wideMain(wide):`<div class="main" style="position:relative">${head(plainChip())}${chat()}${popover()}</div>`);}
+  else{const kept=A.filter(a=>S.kept.has(a.id));
+  const shelf=`<div class="lab">Apps</div>${kept.map(appRow).join('')||'<p class="note" style="margin:2px 8px">Add an HTML page or an app to see it here.</p>'}`;
+  const body=open?viewer(open):`<div class="tools" style="margin-bottom:6px"><button aria-pressed="true">Files</button><button>PRs</button></div>${filters()}<div class="list">${pool().map(a=>row(a)).join('')}</div>`;
+  h=sidebar(shelf)+(wide?(wide.kind==='app'?appMain(wide):wideMain(wide)):`<div class="main">${head()}${chat()}</div>`)+(wide?'':`<aside class="drawer" aria-label="Drawer">${strip('Project')}<div class="dbody" style="${open?'padding:0':''}">${body}</div></aside>`);}
+ }
+ if(o==='D'){
+  const l=S.cx==='plain'?A.filter(a=>PLAIN.includes(a.id)):A;const cur=open||null;
+  const i=cur?l.indexOf(cur):-1;
+  const pane=cur?`<aside class="drawer wide" aria-label="Artifact pane"><div class="vhead" style="border-bottom:1px solid var(--rule)"><button class="vbtn" data-step="-1" aria-label="Previous artifact">‹</button><span class="note" style="font-style:normal">${i+1} of ${l.length}</span><button class="vbtn" data-step="1" aria-label="Next artifact">›</button><span class="sp" style="flex:1"></span><button class="vbtn" data-close aria-label="Close pane">Close</button></div>${viewer(cur,{back:false})}</aside>`:'';
+  h=`<nav class="side" aria-label="Sidebar" style="${cur?'display:none':''}">${sidebar().replace(/^<nav[^>]*>|<\/nav>$/g,'')}</nav>`+(wide?wideMain(wide):`<div class="main">${head(cur?'':'<span class="note">Click a file in a message</span>')}${chat()}</div>`)+pane;
+  if(cur)h=h.replace('class="app"','');
+ }
+ if(o==='E'){
+  if(S.cx==='plain'){h=sidebar()+`<div class="main">${head('<button class="chip" data-nop>Turn into project</button>')}<div class="chat"><div class="msg note" style="max-width:30em">A plain conversation has no desk. Its files stay as links in the messages; turning it into a project gives them one.</div></div>${chat().replace('<div class="chat">','<div class="chat" style="flex:none">')}</div>`;}
+  else{const kept=A.filter(a=>S.kept.has(a.id)),docs=A.filter(a=>!S.kept.has(a.id)).slice(0,3-Math.min(kept.length,3)+0);
+  const desk=`<div class="desk">${[...kept,...docs].slice(0,3).map(tile).join('')}</div><div class="note" style="padding:4px 16px">${A.length} artifacts · <a href="#" data-nop>see all</a></div>`;
+  h=sidebar()+(wide?wideMain(wide):`<div class="main">${head('<span class="note">Project home</span>')}${S.conv==='c'?desk:''}${chat()}</div>`)+(open&&!wide?`<aside class="drawer" aria-label="Preview">${viewer(open)}</aside>`:'');}
+ }
+ if(o==='F'){
+  const l=(S.cx==='plain'?A.filter(a=>PLAIN.includes(a.id)):A).filter(a=>!S.q||a.name.toLowerCase().includes(S.q.toLowerCase())).sort((x,y)=>S.kept.has(y.id)-S.kept.has(x.id));
+  const pal=S.pal?`<div class="pal" data-palbg><div class="box" role="dialog" aria-label="Open artifact"><label class="note" for="q" style="display:block;padding:8px 16px 0">Open an artifact</label><input id="q" value="${esc(S.q)}" placeholder="Type a name…" autocomplete="off"><div class="list" style="max-height:300px;overflow:auto">${l.map(a=>`<button class="row" data-wide="${a.id}">${ico(a)}<span>${esc(a.name)}<span class="meta">${S.cx==='project'?'Release 1.64 · ':''}${a.mine?'Added by you':esc(a.by)} · ${esc(a.when)}</span></span>${S.kept.has(a.id)?'<small>app</small>':''}</button>`).join('')||'<p class="note" style="padding:0 16px">No match.</p>'}</div></div></div>`:'';
+  h=sidebar()+(wide?wideMain(wide):`<div class="main">${head('<button class="chip" data-pal>Open… <span style="font:500 10.5px var(--mono);color:var(--muted)">Ctrl O</span></button>')}${chat()}</div>`)+pal;
+ }
+ $('#app').innerHTML=h;
+ $('#app').style.gridTemplateColumns=(o==='C'&&wide)||(o!=='A'&&o!=='B'&&o!=='C'&&!(o==='D'&&open)&&!(o==='E'&&open&&!wide))?'200px minmax(0,1fr)':'';
+ if(o==='D'&&open)$('#app').style.gridTemplateColumns=wide?'200px minmax(0,1fr)':'minmax(0,1fr) auto';
+ if((o==='B'||o==='C')&&S.cx==='plain')$('#app').style.gridTemplateColumns='200px minmax(0,1fr)';
+ if(o==='E'&&S.cx==='plain')$('#app').style.gridTemplateColumns='200px minmax(0,1fr)';
+ const w=WHY[o];
+ $('#why').innerHTML=`<div><h3>${o} · ${w.h}</h3>${w.p.map(p=>`<p>${p}</p>`).join('')}</div><dl class="facts">${w.f.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`;
+ if(S.pal){const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
+}
+function drawOpts(){
+ $('#opts').innerHTML=OPTS.map(x=>`<button aria-pressed="${S.opt===x.k}" data-opt="${x.k}"><b>${x.k} · ${x.t}${x.rec?'<span class="rec">PICK</span>':''}</b><span>${x.s}</span></button>`).join('');
+}
+const reset=()=>{S.menu=false;S.open=null;S.wideId=null;S.pop=false;S.pal=false;S.q=''};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a,[data-palbg]');if(!t)return;const d=t.dataset;
+ if(t.matches('a[data-nop]')){e.preventDefault();return}
+ if(d.opt){S.opt=d.opt;reset();drawOpts();draw();try{localStorage.setItem('av-opt',d.opt)}catch(_){};return}
+ if(t.id==='cx-project'||t.id==='cx-plain'){S.cx=t.id==='cx-plain'?'plain':'project';$('#cx-project').setAttribute('aria-pressed',S.cx==='project');$('#cx-plain').setAttribute('aria-pressed',S.cx==='plain');reset();draw();return}
+ if(d.palbg!==undefined&&e.target===t){S.pal=false;draw();return}
+ if(d.open){const a=byId(d.open);S.fresh.delete(a.id);if((S.opt==='F'||(S.opt==='C'&&S.kept.has(a.id))||(S.opt==='E'&&a.kind==='app'&&S.kept.has(a.id))))S.wideId=a.id;else S.open=a.id;S.pop=false;draw();return}
+ if(d.close!==undefined){S.open=null;draw();return}
+ if(d.wide){S.wideId=d.wide;S.fresh.delete(d.wide);S.menu=false;S.open=null;S.pal=false;S.pop=false;draw();return}
+ if(d.unwide!==undefined){S.wideId=null;draw();return}
+ if(d.menu!==undefined){S.menu=!S.menu;draw();return}
+ if(d.stop){S.stopped.add(d.stop);S.menu=false;draw();return}
+ if(d.start){S.stopped.delete(d.start);draw();return}
+ if(d.keep){S.menu=false;if(S.wideId===d.keep&&S.opt==='C')S.wideId=null;S.kept.has(d.keep)?S.kept.delete(d.keep):S.kept.add(d.keep);draw();return}
+ if(d.conv){S.conv=d.conv;S.wideId=null;S.open=null;draw();return}
+ if(d.mine){S.mine=d.mine;draw();return}
+ if(d.scope){S.scope=d.scope;draw();return}
+ if(d.pop!==undefined){S.pop=!S.pop;draw();return}
+ if(d.pal!==undefined){S.pal=true;draw();return}
+ if(d.step){const l=S.cx==='plain'?A.filter(a=>PLAIN.includes(a.id)):A;let i=l.findIndex(a=>a.id===S.open)+(+d.step);i=(i+l.length)%l.length;S.open=l[i].id;draw();return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;draw()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.pal||S.pop)){S.pal=false;S.pop=false;draw()}});
+try{const s=localStorage.getItem('av-opt');if(s&&WHY[s])S.opt=s}catch(_){}
+drawOpts();draw();
+}
+</script>
+</body>
+</html>
