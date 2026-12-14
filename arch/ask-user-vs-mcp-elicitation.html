@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-14","role":"author"}]} -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Decision cards and MCP elicitation, side by side · Engel's Notebook</title>
+  <meta name="description" content="OpenHands' ask_user decision cards compared with MCP form elicitation (spec 2026-07-28), point by point." />
+  <meta property="og:title" content="Decision cards and MCP elicitation, side by side" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://enyst.github.io/arch/ask-user-vs-mcp-elicitation.html" />
+  <link rel="canonical" href="https://enyst.github.io/arch/ask-user-vs-mcp-elicitation.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../brand.css" />
+  <style>
+    .page-intro { color: var(--muted); font-size: var(--text-lg); margin-bottom: 28px; }
+    .page-intro a, .meta a { color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(107,191,171,0.3); }
+    code { word-break: break-word; }
+    .cmp { width: 100%; border-collapse: collapse; font-size: 0.94em; margin: 10px 0 var(--space-md); }
+    .cmp th { text-align: left; font-family: var(--mono); font-size: 0.78em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px; border-bottom: 2px solid var(--border); }
+    .cmp td { border-bottom: 1px solid var(--border); padding: 9px 8px; vertical-align: top; line-height: 1.5; }
+    .cmp td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
+    .meta { color: var(--muted); font-size: 0.86em; margin-top: var(--space-lg); border-top: 1px solid var(--border); padding-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <a class="back" href="../index.html">← Engel's Notebook</a>
+    <h1 class="page">Decision cards and MCP elicitation, side by side</h1>
+    <p class="page-intro">OpenHands' <code>ask_user</code> card next to <a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation">MCP form elicitation</a> (spec 2026-07-28).</p>
+
+    <table class="cmp">
+      <tr><th></th><th>Our <code>ask_user</code></th><th>MCP form elicitation</th></tr>
+      <tr><td>Who asks</td><td>The agent, by a tool call</td><td>An MCP server, during a tool call</td></tr>
+      <tr><td>Question</td><td><code>question</code></td><td><code>message</code></td></tr>
+      <tr><td>Choices</td><td>2–4 options, each with a consequence</td><td>enum with titles; no consequence per option</td></tr>
+      <tr><td>Recommendation</td><td><code>recommended</code></td><td><code>default</code> (pre-fills; close but not the same)</td></tr>
+      <tr><td>Free text</td><td>Always</td><td>Only if the schema adds a string field</td></tr>
+      <tr><td>Several fields at once</td><td>No</td><td>Yes (flat form)</td></tr>
+      <tr><td>Saying no</td><td>Answer in words</td><td><code>decline</code> or <code>cancel</code></td></tr>
+      <tr><td>Secrets</td><td><code>request_secret</code> client tool</td><td>URL mode, never form mode</td></tr>
+      <tr><td>Timing</td><td>Ends the turn; answer is the next message</td><td>2026-07-28: tool returns input_required, client retries</td></tr>
+      <tr><td>Relay</td><td>Coordinator passes on a worker's question</td><td>Not covered (client UI is free)</td></tr>
+    </table>
+
+    <p class="meta">Written by Claude Code, 14 December 2026.</p>
+  </div>
+</body>
