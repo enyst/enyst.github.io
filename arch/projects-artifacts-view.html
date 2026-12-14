@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artifacts view prototypes</title>
-<meta name="claude:search" content="Six clickable prototypes of an artifacts view for OpenHands Canvas: a right-side tab, a folded Project tab, a sidebar shelf, a split pane, a project desk and an open command. Each mock app lets you open, keep and filter agent-made files, inside a project and in a plain conversation. Paper-toned, book-like interface mockups with a recommendation.">
+<meta name="claude:search" content="Seven clickable prototypes of an artifacts view for OpenHands Canvas: a right-side tab, a folded Project tab, Apps in the sidebar, a split pane, a project desk, an open command, and shelves with a stage. Each mock app lets you open, keep and filter agent-made files, inside a project and in a plain conversation. Paper-toned, book-like interface mockups with a recommendation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ h1{font-size:44px;line-height:1.05;font-weight:500;letter-spacing:-.02em;margin:
 .seg button{border:0;background:transparent;padding:0 14px;height:40px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--onink)}
 .opts{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px;scroll-snap-type:x mandatory}
-.opts button{flex:none;scroll-snap-align:start;border:1px solid var(--rule);background:var(--raised);border-radius:6px;padding:10px 14px;text-align:left;min-height:44px;width:180px}
+.opts button{flex:none;scroll-snap-align:start;border:1px solid var(--rule);background:var(--raised);border-radius:6px;padding:10px 14px;text-align:left;min-height:44px;width:166px}
 .opts button b{display:block;font-weight:600}
 .opts button span{font-size:13px;color:var(--muted);font-style:italic}
 .opts button[aria-pressed=true]{background:var(--sel);border-color:var(--ink)}
@@ -109,6 +109,19 @@ table.csv td,table.csv th{border-bottom:1px solid var(--rule2);padding:4px 6px;t
 .states p{margin:4px 8px 4px;font-size:13.5px;color:var(--ink2)}
 @media(max-width:700px){.states{grid-template-columns:minmax(0,1fr)}}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--spot);margin-right:5px;vertical-align:1px}
+.gtabs{display:flex;align-items:center;gap:2px;padding:6px 8px 0;border-bottom:1px solid var(--rule);overflow-x:auto;min-height:44px}
+.gtab{border:0;background:transparent;padding:6px 12px;border-bottom:2px solid transparent;font-size:14px;flex:none;cursor:grab}
+.gtab.on{border-color:var(--ink);font-weight:600}
+.gtab.over,.row.over{outline:2px dashed var(--spot);outline-offset:-2px}
+.gstage{position:relative;flex:1;overflow:hidden;background:var(--deep)}
+.gpage{position:absolute;top:14px;bottom:14px;width:64%;left:18%;display:flex;flex-direction:column;background:var(--raised);border:1px solid var(--rule);border-radius:8px;overflow:hidden;transition:left .28s ease,transform .28s ease,opacity .28s}
+.gpage.sel{box-shadow:var(--shadow);z-index:2}
+.gpage.prev{left:-52%;transform:scale(.9);opacity:.55;cursor:pointer}
+.gpage.next{left:88%;transform:scale(.9);opacity:.55;cursor:pointer}
+.gpage .vhead .meta{margin-left:4px}
+.gcard{display:flex;flex-direction:column;cursor:grab}
+.gtoast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--onink);border-radius:6px;padding:8px 14px;font-size:14px;z-index:4;max-width:90%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .live{font:500 10px var(--mono);color:var(--ok);background:var(--oksoft);border-radius:2px;padding:1px 5px}
 /* write-up */
 section.why{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin:22px 0 10px}
@@ -124,15 +137,15 @@ section.why p{margin:0 0 10px;text-wrap:pretty}
 .scale div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
 .scale i{display:block;height:12px;background:var(--ink);border-radius:2px}
 footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}.side{display:none}.drawer,.drawer.wide{width:auto;border-left:0;border-top:1px solid var(--rule);max-height:520px}.chat{max-height:340px}section.why{grid-template-columns:minmax(0,1fr)}.desk{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:34px}}
+@media(max-width:900px){.app.g .side{display:block;border-right:0;border-bottom:1px solid var(--rule);max-height:260px}.gstage{min-height:440px}.gpage{width:88%;left:6%}.gpage.prev,.gpage.next{display:none}.app.g{grid-template-columns:minmax(0,1fr)!important}.app{grid-template-columns:minmax(0,1fr);height:auto}.side{display:none}.drawer,.drawer.wide{width:auto;border-left:0;border-top:1px solid var(--rule);max-height:520px}.chat{max-height:340px}section.why{grid-template-columns:minmax(0,1fr)}.desk{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-<h1>Six ways to find what the agents made</h1>
-<p class="lede">Two users asked for a running list of what an agent produced. Here are six shapes for it, each a working mock: open an artifact, add an app, switch between a project and a plain conversation. My pick is at the bottom: no new right-side tab; the apps agents make live in the left sidebar under <b>Apps</b>, beside the conversations, and everything else folds into the Project tab.</p>
+<h1>Seven ways to find what the agents made</h1>
+<p class="lede">Two users asked for a running list of what an agent produced. Here are seven shapes for it, each a working mock: open things, add an app, drag it onto a shelf, switch between a project and a plain conversation. My pick is the last, G: inspired by Television, the things agents make get a place of their own, on shelves the person arranges, shown live on a stage.</p>
 <div class="bar">
 <div class="seg" role="group" aria-label="Context">
 <button id="cx-project" aria-pressed="true">Inside a project</button>
@@ -148,18 +161,20 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
 <section class="why" id="why"></section>
 
 <div class="recbox">
-<h2>What I would build first</h2>
-<p style="max-width:44em;margin:0 0 10px">C and B together. They add no tab to the crowded right side, they treat a dashboard or a small app as something you return to and use, not a file you dig up, and they give the plain conversation only the smallest thing: a count chip and the links already in the messages.</p>
+<h2>What I would build</h2>
+<p style="max-width:44em;margin:0 0 10px">G, shelves and a stage. Agents now make things people use, not just files to read: dashboards, small apps, pages with a form. Those deserve a place of their own, arranged by the person, where provenance is one quiet line. A panel inside a conversation, A to F, keeps them as attachments to the past; G gives them a home above conversations and projects alike, and leaves the plain conversation with nothing more than a chip.</p>
 <div class="scale" aria-label="New screen space each option takes, relative">
 <div><span>F · Open command</span><i style="width:4%"></i></div>
 <div><span>B · Folded Project tab</span><i style="width:10%"></i></div>
-<div><span>C · Shelf in the sidebar</span><i style="width:22%"></i></div>
+<div><span>C · Apps in the sidebar</span><i style="width:22%"></i></div>
 <div><span>D · Side-by-side pane</span><i style="width:45%"></i></div>
 <div><span>A · Artifacts tab</span><i style="width:55%"></i></div>
 <div><span>E · Project desk</span><i style="width:80%"></i></div>
+<div><span>G · Shelves and a stage</span><i style="width:100%"></i></div>
 </div>
-<p class="note" style="margin:0 0 14px">Bars show how much new, always-present screen each option asks for, by my estimate.</p>
-<h3 style="font-size:20px;font-weight:500;margin:18px 0 6px">Every state of an Apps row</h3>
+<p class="note" style="margin:0 0 14px">Bars show how much screen each option asks for, by my estimate. G takes the most, but in a place you go to on purpose, not beside every conversation.</p>
+<h3 style="font-size:20px;font-weight:500;margin:18px 0 6px">Every state an app can be in</h3>
+<p class="note" style="margin:0 0 8px">The same words show on a tab in G and on a sidebar row in C.</p>
 <div class="states">
 <div><div class="row"><span class="mono" aria-hidden="true">R</span><span>Release dashboard</span></div><p>A page, nothing new. Says nothing.</p></div>
 <div><div class="row"><span class="mono" aria-hidden="true">R</span><span>Release dashboard<span class="meta"><b class="dot" aria-hidden="true"></b>Updated</span></span></div><p>A new version since you last opened it.</p></div>
@@ -169,12 +184,13 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
 <div><div class="row"><span class="mono" aria-hidden="true">I</span><span>Issue triage board<span class="meta" style="color:var(--spot)">Didn’t start</span></span></div><p>Start failed. Opening shows the last lines of output and “Ask Build triage board to fix it”.</p></div>
 </div>
 <ol>
-<li><b>Apps</b> is the one new idea. An HTML page or an app an agent built gets a row in the project’s sidebar under “Apps”, opens in the main area like a conversation, and always shows its latest version. Where it came from moves into a menu and the one-line “Ask … to change this”.</li>
-<li><b>Everything else</b> lives where project files already are: the Project tab’s Files list becomes “Files”, with a <i>Made by agents / Added by you</i> filter and a scope switch for <i>This conversation / Whole project</i>. No new tab.</li>
-<li><b>Plain conversations</b> get a count chip in the header (“3 files”), opening a short popover list. No panel, no Apps: the chip is also the nudge to “Turn into project”.</li>
-<li><b>Later</b>: the open command (F) for search across projects, once there are enough artifacts to need it.</li>
+<li><b>New from agents.</b> Whatever an agent makes in any project or conversation lands here first, with where it came from. Nothing needs filing for work to go on.</li>
+<li><b>Shelves.</b> Each project brings one shelf that fills with what its agents make; the person makes the rest, names them, orders them, and drags things between them. Put away hides without deleting. The agent can do the same on request: “put that on my Every day shelf”.</li>
+<li><b>The stage.</b> A shelf’s apps sit as tabs over a stage, the chosen one live and full size, its neighbours one click away, full screen on a double-click. An HTML page, a served app (Running, Stopped, Start), a document and an installed Canvas app all open the same way.</li>
+<li><b>An app’s own data.</b> Each page gets a small store, as in Television, so a form remembers what was typed and the agent can read it later.</li>
+<li><b>Plain conversations</b> get only a “Put on a shelf” chip on what the agent made, and the composer understands “put that on my shelf”.</li>
 </ol>
-<p class="note">Server work this needs: an artifact record with an <code>in_apps</code> mark and a stable name across versions (the agent rewriting <code>release-dashboard.html</code> updates the app instead of adding a second one). A served app also needs its start command and port recorded, and a way for Canvas to reach that port. Today’s project files have none of these.</p>
+<p class="note">Server work: an artifact record with a stable name across versions, shelf records with order, a per-artifact JSON store, start command and port for served apps, Canvas extensions listed as apps, and agent tools to list shelves and place things. A first slice could ship New from agents, project shelves and the stage for HTML pages, then add the store, served apps and user shelves.</p>
 </div>
 <footer>Prototypes for discussion; nothing here is built. Colours and type follow the Paper theme.</footer>
 </div>
@@ -194,11 +210,12 @@ const CONV=[{id:'c',t:'Coordinator',s:'Working'},{id:'w1',t:'Track CI for 1.64',
 const PLAIN=['chg','plan','bench'];
 const OPTS=[
 {k:'A',t:'Artifacts tab',s:'a new right-side tab'},
-{k:'B',t:'Folded into Project',s:'no new tab',rec:1},
-{k:'C',t:'Apps in the sidebar',s:'pages and running apps beside conversations',rec:1},
+{k:'B',t:'Folded into Project',s:'no new tab'},
+{k:'C',t:'Apps in the sidebar',s:'pages and running apps beside conversations'},
 {k:'D',t:'Side-by-side pane',s:'opens beside the chat'},
 {k:'E',t:'Project desk',s:'outputs are the front page'},
-{k:'F',t:'Open command',s:'no screen at all'}
+{k:'F',t:'Open command',s:'no screen at all'},
+{k:'G',t:'Shelves and a stage',s:'after Television: your apps, arranged by you',rec:1}
 ];
 const WHY={
 A:{h:'A new tab on the right, as you first suggested',p:['The drawer gets an <b>Artifacts</b> tab. Apps sit on top as tiles with a live thumbnail; below, everything made, newest first, with a scope switch for this conversation or the whole project. Opening one fills the drawer; “Open wide” gives it the main area.','It is the most familiar shape and the quickest to build. It also adds a fifth tab to a strip you already find crowded, and it keeps artifacts one level away: you have to remember the tab is there.'],f:[['Where','Right drawer, new tab'],['Provenance','A line under each row; a filter by worker'],['Living apps','Tiles under “Apps”, open in the drawer'],['Plain chat','Same tab, this conversation only'],['Cost','Small: reuses the Files preview']]},
@@ -206,12 +223,13 @@ B:{h:'No new tab: the Project tab’s Files learns what was made',p:['The Projec
 C:{h:'Apps in the left sidebar, beside the conversations',p:['Two kinds of thing count as an app: an <b>HTML page</b> an agent wrote (a dashboard, a report with controls) and a <b>running app</b> an agent built and serves from the workspace. Either can be added to <b>Apps</b>, by you or on an agent’s suggestion; Markdown, CSV and PDF stay files.','An app opens in the main area, full size, like a conversation, and always at its latest version. The bar on top is thin: its name, whether it is running, Reload, Open in new window, and a menu for versions, the source file and the conversation that made it. At the foot, one line asks that conversation to change it. Try the triage board: stop it from the ⋯ menu, then start it again.','The sidebar row says something only when it matters: <i>Updated</i> with a dot when a new version arrived, <i>Running</i> or <i>Stopped</i> for a served app. A page that is just there says nothing.'],f:[['Where','Left sidebar, an “Apps” group'],['What fits','HTML pages and apps the agents serve'],['Provenance','In the ⋯ menu and the “Ask …” line'],['Plain chat','No Apps: chips in messages, a count chip'],['Cost','Medium: an app page, a start command, a port proxy']]},
 D:{h:'A pane that opens beside the chat, only when you open something',p:['There is no list until you need one. Clicking a file link in a message opens a pane next to the chat, with a switcher at its top to step through everything made so far. Close it and it is gone.','This is the gentlest on screen space and keeps you in the conversation. It does little for the dashboard you want tomorrow, and it leans toward the single-conversation habit you would rather not encourage.'],f:[['Where','Split pane, on demand'],['Provenance','In the switcher, per item'],['Living apps','Usable while chatting, not kept'],['Plain chat','Works the same'],['Cost','Medium: a resizable split']]},
 E:{h:'The project opens on its outputs',p:['The project page leads with a desk of what it has produced: its apps rendered live, documents as cards, then the coordinator’s conversation underneath. You come back to a project to use what it made, and talk to the coordinator from there.','The boldest change, and the clearest statement that projects are where work lives now. It costs the most screen space and needs a project page that is not just the coordinator’s chat.'],f:[['Where','Project home, above the coordinator'],['Provenance','On hover and in the opened view'],['Living apps','Live tiles, the main event'],['Plain chat','Not offered: turn it into a project'],['Cost','Large: a new project home']]},
+G:{h:'Shelves and a stage: a place for the things agents make',p:['Inspired by <a href="https://github.com/telepath-computer/television">Television</a>, where an agent puts live artifacts on channels you arrange. Here <b>Apps</b> becomes a place of its own, beside Conversations and Projects, not a panel inside a conversation. Agent-made HTML pages, served apps, documents and installed Canvas apps all live there the same way.','Everything an agent makes lands in <b>New from agents</b>. You put what you want in view on a <b>shelf</b>; each project brings one shelf of its own, and you make the rest (“Every day”, “Writing”). What you don’t want goes to <b>Put away</b>: hidden, not deleted. Drag a tab onto a shelf in the sidebar to move it, or use ⋯.','A shelf shows its apps as tabs over a <b>stage</b>: the chosen one live in the middle, its neighbours receded at the sides, one click away. Double-click a tab for full screen. An app keeps its own data, so the standup page remembers what you typed. Where something came from is one line in its title bar, and you can turn those lines off. Try it: type a note, move Usage to Writing, put a file away.'],f:[['Where','A place of its own: Apps, beside Conversations and Projects'],['Organizing','Shelves you name and order; a shelf per project'],['Visible or not','On a shelf, waiting in New, or put away'],['Interactive','Pages keep their own data; served apps run; Canvas apps too'],['Plain chat','Only a “put on a shelf” chip on what the agent made'],['Cost','Large: an Apps route, shelf records, an app store per artifact']]},
 F:{h:'No view at all: one command to open anything',p:['Ctrl+O, or “Open…” in the header, brings up a search over everything agents made, recent and Apps first, across all projects. Type two letters, press Enter, the artifact opens wide.','Zero screen space and very fast once learned. Hard to discover, and nothing reminds you a thing exists. Best as a companion to C later on.'],f:[['Where','A command palette'],['Provenance','Project and worker under each result'],['Living apps','Apps ranked first'],['Plain chat','Searches it too'],['Cost','Small: Ctrl+K already exists']]}
 };
-let S={opt:'C',cx:'project',open:null,kept:new Set(['dash','tri']),stopped:new Set(),fresh:new Set(['dash']),menu:false,mine:'all',scope:'project',tab:'art',pop:false,pal:false,q:'',conv:'c'};
+let S={opt:'G',cx:'project',open:null,kept:new Set(['dash','tri']),stopped:new Set(),fresh:new Set(['dash']),menu:false,mine:'all',scope:'project',tab:'art',pop:false,pal:false,q:'',conv:'c'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const byId=id=>A.find(a=>a.id===id);
+const byId=id=>A.find(a=>a.id===id)||GX.find(a=>a.id===id);
 const ext=a=>a.file.split('.').pop().toUpperCase().slice(0,4);
 const ico=a=>`<span class="ico ${a.kind==='app'?'ap':''}" aria-hidden="true">${a.kind==='app'?'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 5.5h13M4 11V9M7 11V7.5M10 11V8.5"/></svg>':ext(a)}</span>`;
 const pool=()=>{let l=S.cx==='plain'?A.filter(a=>PLAIN.includes(a.id)):A.slice();
@@ -272,6 +290,82 @@ function appMain(a){
  const body=stopped?`<div style="display:grid;place-items:center;height:100%;text-align:center"><div><p style="margin:0 0 4px;font-size:18px">${esc(a.name)} is not running.</p><p class="note" style="margin:0 0 14px">It starts with <code>npm run dev</code> in the project workspace.</p><button class="vbtn pri" data-start="${a.id}">Start</button></div></div>`:render(a);
  return `<div class="main" style="position:relative"><div class="vhead">${mono(a)}<span class="t">${esc(a.name)}</span>${pill}<span class="sp"></span>${stopped?'':'<button class="vbtn" data-nop>Reload</button>'}<button class="vbtn" data-nop>Open in new window</button><button class="vbtn" data-menu aria-expanded="${S.menu}" aria-label="More">⋯</button></div>${menu}<div class="vbody">${body}</div><div class="composer" style="margin-top:8px">Ask ${esc(a.by)} to change this…</div></div>`;
 }
+const GX=[
+{id:'notes',name:'Standup notes',file:'standup.html',kind:'app',run:'page',by:'Coordinator',proj:'Release 1.64',when:'yesterday',v:2,mine:false},
+{id:'usage',name:'Usage',file:'Canvas app',kind:'app',run:'canvas',by:'Canvas app you installed',proj:'',when:'always on',v:1,mine:true},
+{id:'mock',name:'Onboarding mockup',file:'onboarding.html',kind:'app',run:'page',by:'Design first run',proj:'Onboarding',when:'4 min ago',v:1,mine:false}
+];
+const GS={view:'shelf',shelf:'rel',sel:{rel:'dash',day:'notes',wr:'chg'},shelves:[{id:'rel',name:'Release 1.64',proj:1,items:['dash','tri','perf']},{id:'day',name:'Every day',items:['notes','usage']},{id:'wr',name:'Writing',items:['chg']}],tray:['mock','bench','plan'],away:['brief'],full:false,prov:true,menu:false,notes:['Fork title is lost on Branch','Ask about the release date'],draft:'',chip:null,toast:'',n:0};
+const gby=id=>A.find(a=>a.id===id)||GX.find(a=>a.id===id);
+const gsh=id=>GS.shelves.find(s=>s.id===id);
+const gfrom=a=>a.id==='usage'?'Canvas app you installed':`${a.mine?'Added by you':'Made by '+esc(a.by)}${a.proj!==''?' · '+esc(a.proj||'Release 1.64'):''}`;
+function gmove(id,dest){
+ GS.shelves.forEach(s=>{const i=s.items.indexOf(id);if(i>=0){s.items.splice(i,1);if(GS.sel[s.id]===id)GS.sel[s.id]=s.items[Math.max(0,i-1)]||null}});
+ GS.tray=GS.tray.filter(x=>x!==id);GS.away=GS.away.filter(x=>x!==id);
+ if(dest==='away'){GS.away.unshift(id);GS.toast=`Put away “${gby(id).name}”. It is still in Put away and in its project’s files.`}
+ else{const s=gsh(dest);s.items.push(id);if(!GS.sel[dest])GS.sel[dest]=id;GS.toast=`“${gby(id).name}” is on ${s.name}.`}
+ GS.menu=false;GS.chip=null;
+}
+function grender(a){
+ if(a.id==='notes')return `<div class="dash"><h5>Standup notes</h5><form data-gform style="display:flex;gap:6px;margin:0 0 10px"><label class="sr" for="gnote">New note</label><input id="gnote" value="${esc(GS.draft)}" placeholder="What’s on your mind for standup?" style="flex:1;font:15px var(--serif);padding:6px 10px;border:1px solid var(--strong);border-radius:4px;background:var(--page);color:var(--ink);min-height:36px"><button class="vbtn pri" type="submit">Add</button></form>${GS.notes.map((n,i)=>`<div class="brow" style="font-size:14.5px;padding:5px 0;border-bottom:1px solid var(--rule2)"><span style="width:auto;flex:1">${esc(n)}</span><button class="vbtn" data-gdone="${i}" aria-label="Done: ${esc(n)}">Done</button></div>`).join('')||'<p class="note">Nothing for standup. Type above.</p>'}<p class="note" style="margin-top:10px">Saved in the app’s own store: it is still here tomorrow, and the agent can read it.</p></div>`;
+ if(a.id==='usage')return `<div class="dash"><h5>This week</h5><div class="kpis"><div><b>$41.20</b>spent</div><div><b>18</b>conversations</div><div><b>3</b>projects</div></div>${[['Release 1.64',70],['Onboarding',22],['Other',8]].map(r=>`<div class="brow"><span>${r[0]}</span><i style="width:${r[1]*0.6}%"></i><span>${r[1]}%</span></div>`).join('')}<p class="note" style="margin-top:10px">A Canvas app: an extension you installed, shown here like anything an agent made.</p></div>`;
+ if(a.id==='mock')return `<div style="display:grid;place-items:center;height:100%"><div style="width:min(320px,90%);background:var(--page);border:1px solid var(--rule);border-radius:8px;padding:18px;text-align:center"><div style="font-size:22px;margin-bottom:6px">Welcome to OpenHands</div><p class="note" style="margin:0 0 12px">Pick a folder to start your first project.</p><button class="vbtn pri" type="button">Choose a folder</button></div></div>`;
+ return render(a);
+}
+function gframe(a,cls,d){
+ const sel=d===0;
+ const live=a.run==='server'&&!S.stopped.has(a.id)?`<span class="live">RUNNING</span>`:a.run==='canvas'?'<span class="live" style="color:var(--imp);background:var(--spotsoft)">CANVAS APP</span>':'';
+ const menu=sel&&GS.menu?`<div class="pop" style="right:8px;top:40px;width:250px" role="menu"><div class="lab note" style="margin:2px 8px">Move to</div><div class="list">${GS.shelves.filter(s=>s.id!==GS.shelf).map(s=>`<button class="row" role="menuitem" data-gmove="${a.id}" data-to="${s.id}">${esc(s.name)}</button>`).join('')}<button class="row" role="menuitem" data-gmove="${a.id}" data-to="away">Put away</button><button class="row" role="menuitem" data-gprov>${GS.prov?'Hide':'Show'} where things come from</button><button class="row" role="menuitem" data-nop>Copy share link</button></div></div>`:'';
+ return `<div class="gpage ${cls}" ${sel?'':`data-gsel="${a.id}" role="button" tabindex="0" aria-label="Show ${esc(a.name)}"`} style="${GS.full&&sel?'left:0;right:0;top:0;bottom:0;width:auto':''}"><div class="vhead">${mono(a)}<span class="t">${esc(a.name)}</span>${live}${GS.prov&&sel?`<span class="meta">${gfrom(a)}</span>`:''}<span class="sp"></span>${sel?`${a.run==='canvas'?'':'<button class="vbtn" data-nop>Ask to change</button>'}<button class="vbtn" data-gfull aria-label="${GS.full?'Leave full screen':'Full screen'}">${GS.full?'⤡':'⤢'}</button><button class="vbtn" data-gmenu aria-label="More" aria-expanded="${GS.menu}">⋯</button>`:''}</div>${menu}<div class="vbody">${grender(a)}</div></div>`;
+}
+function gside(){
+ const n=GS.tray.length;
+ return `<nav class="side" aria-label="App sidebar"><button class="row" data-nop>Conversations</button><button class="row" data-nop>Projects</button><button class="row on" data-gview="shelf">Apps</button>
+ <button class="row ${GS.view==='tray'?'on':''}" data-gview="tray" style="margin-top:10px">New from agents${n?`<small style="color:var(--spot)">${n}</small>`:''}</button>
+ <div class="lab">Shelves</div>${GS.shelves.map(s=>`<button class="row ${GS.view==='shelf'&&GS.shelf===s.id?'on':''}" data-gshelf="${s.id}" data-gdrop="${s.id}"><span>${esc(s.name)}${s.proj?'<span class="meta">from the project</span>':''}</span><small>${s.items.length}</small></button>`).join('')}
+ <button class="row" data-gnew style="color:var(--muted)">+ New shelf</button>
+ <button class="row ${GS.view==='away'?'on':''}" data-gview="away" data-gdrop="away" style="margin-top:10px;color:var(--muted)">Put away<small>${GS.away.length}</small></button></nav>`;
+}
+function gshelfView(){
+ const s=gsh(GS.shelf);const it=s.items;const k=it.indexOf(GS.sel[s.id]);
+ const tabs=`<div class="gtabs" role="tablist" aria-label="${esc(s.name)}">${it.map(id=>{const a=gby(id);return `<button role="tab" class="gtab ${id===GS.sel[s.id]?'on':''}" draggable="true" data-gtab="${id}" aria-selected="${id===GS.sel[s.id]}">${esc(a.name)}</button>`}).join('')}<button class="gtab" data-nop style="color:var(--muted)" aria-label="Ask an agent for a new app">+</button><span class="sp" style="flex:1"></span><span class="note" style="padding:0 10px;white-space:nowrap">Drag a tab onto a shelf to move it</span></div>`;
+ const pages=it.length?it.map((id,i)=>{const d=i-k;if(Math.abs(d)>1)return '';return gframe(gby(id),d===0?'sel':d<0?'prev':'next',d)}).join(''):`<div style="display:grid;place-items:center;height:100%;text-align:center"><div><p style="margin:0 0 4px">${esc(s.name)} is empty.</p><p class="note">Drag something here from New from agents, or ask an agent to make it.</p></div></div>`;
+ return `<div class="main">${tabs}<div class="gstage">${pages}</div>${GS.toast?`<div class="gtoast" role="status">${esc(GS.toast)}</div>`:''}</div>`;
+}
+function gcard(id,mode){
+ const a=gby(id);
+ const acts=GS.shelves.map(s=>`<button class="vbtn" data-gmove="${id}" data-to="${s.id}">${esc(s.name)}</button>`).join('')+(mode==='tray'?`<button class="vbtn" data-gmove="${id}" data-to="away">Put away</button>`:'');
+ return `<div class="tile gcard" draggable="true" data-gcard="${id}">${thumb(a)}<span class="cap">${esc(a.name)}<i>${gfrom(a)} · ${esc(a.when)}</i></span><div style="display:flex;flex-wrap:wrap;gap:4px;padding:0 8px 8px">${mode==='tray'?'<span class="note" style="width:100%">Put on</span>':'<span class="note" style="width:100%">Put back on</span>'}${acts}</div></div>`;
+}
+function glist(mode){
+ const l=mode==='tray'?GS.tray:GS.away;
+ const h=mode==='tray'?['New from agents','Everything an agent makes lands here first. Put it on a shelf to keep it in view, or put it away; nothing is lost either way.']:['Put away','Out of sight, not deleted. Each one is still in its project’s files and can go back on a shelf.'];
+ return `<div class="main"><div class="mhead"><span class="t">${h[0]}</span></div><div style="overflow:auto;padding:14px 16px"><p class="note" style="margin:0 0 12px;max-width:40em">${h[1]}</p><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${l.map(id=>gcard(id,mode)).join('')||'<p class="note">Nothing here.</p>'}</div></div>${GS.toast?`<div class="gtoast" role="status">${esc(GS.toast)}</div>`:''}</div>`;
+}
+function gplain(){
+ const pop=GS.chip?`<div class="pop" style="left:24px;top:210px;width:260px" role="dialog" aria-label="Put on a shelf"><div class="lab note" style="margin:2px 8px">Put “${esc(gby(GS.chip).name)}” on</div><div class="list">${GS.shelves.map(s=>`<button class="row" data-gmove="${GS.chip}" data-to="${s.id}">${esc(s.name)}</button>`).join('')}</div><p class="note" style="margin:6px 8px 2px">Or just open it here: <a href="#" data-nop>Open</a></p></div>`:'';
+ return sidebar()+`<div class="main" style="position:relative">${head()}<div class="chat"><div class="msg me">Can you make me a page to collect standup notes?</div><div class="msg"><div class="who">Agent</div>Here it is. Anything you type is saved with the page: <button class="achip" data-gchip="notes">${mono(gby('notes'))} Standup notes</button> <button class="achip" data-gchip="bench">${ico(gby('bench'))} Benchmark results</button></div></div><div class="composer">Message the agent… <span style="font-style:normal">(or “put that on my Every day shelf”)</span></div>${pop}${GS.toast?`<div class="gtoast" role="status">${esc(GS.toast)}</div>`:''}</div>`;
+}
+function drawG(){
+ if(S.cx==='plain')return gplain();
+ return gside()+(GS.view==='shelf'?gshelfView():glist(GS.view));
+}
+function gclick(t,e){
+ const d=t.dataset;
+ if(d.gview){GS.view=d.gview==='shelf'?'shelf':d.gview;GS.toast='';GS.menu=false;return 1}
+ if(d.gshelf){GS.view='shelf';GS.shelf=d.gshelf;GS.toast='';GS.menu=false;GS.full=false;return 1}
+ if(d.gsel){GS.sel[GS.shelf]=d.gsel;GS.menu=false;return 1}
+ if(d.gtab){if(e.detail===2){GS.full=!GS.full}GS.sel[GS.shelf]=d.gtab;GS.menu=false;return 1}
+ if(d.gmenu!==undefined){GS.menu=!GS.menu;return 1}
+ if(d.gfull!==undefined){GS.full=!GS.full;return 1}
+ if(d.gprov!==undefined){GS.prov=!GS.prov;GS.menu=false;return 1}
+ if(d.gmove){gmove(d.gmove,d.to);return 1}
+ if(d.gnew!==undefined){GS.n++;const id='s'+GS.n;GS.shelves.push({id,name:'New shelf '+GS.n,items:[]});GS.view='shelf';GS.shelf=id;GS.toast='Named “New shelf”. Double-click a shelf to rename it in the real thing.';return 1}
+ if(d.gdone){GS.notes.splice(+d.gdone,1);return 1}
+ if(d.gchip){GS.chip=GS.chip===d.gchip?null:d.gchip;GS.toast='';return 1}
+ return 0;
+}
+
 function draw(){
  const o=S.opt;let h='';
  const open=S.open&&byId(S.open);
@@ -314,10 +408,14 @@ function draw(){
   h=sidebar()+(wide?wideMain(wide):`<div class="main">${head('<button class="chip" data-pal>Open… <span style="font:500 10.5px var(--mono);color:var(--muted)">Ctrl O</span></button>')}${chat()}</div>`)+pal;
  }
  $('#app').innerHTML=h;
+ if(o==='G')h=drawG();
+ $('#app').innerHTML=h;
  $('#app').style.gridTemplateColumns=(o==='C'&&wide)||(o!=='A'&&o!=='B'&&o!=='C'&&!(o==='D'&&open)&&!(o==='E'&&open&&!wide))?'200px minmax(0,1fr)':'';
  if(o==='D'&&open)$('#app').style.gridTemplateColumns=wide?'200px minmax(0,1fr)':'minmax(0,1fr) auto';
  if((o==='B'||o==='C')&&S.cx==='plain')$('#app').style.gridTemplateColumns='200px minmax(0,1fr)';
  if(o==='E'&&S.cx==='plain')$('#app').style.gridTemplateColumns='200px minmax(0,1fr)';
+ if(o==='G')$('#app').style.gridTemplateColumns='200px minmax(0,1fr)';
+ $('#app').classList.toggle('g',o==='G');
  const w=WHY[o];
  $('#why').innerHTML=`<div><h3>${o} · ${w.h}</h3>${w.p.map(p=>`<p>${p}</p>`).join('')}</div><dl class="facts">${w.f.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`;
  if(S.pal){const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
@@ -327,9 +425,10 @@ function drawOpts(){
 }
 const reset=()=>{S.menu=false;S.open=null;S.wideId=null;S.pop=false;S.pal=false;S.q=''};
 document.addEventListener('click',e=>{
- const t=e.target.closest('button,a,[data-palbg]');if(!t)return;const d=t.dataset;
+ const t=e.target.closest('button,a,[data-palbg],[data-gsel]');if(!t)return;const d=t.dataset;
  if(t.matches('a[data-nop]')){e.preventDefault();return}
- if(d.opt){S.opt=d.opt;reset();drawOpts();draw();try{localStorage.setItem('av-opt',d.opt)}catch(_){};return}
+ if(S.opt==='G'&&t.closest('#app')){if(t.matches('a[data-nop]')){e.preventDefault();return}if(gclick(t,e)){draw();return}}
+ if(d.opt){S.opt=d.opt;GS.toast='';GS.chip=null;GS.menu=false;reset();drawOpts();draw();try{localStorage.setItem('av-opt',d.opt)}catch(_){};return}
  if(t.id==='cx-project'||t.id==='cx-plain'){S.cx=t.id==='cx-plain'?'plain':'project';$('#cx-project').setAttribute('aria-pressed',S.cx==='project');$('#cx-plain').setAttribute('aria-pressed',S.cx==='plain');reset();draw();return}
  if(d.palbg!==undefined&&e.target===t){S.pal=false;draw();return}
  if(d.open){const a=byId(d.open);S.fresh.delete(a.id);if((S.opt==='F'||(S.opt==='C'&&S.kept.has(a.id))||(S.opt==='E'&&a.kind==='app'&&S.kept.has(a.id))))S.wideId=a.id;else S.open=a.id;S.pop=false;draw();return}
@@ -347,8 +446,17 @@ document.addEventListener('click',e=>{
  if(d.pal!==undefined){S.pal=true;draw();return}
  if(d.step){const l=S.cx==='plain'?A.filter(a=>PLAIN.includes(a.id)):A;let i=l.findIndex(a=>a.id===S.open)+(+d.step);i=(i+l.length)%l.length;S.open=l[i].id;draw();return}
 });
-document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;draw()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.pal||S.pop)){S.pal=false;S.pop=false;draw()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;draw()}if(e.target.id==='gnote')GS.draft=e.target.value});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-gform]')){e.preventDefault();const v=GS.draft.trim();if(v){GS.notes.push(v);GS.draft=''}draw();const i=document.getElementById('gnote');if(i)i.focus()}});
+let gdrag=null;
+document.addEventListener('dragstart',e=>{const t=e.target.closest('[data-gtab],[data-gcard]');if(!t)return;gdrag=t.dataset.gtab||t.dataset.gcard;e.dataTransfer.setData('text/plain',gdrag);e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',e=>{const t=e.target.closest('[data-gdrop],[data-gtab]');if(!t||!gdrag)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));t.classList.add('over')});
+document.addEventListener('dragend',()=>{gdrag=null;document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
+document.addEventListener('drop',e=>{const t=e.target.closest('[data-gdrop],[data-gtab]');if(!t||!gdrag)return;e.preventDefault();const id=gdrag;gdrag=null;
+ if(t.dataset.gdrop){if(t.dataset.gdrop!==GS.shelf||GS.view!=='shelf'||!gsh(GS.shelf).items.includes(id))gmove(id,t.dataset.gdrop)}
+ else{const s=gsh(GS.shelf);const to=t.dataset.gtab;if(s.items.includes(id)&&id!==to){s.items.splice(s.items.indexOf(id),1);s.items.splice(s.items.indexOf(to),0,id)}else if(!s.items.includes(id)){gmove(id,s.id)}}
+ draw()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.gsel){e.preventDefault();GS.sel[GS.shelf]=e.target.dataset.gsel;draw();return}if(e.key==='Escape'&&(S.pal||S.pop)){S.pal=false;S.pop=false;draw()}});
 try{const s=localStorage.getItem('av-opt');if(s&&WHY[s])S.opt=s}catch(_){}
 drawOpts();draw();
 }
