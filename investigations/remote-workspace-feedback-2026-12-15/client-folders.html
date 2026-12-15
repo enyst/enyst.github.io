@@ -22,12 +22,9 @@
 <li>The workspace router serves files read-only and rejects path traversal (<a href="https://github.com/OpenHands/software-agent-sdk/blob/9df2299e7174e7cd527bfb5e42c96ee18d3a0584/openhands-agent-server/openhands/agent_server/workspace_router.py#L60-L68">workspace_router.py L60–68</a>).</li>
 </ul>
 
-<h2>Uncertainty</h2>
-<p>These excerpts show no sync from client to backend. Other code may provide it, but I have not seen it. Upload is a building block for import. It is not live two-way editing.</p>
-
-<h2>Smallest useful UX change</h2>
-<p>In the folder browser, name the machine being browsed, for example "Folders on backend: <em>name</em>". Add a short note: "Folders on this device are not shown. To use them, run a backend on this device, or import a copy." Any import should be explicit and folder-scoped. Show the file count before upload, and never include credential or dotfile folders by default. Nothing should be transferred automatically.</p>
-
-<h2>Acceptance check</h2>
-<p>Connect a second device to a remote backend and open "Add workspaces". The title area names the remote backend. The note says that this device's folders are not listed. No files move until the user confirms.</p>
+<h2>Clarification: work in the original folder</h2>
+<p>The remote backend stays in use. The person grants access to one folder on their own PC, the agent reads and edits the files, and those edits appear in the local editor. A one-way upload does not meet the request. The source paths above show why selecting a backend path alone cannot do this.</p>
+<p>A Git worktree can keep a task on its own branch on a machine that already has the repository. It does not connect two machines. A scoped local helper, an explicitly shared mount, or synchronization with conflict handling are possible designs, not verified existing features.</p>
+<h2>Acceptance check</h2><p>Select one folder on the PC. Ask the agent to edit a file there and observe the change locally without downloading it. Edit it locally and verify the agent sees the change on its next read. Disconnect or revoke the grant and make sure no further edits silently go to a stale copy.</p>
+<h2>Separate follow-up: project tools</h2><p>A worktree separates a checkout, not its installed tools. The user also wants the agent to set up missing tools, such as Python, for that project without changing the whole machine. This is separate from permission to edit files. A virtual environment isolates Python packages but still needs a Python interpreter.</p>
 </article><p>Track: <a href="https://github.com/OpenHands/OpenHands/issues/20757">Canvas #20757</a></p><footer><p>AI-generated research by Claude Code and SmolPaws on Engel’s behalf · 15 December 2026. Source inspection, not a live reproduction.</p></footer></main></html>
