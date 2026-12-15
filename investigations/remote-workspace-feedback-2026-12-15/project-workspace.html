@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-15","role":"author"},{"agent":"SmolPaws","llm":null,"date":"2026-12-15","role":"editor"}]} -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Choose a folder in New project · Engel’s Notebook</title><link rel="stylesheet" href="../../arch.css"><main class="shell"><nav><a href="../../index.html">Notebook</a> · <a href="./">Remote workspace field notes</a></nav><article>
+<h1>New project: picking a backend folder without leaving the dialog</h1>
+<p>Read from source at the linked commits. Not reproduced. Related, overlapping requests: <a href="https://github.com/OpenHands/OpenHands/issues/16561">#16561</a>, <a href="https://github.com/OpenHands/OpenHands/issues/20373">#20373</a>, <a href="https://github.com/OpenHands/OpenHands/issues/20404">#20404</a>, <a href="https://github.com/OpenHands/OpenHands/issues/20623">#20623</a>.</p>
+
+<h2>Reported symptom</h2>
+<p>In New project, a user wants to choose an existing folder on the remote backend, or add a workspace. Today they have to leave the dialog to do it.</p>
+
+<h2>Four kinds of “folder”</h2>
+<ul>
+<li><strong>Registered workspace</strong>: a backend folder already in the workspace list. The dialog lists these (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/projects/new-project-modal.tsx#L92-L95">L92–95</a>).</li>
+<li><strong>Existing backend folder</strong>: a folder on the backend that is not registered. Only a source conversation’s folder gets added to the list (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/projects/new-project-modal.tsx#L96-L98">L96–98</a>). The dialog has no way to browse for one.</li>
+<li><strong>New empty folder</strong>: the default empty option (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/projects/new-project-modal.tsx#L252">L252</a>). The app builds a per-conversation directory for it (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/api/conversation-workspace.ts#L83-L89">L83–89</a>).</li>
+<li><strong>Client disk</strong>: the user’s own computer. Paths are resolved on the backend, and the server only receives a <code>working_dir</code> string (<a href="https://github.com/OpenHands/software-agent-sdk/blob/9df2299e7174e7cd527bfb5e42c96ee18d3a0584/openhands-agent-server/openhands/agent_server/projects_router.py#L178-L180">L178–180</a>). A local path does not apply there.</li>
+</ul>
+
+<h2>Code facts</h2>
+<ul>
+<li>A folder browser already exists. It browses the backend’s home directory and returns the chosen path (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/home/workspace-dropdown/folder-browser-modal.tsx#L210-L219">L210–219</a>).</li>
+<li><code>useAddWorkspaces</code> registers folders (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/hooks/mutation/use-local-workspaces-mutations.ts#L7-L17">L7–17</a>).</li>
+<li>On isolated-workspace backends, an explicit host folder is refused (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/api/conversation-workspace.ts#L64-L74">L64–74</a>).</li>
+</ul>
+
+<h2>Uncertainty</h2>
+<p>It is unclear whether a picked folder should also be registered. It is also unclear whether some users expect to use their client disk. How the other screens use the browser is not covered by these excerpts.</p>
+
+<h2>Smallest useful UX change</h2>
+<p>Add a “Browse backend folders…” button next to the workspace select. It opens the existing folder browser on top of the dialog. A picked path becomes the selected workspace, because off-list paths already display. Rename the empty option to “New empty folder on the backend” and add a hint: “Folders are on the backend, not this computer.” Do not offer the button when the backend cannot attach host folders.</p>
+
+<h2>Acceptance check</h2>
+<p>Type a name and goal, browse, then pick an unregistered backend folder. The name and goal should still be there and the folder should be selected. Create should send <code>coordinator.working_dir</code> equal to that path.</p>
+</article><p>Track: <a href="https://github.com/OpenHands/OpenHands/issues/20758">Canvas #20758</a></p><footer><p>AI-generated research by Claude Code and SmolPaws on Engel’s behalf · 15 December 2026. Source inspection, not a live reproduction.</p></footer></main></html>

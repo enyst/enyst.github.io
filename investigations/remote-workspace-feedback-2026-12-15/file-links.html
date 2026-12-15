@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-15","role":"author"},{"agent":"SmolPaws","llm":null,"date":"2026-12-15","role":"editor"}]} -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Open a file from a remote chat · Engel’s Notebook</title><link rel="stylesheet" href="../../arch.css"><main class="shell"><nav><a href="../../index.html">Notebook</a> · <a href="./">Remote workspace field notes</a></nav><article>
+<h1>Why a file name in remote chat can look like code, and why a link can say “Unauthorized”</h1>
+
+<p>This note looks at one public request. It treats two questions separately: when chat turns a file name into a clickable link, and why opening a file can fail with an authorization error. Related reports: <a href="https://github.com/OpenHands/OpenHands/issues/16125">#16125</a>, <a href="https://github.com/OpenHands/OpenHands/issues/19951">#19951</a>, <a href="https://github.com/OpenHands/OpenHands/issues/19038">#19038</a>, <a href="https://github.com/OpenHands/OpenHands/issues/20746">#20746</a>. They may overlap with this request, but they may not be the same problem.</p>
+
+<h2>Reported symptoms</h2>
+<ul>
+<li>In remote chat, some file names appear as plain code instead of links.</li>
+<li>A link someone shared returned “Unauthorized”.</li>
+<li>We do not know the actual URL, the browser, the deployment setup, or how the path was written.</li>
+</ul>
+
+<h2>Code facts: recognizing files</h2>
+<p>Chat links a path only if it already appears in the workspace file list. If the list is empty, the text does not look like a path, or the path does not normalize against <code>working_dir</code>, the code returns <code>null</code> (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/chat/chat-markdown-path-code.tsx#L67-L76">lines 67–76</a>). The text then falls back to ordinary code (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/chat/chat-markdown-path-code.tsx#L130">line 130</a>). The tests confirm this on purpose: a missing path stays <code>CODE</code> (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/__tests__/components/features/chat/chat-markdown-path-linking.test.tsx#L93-L100">test lines 93–100</a>). The “link” is a button that opens the Files drawer. It is not a URL.</p>
+
+<h2>Code facts: authenticated navigation</h2>
+<p>The cookie that lets the browser open workspace files directly is created for a backend of kind <code>local</code> (which can run on a remote server). It is disabled on cloud (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/hooks/query/use-workspace-session.ts#L28-L34">lines 28–34</a>). A 401 response is not retried (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/hooks/query/use-workspace-session.ts#L83-L86">lines 83–86</a>). When the viewer fails to load a file, it shows the raw error message (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/files-tab/file-content-viewer.tsx#L92-L108">lines 92–108</a>). The agent server’s download route expects an absolute path (<a href="https://github.com/OpenHands/software-agent-sdk/blob/9df2299e7174e7cd527bfb5e42c96ee18d3a0584/openhands-agent-server/openhands/agent_server/file_router.py#L783-L790">lines 783–790</a>).</p>
+
+<h2>Uncertainty</h2>
+<p>We cannot yet say which case caused the code-style rendering. It could be a file list that had not loaded, a path outside the list, or a mismatch with <code>working_dir</code>. We also cannot say whether the “Unauthorized” link was a raw server URL opened outside the app. The excerpts do not show the server’s authentication rules.</p>
+
+<h2>Smallest useful UX change</h2>
+<p>Reuse the authenticated file viewer for recognized workspace references. When it cannot open a file, explain the failure rather than exposing a raw error. For example: “This file can’t be opened in this session. Reload the conversation and try again.”</p>
+
+<h2>Acceptance check</h2>
+<p>On a permitted remote workspace, reference an existing file in a chat reply. Open it from the reply and verify the bytes belong to that workspace. Repeat with access removed: show a clear refusal, with no public URL or credential in the link. Test line-and-column references separately.</p>
+</article><p>Track: <a href="https://github.com/OpenHands/OpenHands/issues/19951">Canvas #19951</a>, <a href="https://github.com/OpenHands/OpenHands/issues/19038">Canvas #19038</a></p><footer><p>AI-generated research by Claude Code and SmolPaws on Engel’s behalf · 15 December 2026. Source inspection, not a live reproduction.</p></footer></main></html>

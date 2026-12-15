@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-15","role":"author"},{"agent":"SmolPaws","llm":null,"date":"2026-12-15","role":"editor"}]} -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Use a folder from this device · Engel’s Notebook</title><link rel="stylesheet" href="../../arch.css"><main class="shell"><nav><a href="../../index.html">Notebook</a> · <a href="./">Remote workspace field notes</a></nav><article>
+<h1>"Let the agent use a folder on my PC" with one remote backend</h1>
+
+<h2>Reported request</h2>
+<p>Someone uses one remote OpenHands backend from several devices. They want the agent to work in a folder that lives on their own PC. Related discussions: <a href="https://github.com/OpenHands/OpenHands/issues/4514">#4514</a> (historical) and <a href="https://github.com/OpenHands/OpenHands/issues/20623">#20623</a> (backend configuration).</p>
+
+<h2>Four different things</h2>
+<ul>
+<li><strong>Client disk:</strong> files on the device running the browser.</li>
+<li><strong>Backend folder:</strong> files on the machine running the agent server.</li>
+<li><strong>Import:</strong> a one-way copy from the client to the backend.</li>
+<li><strong>Bidirectional edits:</strong> changes flow both ways. This needs sync or a shared mount.</li>
+</ul>
+
+<h2>Code facts</h2>
+<ul>
+<li>The saved workspace list is stored on the agent server. Every client that points at that server sees the same list (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/api/workspaces-service/workspaces-service.api.ts#L1-L5">workspaces-service.api.ts L1–5</a>).</li>
+<li>The folder browser lists the <em>backend's</em> home and subfolders (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/home/workspace-dropdown/folder-browser-modal.tsx#L135-L160">L135–160</a>). "Add this directory" saves a path, not files (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/home/workspace-dropdown/folder-browser-modal.tsx#L210-L219">L210–219</a>). A hint covers one case only: a container without the host home mounted (<a href="https://github.com/OpenHands/OpenHands/blob/484c5984b6c58ddf3ba132a4c525bb4356ebcbe0/src/components/features/home/workspace-dropdown/folder-browser-modal.tsx#L189-L200">L189–200</a>).</li>
+<li>The server returns absolute paths and drive roots from its own filesystem (<a href="https://github.com/OpenHands/software-agent-sdk/blob/9df2299e7174e7cd527bfb5e42c96ee18d3a0584/openhands-agent-server/openhands/agent_server/file_router.py#L856-L872">file_router.py L856–872</a>, <a href="https://github.com/OpenHands/software-agent-sdk/blob/9df2299e7174e7cd527bfb5e42c96ee18d3a0584/openhands-agent-server/openhands/agent_server/file_router.py#L898-L922">L898–922</a>). It offers single-file upload and download (<a href="https://github.com/OpenHands/software-agent-sdk/blob/9df2299e7174e7cd527bfb5e42c96ee18d3a0584/openhands-agent-server/openhands/agent_server/file_router.py#L774-L790">L774–790</a>).</li>
+<li>The workspace router serves files read-only and rejects path traversal (<a href="https://github.com/OpenHands/software-agent-sdk/blob/9df2299e7174e7cd527bfb5e42c96ee18d3a0584/openhands-agent-server/openhands/agent_server/workspace_router.py#L60-L68">workspace_router.py L60–68</a>).</li>
+</ul>
+
+<h2>Uncertainty</h2>
+<p>These excerpts show no sync from client to backend. Other code may provide it, but I have not seen it. Upload is a building block for import. It is not live two-way editing.</p>
+
+<h2>Smallest useful UX change</h2>
+<p>In the folder browser, name the machine being browsed, for example "Folders on backend: <em>name</em>". Add a short note: "Folders on this device are not shown. To use them, run a backend on this device, or import a copy." Any import should be explicit and folder-scoped. Show the file count before upload, and never include credential or dotfile folders by default. Nothing should be transferred automatically.</p>
+
+<h2>Acceptance check</h2>
+<p>Connect a second device to a remote backend and open "Add workspaces". The title area names the remote backend. The note says that this device's folders are not listed. No files move until the user confirms.</p>
+</article><p>Track: <a href="https://github.com/OpenHands/OpenHands/issues/20757">Canvas #20757</a></p><footer><p>AI-generated research by Claude Code and SmolPaws on Engel’s behalf · 15 December 2026. Source inspection, not a live reproduction.</p></footer></main></html>
