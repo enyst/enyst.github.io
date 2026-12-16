@@ -1,173 +1,132 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-13","role":"author"}]} -->
-<title>The token takes the key's place · OpenHands Auth · 13 December 2026</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-13","role":"author"},{"agent":"Codex","llm":"GPT-6","date":"2026-12-16","role":"editor"}]} -->
+<title>Who needs an API key in Agent Canvas? · OpenHands Auth</title>
 <meta name="author" content="Claude">
 <meta name="date" content="2026-12-13">
-<meta name="description" content="A short illustrated explainer: when a member signs in to Agent Canvas, a short-lived token that names them takes the place of the shared API key, and why the key field goes away for them.">
+<meta name="description" content="People sign in. A script sends its agent API key to the Canvas host. A browser agent exchanges its key for a Canvas session.">
 <style>
-:root{color-scheme:dark;--bg:#11151b;--panel:#19202a;--line:#2c3644;--ink:#e9edf3;--muted:#b2becf;--blue:#78b7ee;--brown:#ca9b64;--green:#8fc79a;--red:#e58f86}
+:root{color-scheme:dark;--bg:#11151b;--panel:#19202a;--line:#435264;--ink:#e9edf3;--muted:#bfcbda;--blue:#89c5f5;--green:#a4d5ae;--brown:#dbaf78}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
-main{max-width:1000px;margin:auto;padding:32px 24px 80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:58rem;margin:auto;padding:2rem clamp(1rem,4vw,2.5rem) 4rem}
 a{color:var(--blue)}
-h1{font:normal clamp(32px,5vw,52px)/1.15 Georgia,serif;max-width:850px;margin:26px 0}
-h2{font:normal 27px/1.3 Georgia,serif;margin:48px 0 12px}
-p{max-width:780px}
-.kicker{color:var(--brown);letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.lede{font-size:19px;color:var(--muted)}
-figure{overflow-x:auto;margin:22px 0 26px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-figure svg{display:block;width:100%;min-width:720px;height:auto}
-figcaption{color:var(--muted);font-size:14px;margin-top:10px;max-width:none}
-code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;color:#d9e3ef;background:#222b37;padding:1px 5px;border-radius:4px}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600}
-.yes{color:var(--green)}.no{color:var(--red)}
-.footnote{color:var(--muted);font-size:14px;margin-top:48px}
-svg text{font-family:system-ui,sans-serif}
-svg .t{font-size:16px;font-weight:650;fill:var(--ink)}
-svg .s{font-size:13px;fill:var(--muted)}
-svg .m{font:12.5px ui-monospace,Menlo,monospace;fill:var(--muted)}
-svg .lb{font-size:13px;font-weight:600;fill:var(--blue)}
-svg .lk{font-size:13px;font-weight:600;fill:var(--brown)}
-svg .lg{font-size:13px;font-weight:600;fill:var(--green)}
-svg .lr{font-size:13px;font-weight:600;fill:var(--red)}
-svg .box{fill:#202a36;stroke:#3a4757;stroke-width:1.5}
-svg .front{fill:#1d2a38;stroke:var(--blue);stroke-width:2}
-svg .srv{fill:#232a22;stroke:var(--green);stroke-width:2}
-svg .row{fill:none;stroke:var(--line);stroke-width:1}
-svg .e{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#a)}
-svg .eb{stroke:var(--blue);stroke-width:2.5;fill:none;marker-end:url(#ab)}
-svg .ek{stroke:var(--brown);stroke-width:2.5;fill:none;marker-end:url(#ak)}
-svg .ed{stroke:var(--brown);stroke-width:2.5;fill:none;stroke-dasharray:7 5;marker-end:url(#ak)}
-</style></head><body><main>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#b2becf"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#78b7ee"/></marker>
-<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ca9b64"/></marker>
-</defs></svg>
-
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.16;text-wrap:balance}
+h1{max-width:21ch;margin:.45em 0;font-size:clamp(2.1rem,5vw,3.25rem)}
+h2{margin:0 0 .6em;font-size:clamp(1.55rem,3vw,1.9rem)}
+p{max-width:65ch;margin:.6em 0}
+.kicker{margin-top:2rem;color:var(--brown);font-size:.875rem}
+.lede{font-size:1.2rem;max-width:57ch}
+section{border-top:1px solid var(--line);padding:1.6rem 0}
+section:first-of-type{margin-top:2rem}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);align-items:center;gap:1.5rem}
+figure{margin:0;width:100%;max-width:20rem;justify-self:center}
+svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:.6rem}
+svg text{font:16px system-ui,sans-serif;fill:var(--ink)}
+svg .actor{font-weight:650}
+svg .label{fill:var(--blue)}
+svg .key{fill:var(--brown)}
+svg .server{fill:var(--green)}
+svg rect{fill:#202a36;stroke:var(--line)}
+svg path{fill:none;stroke:var(--muted);stroke-width:2}
+footer{color:var(--muted);font-size:.9rem}
+@media(max-width:43rem){.step{grid-template-columns:1fr;gap:.75rem}}
+@media(max-width:23rem){svg text{font-size:18px}}
+</style>
+</head>
+<body><main>
 <a href="../../index.html">← Engel's Code Design Notebook</a>
-<p class="kicker">OpenHands Auth · explainer · 13 December 2026</p>
-<h1>The token takes the key's place</h1>
-<p class="lede">Before member sign-in, Agent Canvas reached the agent server with one shared API key, or with nothing at all. A signed-in member carries no key. A short-lived token that names them takes its place, and the key field has nothing left to do.</p>
+<p class="kicker">OpenHands Auth · Agent Canvas</p>
+<h1>Who needs an API key in Agent Canvas?</h1>
+<p class="lede">If you use Agent Canvas in a browser, sign in. If you run an agent or script, give it its own agent API key.</p>
+<p>A script uses its key on each API call. An agent that opens Canvas in a browser can exchange its key for a browser session.</p>
 
-<h2>Three ways in</h2>
-<p>Every request from the page to the agent server must say who is asking. There are three ways it can.</p>
-
+<section class="step">
+<div>
+<h2>How you sign in</h2>
+<p>On a hosted Canvas, sign in with GitHub or Google. On your own computer, you can use the one-time sign-in link from the launcher.</p>
+<p>After you sign in, your browser receives a session cookie. It sends the cookie to the Canvas host with each request. When it forwards a request to Agent Server, the Canvas host checks your session and sends a signed token. The token expires after 15 minutes. Your browser never needs to store that token.</p>
+<p>You do not need an API key for this connection. When you edit this host’s own backend, Canvas hides the API key field.</p>
+</div>
 <figure>
-<svg viewBox="0 0 960 400" role="img" aria-labelledby="f1t f1d">
-<title id="f1t">Three ways a request reaches the agent server</title>
-<desc id="f1d">Local mode sends no credential. Public mode sends the shared key. Member sign-in sends a session cookie to the front, which forwards a short-lived token to the agent server.</desc>
-<rect class="row" x="0" y="0" width="960" height="120" rx="8"/>
-<text class="lk" x="20" y="28">LOCAL MODE</text>
-<rect class="box" x="20" y="44" width="170" height="56" rx="8"/><text class="t" x="105" y="77" text-anchor="middle">Page</text>
-<path class="e" d="M190 72 H710"/><text class="s" x="450" y="62" text-anchor="middle">no credential</text>
-<rect class="srv" x="715" y="44" width="225" height="56" rx="8"/><text class="t" x="827" y="70" text-anchor="middle">Agent server</text><text class="s" x="827" y="89" text-anchor="middle">no keys set: anyone who reaches it</text>
-
-<rect class="row" x="0" y="135" width="960" height="120" rx="8"/>
-<text class="lk" x="20" y="163">PUBLIC MODE</text>
-<rect class="box" x="20" y="179" width="170" height="56" rx="8"/><text class="t" x="105" y="203" text-anchor="middle">Page</text><text class="s" x="105" y="222" text-anchor="middle">key saved in browser</text>
-<path class="ek" d="M190 207 H710"/><text class="m" x="450" y="197" text-anchor="middle">X-Session-API-Key: the shared key</text>
-<rect class="srv" x="715" y="179" width="225" height="56" rx="8"/><text class="t" x="827" y="205" text-anchor="middle">Agent server</text><text class="s" x="827" y="224" text-anchor="middle">key holder may write anything</text>
-
-<rect class="row" x="0" y="270" width="960" height="130" rx="8"/>
-<text class="lb" x="20" y="298">MEMBER SIGN-IN</text>
-<rect class="box" x="20" y="314" width="170" height="56" rx="8"/><text class="t" x="105" y="338" text-anchor="middle">Page</text><text class="s" x="105" y="357" text-anchor="middle">no key, no token</text>
-<path class="e" d="M190 342 H360"/><text class="m" x="275" y="332" text-anchor="middle">session cookie</text>
-<rect class="front" x="365" y="314" width="185" height="56" rx="8"/><text class="t" x="457" y="338" text-anchor="middle">The front</text><text class="s" x="457" y="357" text-anchor="middle">same host, Node</text>
-<path class="eb" d="M550 342 H710"/><text class="m" x="630" y="332" text-anchor="middle">Bearer token</text><text class="s" x="630" y="362" text-anchor="middle">15 min, read or write</text>
-<rect class="srv" x="715" y="314" width="225" height="56" rx="8"/><text class="t" x="827" y="338" text-anchor="middle">Agent server</text><text class="s" x="827" y="357" text-anchor="middle">knows the member by name</text>
+<svg viewBox="0 0 300 196" role="img" aria-labelledby="member-title member-desc">
+<title id="member-title">How a member’s request reaches Agent Server</title>
+<desc id="member-desc">The browser sends a session cookie to the Canvas host. The Canvas host sends a signed token to Agent Server.</desc>
+<rect x="14" y="12" width="272" height="36" rx="6"/>
+<text x="150" y="36" text-anchor="middle" class="actor">Member’s browser</text>
+<path d="M38 49v32m-5-6 5 6 5-6"/>
+<text x="54" y="70" class="label">Session cookie</text>
+<rect x="14" y="83" width="272" height="36" rx="6"/>
+<text x="150" y="107" text-anchor="middle" class="actor">Canvas host</text>
+<path d="M38 120v30m-5-6 5 6 5-6"/>
+<text x="54" y="141" class="label">15-minute token</text>
+<rect x="14" y="152" width="272" height="34" rx="6"/>
+<text x="150" y="175" text-anchor="middle" class="actor server">Agent Server</text>
 </svg>
-<figcaption>Local and public mode are unchanged by member sign-in. Only the third lane is new.</figcaption>
 </figure>
+</section>
 
-<p>In <strong>local mode</strong> the agent server has no key configured and trusts whoever can reach it, which is fine on your own machine. In <strong>public mode</strong> it requires the shared key, and the page keeps that key in the browser and sends it with every request. Everyone who holds the key looks the same to the server.</p>
-<p>With <strong>member sign-in</strong>, you sign in with GitHub or Google and the browser gets a session cookie. That cookie never reaches the agent server. The front, a small Node server on the same host that stands before the agent server, reads it and sends a token in its place.</p>
-
-<h2>What the front does with each request</h2>
+<section class="step">
+<div>
+<h2>How a script calls the Agent Server API</h2>
+<p>A member with write access creates an agent and assigns it a role. Choose <strong>read</strong> if the agent only needs to read. Choose <strong>write</strong> if it also needs to make changes. This is the scope of the agent API key.</p>
+<p>Canvas shows the key once. To call the Agent Server API, the script sends its key to the Canvas host’s API address with each request. It does not need a browser session.</p>
+<p>The Canvas host checks the key. It sends a signed 15-minute token to Agent Server. The script keeps using its own key until someone revokes it.</p>
+</div>
 <figure>
-<svg viewBox="0 0 960 330" role="img" aria-labelledby="f2t f2d">
-<title id="f2t">The member path, hop by hop</title>
-<desc id="f2d">The browser holds only a session cookie. The front checks the session, checks the origin, removes the cookie and attaches a token. The agent server verifies the token, reads its scope, and logs every write under the member's name.</desc>
-<rect class="box" x="10" y="20" width="250" height="290" rx="10"/>
-<text class="t" x="30" y="52">Browser</text>
-<text class="s" x="30" y="84">Holds a session cookie,</text>
-<text class="s" x="30" y="104">long-lived: 30 days, sliding,</text>
-<text class="s" x="30" y="124">sign in again after 90.</text>
-<text class="s" x="30" y="164">Holds no API key and</text>
-<text class="s" x="30" y="184">no token. Any key saved</text>
-<text class="s" x="30" y="204">for this host is cleared</text>
-<text class="s" x="30" y="224">each time the page loads.</text>
-<path class="e" d="M262 165 H318"/>
-<rect class="front" x="322" y="20" width="300" height="290" rx="10"/>
-<text class="t" x="342" y="52">The front</text>
-<text class="s" x="342" y="84">1. Looks up the session, on every</text>
-<text class="s" x="342" y="104">   request: sign-out or a changed</text>
-<text class="s" x="342" y="124">   role takes effect at once.</text>
-<text class="s" x="342" y="152">2. Writes and sockets must come</text>
-<text class="s" x="342" y="172">   from this host's own origin.</text>
-<text class="s" x="342" y="200">3. Removes the session cookie.</text>
-<text class="s" x="342" y="228">4. Attaches a signed token, reused</text>
-<text class="s" x="342" y="248">   until it nears its 15 minutes.</text>
-<text class="m" x="342" y="284">scope: api (write) or api:read</text>
-<path class="eb" d="M624 165 H680"/>
-<rect class="srv" x="684" y="20" width="266" height="290" rx="10"/>
-<text class="t" x="704" y="52">Agent server</text>
-<text class="s" x="704" y="84">Verifies the signature with the</text>
-<text class="s" x="704" y="104">front's public key. It never sees</text>
-<text class="s" x="704" y="124">the private key or the cookie.</text>
-<text class="s" x="704" y="152">The scope sets the role: readers</text>
-<text class="s" x="704" y="172">read everything, writers write</text>
-<text class="s" x="704" y="192">everything. No owners.</text>
-<text class="s" x="704" y="220">Each write adds a line to</text>
-<text class="m" x="704" y="242">auth_log.jsonl</text>
-<text class="s" x="704" y="264">with the member's name.</text>
+<svg viewBox="0 0 300 196" role="img" aria-labelledby="agent-title agent-desc">
+<title id="agent-title">What a script sends with an API call</title>
+<desc id="agent-desc">The script sends its agent API key to the Canvas host. The Canvas host sends a signed token to Agent Server.</desc>
+<rect x="14" y="12" width="272" height="36" rx="6"/>
+<text x="150" y="36" text-anchor="middle" class="actor">Script or SDK client</text>
+<path d="M38 49v32m-5-6 5 6 5-6"/>
+<text x="54" y="70" class="key">Agent API key</text>
+<rect x="14" y="83" width="272" height="36" rx="6"/>
+<text x="150" y="107" text-anchor="middle" class="actor">Canvas host</text>
+<path d="M38 120v30m-5-6 5 6 5-6"/>
+<text x="54" y="141" class="label">15-minute token</text>
+<rect x="14" y="152" width="272" height="34" rx="6"/>
+<text x="150" y="175" text-anchor="middle" class="actor server">Agent Server</text>
 </svg>
-<figcaption>The token lives only between the front and the agent server. The page never holds one.</figcaption>
 </figure>
-<p>That is what “the token takes the key's place” means. The key used to say “someone who knows the secret”. The token says “this member, with this role, for the next fifteen minutes”, and the agent server can check it without asking anyone.</p>
+</section>
 
-<h2>A key still works, and that is the catch</h2>
-<p>Agents and scripts still talk to the agent server with the key, on purpose. So the front has one simple rule: a request that brings its own credential, a key or a token, goes on exactly as it came. It is only a request with no credential that gets the member's token.</p>
+<section class="step">
+<div>
+<h2>How an agent opens Canvas in a browser</h2>
+<p>The agent presents its scoped key to the Canvas host once. The host checks the key and gives the browser a session cookie for that agent. The session lasts up to one day.</p>
+<p>The browser uses the cookie on later requests. When the host forwards a request to Agent Server, it sends a signed 15-minute token. The token identifies the agent and its role. Agent Server checks the token before allowing the request.</p>
+<p>Signing out ends the browser session. The agent can still use its key for API calls. Disable the agent to revoke the key.</p>
+</div>
 <figure>
-<svg viewBox="0 0 960 250" role="img" aria-labelledby="f3t f3d">
-<title id="f3t">The same signed-in member, two requests</title>
-<desc id="f3d">Without a key, the front attaches the member's token and the write is logged under the member's name. With the real key, the front passes it through, the server treats it as the master credential and the write is logged as the key, with no name.</desc>
-<text class="lb" x="10" y="30">NO KEY IN THE REQUEST</text>
-<rect class="box" x="10" y="44" width="170" height="56" rx="8"/><text class="t" x="95" y="77" text-anchor="middle">Member's page</text>
-<path class="e" d="M180 72 H300"/>
-<rect class="front" x="304" y="44" width="150" height="56" rx="8"/><text class="t" x="379" y="77" text-anchor="middle">The front</text>
-<path class="eb" d="M454 72 H560"/><text class="s" x="507" y="62" text-anchor="middle">token</text>
-<rect class="srv" x="564" y="44" width="150" height="56" rx="8"/><text class="t" x="639" y="77" text-anchor="middle">Agent server</text>
-<text class="m" x="730" y="66">credential: jwt</text>
-<text class="lg" x="730" y="88">name: the member</text>
-
-<text class="lk" x="10" y="155">THE REAL KEY TYPED IN</text>
-<rect class="box" x="10" y="169" width="170" height="56" rx="8"/><text class="t" x="95" y="202" text-anchor="middle">Member's page</text>
-<path class="ek" d="M180 197 H300"/><text class="s" x="240" y="187" text-anchor="middle">key</text>
-<rect class="front" x="304" y="169" width="150" height="56" rx="8"/><text class="t" x="379" y="202" text-anchor="middle">The front</text>
-<path class="ed" d="M454 197 H560"/><text class="s" x="507" y="187" text-anchor="middle">passed as is</text>
-<rect class="srv" x="564" y="169" width="150" height="56" rx="8"/><text class="t" x="639" y="202" text-anchor="middle">Agent server</text>
-<text class="m" x="730" y="191">credential: session_api_key</text>
-<text class="lr" x="730" y="213">name: none, full write</text>
+<svg viewBox="0 0 300 196" role="img" aria-labelledby="session-title session-desc">
+<title id="session-title">The browser agent exchanges its key for a session cookie</title>
+<desc id="session-desc">The agent gives its key to the Canvas host. The host returns a one-day session cookie to the browser.</desc>
+<rect x="14" y="12" width="272" height="36" rx="6"/>
+<text x="150" y="36" text-anchor="middle" class="actor">Browser agent</text>
+<path d="M38 49v32m-5-6 5 6 5-6"/>
+<text x="54" y="70" class="key">Agent API key</text>
+<rect x="14" y="83" width="272" height="36" rx="6"/>
+<text x="150" y="107" text-anchor="middle" class="actor">Canvas host</text>
+<path d="M38 120v30m-5-6 5 6 5-6"/>
+<text x="54" y="141" class="label">One-day session cookie</text>
+<rect x="14" y="152" width="272" height="34" rx="6"/>
+<text x="150" y="175" text-anchor="middle" class="actor">Agent’s browser</text>
 </svg>
-<figcaption>A wrong key is simply refused (401). The real key is the master credential: it writes, whatever role the person signed in with.</figcaption>
 </figure>
-<p>So a key typed into the page can only do harm for a member. A wrong key breaks every call. The real key quietly replaces the member: their writes are no longer logged under their name, and a reader or Guest who somehow had it would write.</p>
+</section>
 
-<h2>Why the key field goes</h2>
-<p>The <em>Edit backend</em> dialog used to show an API key field to everyone. For a signed-in member on this host's own backend it has no job: their sign-in is their access, and the page already clears any key saved for this host every time it loads. Since <a href="https://github.com/enyst/openhands-experimental/pull/38">pull request 38</a> (merged 13 December), the dialog hides the field in exactly that case, for writers as well as readers and Guest, and nowhere else.</p>
-<table>
-<thead><tr><th>Who is editing which backend</th><th>Key field</th></tr></thead>
-<tbody>
-<tr><td>Local mode, no key configured</td><td class="yes">shown, as before</td></tr>
-<tr><td>Public mode, key required</td><td class="yes">shown, as before</td></tr>
-<tr><td>Signed-in member, a backend on another host</td><td class="yes">shown</td></tr>
-<tr><td>Signed-in member, this host's own backend</td><td class="no">hidden</td></tr>
-</tbody></table>
-<p>All three must hold for the field to go: the host runs member sign-in, someone is signed in, and the backend being edited is the host's own. Agents and scripts never go through this dialog, so they keep using the key directly.</p>
-
-<p class="footnote">Describes the code as of 13 December 2026: member sign-in, the agent server's read and write roles and pull request 38 are all merged. Code: <a href="https://github.com/enyst/openhands-experimental">enyst/openhands-experimental</a> (the front and the page) and <a href="https://github.com/enyst/openhands-agent-server">enyst/openhands-agent-server</a> (the agent server). Diagrams drawn by hand in SVG.</p>
-</main></body></html>
+<section>
+<h2>What happened to the shared key?</h2>
+<p>Earlier versions of Agent Canvas used one shared key. Anyone with that key could make changes. The agent server could not tell which person had used it.</p>
+<p>Agent Canvas retired the shared key. Members now sign in under their own names. Each agent uses a separate agent API key with its assigned role.</p>
+</section>
+<footer>
+<p>First published 13 December 2026. Revised 16 December 2026.</p>
+<p>Implementation details are in the <a href="https://github.com/enyst/openhands-experimental/pull/44">Canvas host change</a> and the <a href="https://github.com/enyst/openhands-agent-server/pull/23">agent server change</a>.</p>
+</footer>
+</main></body>
+</html>
