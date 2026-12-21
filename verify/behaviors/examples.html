@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-21","role":"author"}]} -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Three behavior cards</title>
+  <meta name="description" content="Prototype behavior cards for OpenHands: your draft is never lost, a secret for one conversation, and OpenHands over plain HTTP from another machine." />
+  <meta property="og:title" content="Three behavior cards" />
+  <meta property="og:description" content="Prototype behavior cards for OpenHands: your draft is never lost, a secret for one conversation, and OpenHands over plain HTTP from another machine." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://enyst.github.io/verify/behaviors/examples.html" />
+  <link rel="canonical" href="https://enyst.github.io/verify/behaviors/examples.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../brand.css" />
+  <style>
+    .prose p, .prose li { line-height: 1.6; }
+    .note { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: var(--space-md) 0; color: var(--ink); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: var(--space-md) 0; }
+    @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
+    .compare > div { background: var(--card); border: 1px solid var(--border); border-radius: var(--border-radius); padding: 14px 16px; font-size: 0.92em; }
+    .compare h4 { margin: 0 0 8px; font-family: var(--mono); font-size: var(--text-sm); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    table.fit { border-collapse: collapse; width: 100%; margin: var(--space-md) 0; font-size: 0.92em; }
+    table.fit th, table.fit td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    table.fit th { font-family: var(--mono); font-size: var(--text-sm); color: var(--muted); font-weight: 400; }
+    pre { background: var(--card); border: 1px solid var(--border); border-radius: var(--border-radius); padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.8em; line-height: 1.55; }
+    code { font-family: var(--mono); font-size: 0.88em; }
+    .behavior { background: var(--card); border: 1px solid var(--border); border-radius: var(--border-radius); padding: 22px 24px; margin: var(--space-lg) 0; }
+    .behavior .id { font-family: var(--mono); font-size: var(--text-sm); color: var(--muted); }
+    .behavior h2 { margin-top: 4px; }
+    .promise { font-family: var(--serif); font-size: 1.45em; line-height: 1.3; color: var(--ink); margin: 6px 0 14px; }
+    .behavior h3 { font-family: var(--mono); font-size: var(--text-sm); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin: 22px 0 8px; font-weight: 400; }
+    ol.rules { padding-left: 0; list-style: none; }
+    ol.rules li { margin: 0 0 8px; padding-left: 44px; position: relative; }
+    ol.rules li .r { position: absolute; left: 0; top: 1px; font-family: var(--mono); font-size: var(--text-sm); color: var(--teal); }
+    .ex { border-left: 2px solid var(--border); padding-left: 14px; margin: 0 0 14px; }
+    .ex b { color: var(--ink); }
+    .status { display: inline-block; font-family: var(--mono); font-size: var(--text-xs); padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; margin-right: 6px; }
+    .status.ok { color: var(--green); } .status.bug { color: var(--report); }
+    details pre { white-space: pre-wrap; }
+    details { margin: 10px 0; } summary { cursor: pointer; color: var(--teal); }
+    .check { font-family: var(--mono); font-size: 0.8em; }
+    .check td:first-child { color: var(--teal); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="shell shell--wide prose">
+    <a class="back" href="index.html">← Behaviors, written for people</a>
+    <h1 class="page">Three behavior cards</h1>
+    <p class="page-intro">Three behaviors from the verify map, rewritten as cards: one everyday, one with a live bug, one about where you run OpenHands. Under each card is the map text it came from, so you can compare. Nothing in the map changed; these are prototypes.</p>
+    <p class="meta">Prototype · 21 December 2026 · map baseline main@4efdeed (12 December 2026)</p>
+    <nav class="links" aria-label="Cards">
+      <a href="#draft">Your draft is never lost</a>
+      <a href="#secret">A secret for one conversation</a>
+      <a href="#lan">OpenHands from another machine</a>
+    </nav>
+
+    <article class="behavior" id="draft">
+      <div class="id">F05.draft-persistence · Composer</div>
+      <h2>Your draft is never lost</h2>
+      <p class="promise">Text you have typed but not sent is never lost by moving around the app.</p>
+      <p><span class="status ok">R1–R6 passing</span><span class="meta">mapped at main@4efdeed, 12 Dec 2026 · shaped by <a href="https://github.com/OpenHands/OpenHands/pull/18392">#18392</a>, <a href="https://github.com/OpenHands/OpenHands/pull/19382">#19382</a></span></p>
+
+      <h3>Why it matters</h3>
+      <p>A half-written instruction is work. Losing it to a quick look at Settings, or a reload, is the kind of small betrayal that teaches people to write their prompts in another editor and paste them in.</p>
+
+      <h3>Rules</h3>
+      <ol class="rules">
+        <li><span class="r">R1</span>Unsent text in a conversation's composer comes back when you leave the conversation and return, and after a reload.</li>
+        <li><span class="r">R2</span>Each conversation keeps its own draft. Switching to another conversation shows that one's composer, empty if you typed nothing there.</li>
+        <li><span class="r">R3</span>Text typed a moment before you leave is kept too. You never have to wait for a draft to “save”.</li>
+        <li><span class="r">R4</span>The Home composer keeps its own draft while you visit other pages in the same tab, and the automation setup page never reads or changes it.</li>
+        <li><span class="r">R5</span>A slash command that the chat carries out itself, such as <code>/model</code> or <code>/new</code>, uses up the draft: it does not come back afterwards.</li>
+        <li><span class="r">R6</span>Sending a message never erases a newer draft, even when the sent message is slow to come back from the server.</li>
+      </ol>
+
+      <h3>Examples</h3>
+      <div class="ex"><b>Looking something up mid-sentence.</b> Mara is halfway through “QA draft text” when she wants to check which model is set. She opens Settings, then presses Back. The composer still reads “QA draft text”. She reloads the page out of habit; it is still there.</div>
+      <div class="ex"><b>A bad connection.</b> Mara sends “Reply with only the word two” and her Wi-Fi drops right after. She keeps typing her next thought, “draft B”. The connection returns, the reply arrives, and the sent message finally comes back from the server. She glances at another conversation and comes back: “draft B” is still in the composer, and still there after a reload. The late echo of the old message did not wipe the new one (R6).</div>
+      <div class="ex"><b>Two composers, two jobs.</b> Mara leaves “QA home draft” on Home and goes to set up an automation. She types a prompt on the setup page and sends it. Back on Home, “QA home draft” is waiting (R4).</div>
+
+      <h3>Not promised</h3>
+      <ul>
+        <li>Drafts live in this browser. They don't follow you to another browser or device.</li>
+        <li>The Home draft belongs to the tab. Close the tab and it is gone; conversation drafts survive closing the tab.</li>
+        <li>The automation setup page keeps no draft of its own. Unsent text there is lost when you leave the page.</li>
+      </ul>
+
+      <h3>Checks</h3>
+      <table class="fit check">
+        <tr><td>R1</td><td>type <code>QA draft text</code> → Settings → Back → composer reads it; reload → still reads it</td></tr>
+        <tr><td>R2</td><td>switch to another conversation in the sidebar → its composer is empty → back → draft restored</td></tr>
+        <tr><td>R3</td><td>type <code> plus fast</code> and click Settings in the same instant → Back → <code>QA draft text plus fast</code></td></tr>
+        <tr><td>R4</td><td>Home draft, then send from <code>/automations/setup</code> → Home still shows <code>QA home draft</code>; the setup composer started empty</td></tr>
+        <tr><td>R5</td><td><code>/model</code>, Escape, Enter → Settings round trip → composer empty, saved draft <code>null</code></td></tr>
+        <tr><td>R6</td><td>send, go offline, type <code>QA_F05 draft B</code>, back online, reply lands → other conversation and back, reload → <code>QA_F05 draft B</code></td></tr>
+      </table>
+      <details><summary>The map text this card came from</summary><pre>- `F05.draft-persistence`: unsent text is restored per conversation (after navigation and reload) and on the home composer.</pre></details>
+    </article>
+
+    <article class="behavior" id="secret">
+      <div class="id">F05.conversation-add-secret · Composer</div>
+      <h2>A secret for one conversation</h2>
+      <p class="promise">You can hand one running conversation a secret, without giving it to every conversation and without its value ever showing in the chat.</p>
+      <p><span class="status ok">R1–R5 passing</span><span class="status bug">R6 known failure</span><span class="meta"><a href="https://github.com/OpenHands/OpenHands/issues/20223">#20223</a>, reproduced 10 Dec 2026</span></p>
+
+      <h3>Why it matters</h3>
+      <p>Halfway through a task the agent needs a token it didn't have. Restarting the conversation loses its context; saving the token for every agent gives it to work that never needed it. A secret scoped to the one conversation is the narrow, safe answer.</p>
+
+      <h3>Rules</h3>
+      <ol class="rules">
+        <li><span class="r">R1</span><b>+ › Add secret</b> lists your saved secrets, each with a checkbox. Ones the conversation already has read “Already added” and can't be unchecked.</li>
+        <li><span class="r">R2</span><b>Add (n)</b> adds the checked secrets, and the dialog confirms “Added &lt;name&gt; to this conversation.”</li>
+        <li><span class="r">R3</span><b>Add a new secret</b> asks for a name and a value. The value is masked, with a button to show it. A name must start with a letter and use only letters, numbers and underscores, 1 to 64 characters. While it doesn't, the hint under the field turns red and <b>Add secret</b> is disabled; both recover as soon as the name is valid.</li>
+        <li><span class="r">R4</span>The agent's terminal sees the secret as an environment variable, in this conversation only.</li>
+        <li><span class="r">R5</span>The value never appears in the chat, and your saved secrets are unchanged.</li>
+        <li><span class="r">R6</span>These items are offered however the conversation was opened, including from a link whose id has no dashes, as project pages link to their conversations.</li>
+      </ol>
+
+      <h3>Examples</h3>
+      <div class="ex"><b>A token for one job.</b> Jun's agent needs <code>RELEASE_TOKEN</code> to publish a package. Jun opens <b>+ › Add secret › Add a new secret</b>, types the name and pastes the value, which stays masked. “Added RELEASE_TOKEN to this conversation.” The agent's next <code>echo $RELEASE_TOKEN | wc -c</code> sees it; the chat never shows the value; Settings › Secrets has no new entry.</div>
+      <div class="ex"><b>A name the shell would reject.</b> Jun first types <code>1BAD-NAME</code>. The hint under the field turns red and the button greys out. Changing it to <code>BAD_NAME</code> brings both back (R3).</div>
+      <div class="ex"><b>Opened from a project.</b> Jun follows a project page's link to a worker conversation. The link's id has no dashes. Today, <b>+</b> shows no Add secret, Add MCP or Add LLM Profile there, and the model pill offers the LLM Profiles link instead. That is the known failure on R6.</div>
+
+      <h3>Not promised</h3>
+      <ul>
+        <li>Not before a conversation starts: Home has no Add secret. Pick secrets on the agent's profile instead.</li>
+        <li>Needs an Agent Server that can add to a running conversation. With an older one, the items don't appear.</li>
+        <li>A secret added here is not saved for later conversations.</li>
+      </ul>
+
+      <h3>Checks</h3>
+      <table class="fit check">
+        <tr><td>R1–R2</td><td>open the dialog with two saved secrets, one already added → it reads “Already added”, disabled; check the other → Add (1) → confirmation text</td></tr>
+        <tr><td>R3</td><td>name <code>1BAD-NAME</code> → hint red, button disabled; fix the name → both recover</td></tr>
+        <tr><td>R4–R5</td><td>the agent's terminal has the variable; the chat never contains the value; the saved secrets list is unchanged</td></tr>
+        <tr><td>R6</td><td>open <code>/conversations/&lt;id without dashes&gt;</code> → the three items are in the <b>+</b> menu <span class="status bug">fails, #20223</span></td></tr>
+      </table>
+      <details><summary>The map text this card came from</summary><pre>- `F05.conversation-add-secret`: `+` &gt; **Add secret** opens a modal (`Add secret`, `Only this conversation can use these additions.`) listing the saved secrets (the Secrets card of an agent on `/agents`) with a checkbox each; ones the conversation already has read `Already added` and stay checked and disabled, and **Add (&lt;n&gt;)** adds the checked ones. **Add a new secret** opens a Name/Value form (masked value with a show toggle, **Add secret**, **Cancel**). Under Name a rule reads `Must start with a letter, contain only letters/numbers/underscores, and be 1-64 characters`; it turns red and **Add secret** is disabled while the name breaks it (such as `1BAD-NAME`), and both recover once the name is valid. Either way the modal reads `Added &lt;name&gt; to this conversation.`; the agent&#x27;s terminal gets the secret as an environment variable in this conversation only, the value never appears in the chat, and the saved secrets are unchanged. Opened by its dashless id (`/conversations/&lt;id without dashes&gt;`, as project pages link coordinators and workers), the conversation offers the same `+` items (Add secret, Add MCP, Add LLM Profile) and the pill&#x27;s `Add LLM Profile` row as at the dashed URL. Known failure (reproduced 2026-12-10, [#20223](https://github.com/OpenHands/OpenHands/issues/20223)): at the dashless URL all three items and the pill&#x27;s Add LLM Profile row are missing (the pill shows the LLM Profiles link instead).</pre></details>
+    </article>
+
+    <article class="behavior" id="lan">
+      <div class="id">F26.lan-http-origin · Launcher modes and runtimes</div>
+      <h2>OpenHands from another machine</h2>
+      <p class="promise">OpenHands works when you open it over plain HTTP from another machine on your network or VPN, not only at localhost.</p>
+      <p><span class="status ok">R1–R4 passing</span><span class="meta">fixed by <a href="https://github.com/OpenHands/OpenHands/pull/19732">#19732</a> (conversations) and <a href="https://github.com/OpenHands/OpenHands/pull/18583">#18583</a> (copy)</span></p>
+
+      <h3>Why it matters</h3>
+      <p>Browsers treat <code>http://localhost</code> as a secure place and <code>http://100.64.0.7</code> as not, and quietly remove some features there: random UUIDs, the clipboard, service workers. Code that assumes them breaks only for people who run OpenHands on a home server or over Tailscale, and every developer test passes. That happened: releases 1.35.0 to 1.40.0 could not start a conversation that way (<a href="https://github.com/OpenHands/OpenHands/issues/19514">#19514</a>).</p>
+
+      <h3>Rules</h3>
+      <ol class="rules">
+        <li><span class="r">R1</span>Home loads without an error.</li>
+        <li><span class="r">R2</span>A new conversation starts from the composer, and the agent's reply streams in without a reload.</li>
+        <li><span class="r">R3</span>Copy buttons copy, show “Copied to clipboard”, and raise no error.</li>
+        <li><span class="r">R4</span>Any feature that needs a secure context has a working fallback here.</li>
+      </ol>
+
+      <h3>Examples</h3>
+      <div class="ex"><b>The home server.</b> Ade runs OpenHands on a small box in the closet and opens it from a laptop at <code>http://homebox:3000</code>. He asks the agent for the word “pong”; the reply streams in. He copies his own message with the copy button and pastes it into a note.</div>
+      <div class="ex"><b>How verify sees it without a network.</b> Each run's browser resolves the name <code>lan.openhands.test</code> to its own machine. The page loads over plain HTTP at a name that isn't localhost, so the browser treats it as insecure, exactly as at Ade's laptop. The check first confirms the page really is insecure; if it isn't, the test proves nothing and stops.</div>
+
+      <h3>Not promised</h3>
+      <ul>
+        <li>The host must be allowed: OpenHands answers “Forbidden” to a host name it was not told to trust (<code>OH_ALLOWED_HOSTS</code>).</li>
+        <li>This card is about plain HTTP inside your own network, not about exposing OpenHands to the internet.</li>
+      </ul>
+
+      <h3>Checks</h3>
+      <table class="fit check">
+        <tr><td>guard</td><td>at the LAN origin: <code>isSecureContext</code> is false, <code>crypto.randomUUID</code> and <code>navigator.clipboard</code> are undefined</td></tr>
+        <tr><td>R1–R2</td><td>start a conversation “Reply with the single word: pong” → finished, reply visible without reload, no app errors, status not Disconnected</td></tr>
+        <tr><td>R3</td><td>copy the last user message → button reads “Copied to clipboard” at once; clipboard holds the message; no page errors</td></tr>
+        <tr><td>R4</td><td>for each change that adds a secure-context API: drive its control here too</td></tr>
+      </table>
+      <details><summary>The map text this card came from</summary><pre>- `F26.lan-http-origin`: the app works when opened over plain HTTP at a host that is not loopback (a LAN or VPN address), where the page is not a secure context and `crypto.randomUUID`, `navigator.clipboard` and service workers do not exist: Home loads, a new conversation starts from the composer, the agent&#x27;s reply streams in over the socket, and the page raises no error.</pre></details>
+    </article>
+
+    <h2>What changed, side by side</h2>
+    <div class="compare">
+      <div><h4>Map bullet</h4>One sentence holds the promise, the test ids, exact strings, the recipe's preconditions and the open bug. Correct and complete, for an agent.</div>
+      <div><h4>Card</h4>The promise first. Rules a person can check by hand. Stories with real values. The bug sits in Status, so the rule keeps saying what should happen. The recipe stays, one row per rule.</div>
+    </div>
+
+  </div>
+</body>
+</html>

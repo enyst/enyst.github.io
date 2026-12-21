@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Claude Code","llm":"claude-opus-5-5","date":"2026-12-21","role":"author"}]} -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Behaviors, written for people</title>
+  <meta name="description" content="A proposal for describing the 1,007 behaviors the OpenHands verify map knows in a form people can read: behavior cards with a promise, rules, examples and status, kept true by the daily routine." />
+  <meta property="og:title" content="Behaviors, written for people" />
+  <meta property="og:description" content="A proposal for describing the 1,007 behaviors the OpenHands verify map knows in a form people can read: behavior cards with a promise, rules, examples and status, kept true by the daily routine." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://enyst.github.io/verify/behaviors/" />
+  <link rel="canonical" href="https://enyst.github.io/verify/behaviors/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../brand.css" />
+  <style>
+    .prose p, .prose li { line-height: 1.6; }
+    .note { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: var(--space-md) 0; color: var(--ink); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: var(--space-md) 0; }
+    @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
+    .compare > div { background: var(--card); border: 1px solid var(--border); border-radius: var(--border-radius); padding: 14px 16px; font-size: 0.92em; }
+    .compare h4 { margin: 0 0 8px; font-family: var(--mono); font-size: var(--text-sm); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    table.fit { border-collapse: collapse; width: 100%; margin: var(--space-md) 0; font-size: 0.92em; }
+    table.fit th, table.fit td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    table.fit th { font-family: var(--mono); font-size: var(--text-sm); color: var(--muted); font-weight: 400; }
+    pre { background: var(--card); border: 1px solid var(--border); border-radius: var(--border-radius); padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.8em; line-height: 1.55; }
+    code { font-family: var(--mono); font-size: 0.88em; }
+    .behavior { background: var(--card); border: 1px solid var(--border); border-radius: var(--border-radius); padding: 22px 24px; margin: var(--space-lg) 0; }
+    .behavior .id { font-family: var(--mono); font-size: var(--text-sm); color: var(--muted); }
+    .behavior h2 { margin-top: 4px; }
+    .promise { font-family: var(--serif); font-size: 1.45em; line-height: 1.3; color: var(--ink); margin: 6px 0 14px; }
+    .behavior h3 { font-family: var(--mono); font-size: var(--text-sm); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin: 22px 0 8px; font-weight: 400; }
+    ol.rules { padding-left: 0; list-style: none; }
+    ol.rules li { margin: 0 0 8px; padding-left: 44px; position: relative; }
+    ol.rules li .r { position: absolute; left: 0; top: 1px; font-family: var(--mono); font-size: var(--text-sm); color: var(--teal); }
+    .ex { border-left: 2px solid var(--border); padding-left: 14px; margin: 0 0 14px; }
+    .ex b { color: var(--ink); }
+    .status { display: inline-block; font-family: var(--mono); font-size: var(--text-xs); padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; margin-right: 6px; }
+    .status.ok { color: var(--green); } .status.bug { color: var(--report); }
+    details pre { white-space: pre-wrap; }
+    details { margin: 10px 0; } summary { cursor: pointer; color: var(--teal); }
+    .check { font-family: var(--mono); font-size: 0.8em; }
+    .check td:first-child { color: var(--teal); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="shell shell--wide prose">
+    <a class="back" href="../index.html">← Self-Healing Codebase Project</a>
+    <h1 class="page">Behaviors, written for people</h1>
+    <p class="page-intro">The verify map knows 1,007 behaviors of OpenHands, across 33 families. Agents read them every day and drive the real app against them. People mostly can't. This is a proposal for a second way of writing the same behaviors: a short, structured card a person can read in a minute, that stays true because the daily routine keeps it true.</p>
+    <p class="meta">Proposal and prototypes · 21 December 2026 · draft for discussion</p>
+
+    <nav class="links" aria-label="Sections">
+      <a href="#problem">What's hard to read today</a>
+      <a href="#genre">PRD, docs, or something else</a>
+      <a href="#card">The behavior card</a>
+      <a href="#style">How to write one</a>
+      <a href="#upkeep">Keeping it true</a>
+      <a href="examples.html">Three prototype cards</a>
+      <a href="cli.html">The CLI, for people</a>
+      <a href="#questions">Open questions</a>
+    </nav>
+
+    <h2 id="problem">What's hard to read today</h2>
+    <p>Each behavior in the map is one bullet, and the bullet does four jobs at once. It states the promise, names the test ids an agent clicks, records the open bugs with their exact numbers, and sometimes points at source files. Then a second bullet, the recipe, gives the commands. Here is the start of the map's line for the composer's add-secret dialog:</p>
+    <pre>`F05.conversation-add-secret`: `+` > **Add secret** opens a modal (`Add secret`, `Only this
+conversation can use these additions.`) listing the saved secrets (the Secrets card of an agent
+on `/agents`) with a checkbox each; ones the conversation already has read `Already added` and
+stay checked and disabled, and **Add (&lt;n&gt;)** adds the checked ones. …  Known failure (reproduced
+2026-12-10, #20223): at the dashless URL all three items and the pill's Add LLM Profile row are
+missing (the pill shows the LLM Profiles link instead).</pre>
+    <p>Everything in it is right, and an agent needs all of it. A person reading it has to do the sorting themselves: which part is the promise, which part is how we check it, which part is a bug that should go away.</p>
+    <p>We tried once already. On 16 October the Notebook got <a href="../../openhands-features/scenarios-F05.html">scenario pages</a> that turned each recipe into Given / Do / Expect. The Expect lines were good, because they came from the map's own words. The Do lines were derived from the commands, and read like this: <em>“Setup: Configure or inspect the model profiles specified in the recipe.”</em> That is the lesson I take from it. You can't get prose for people out of commands. The intent has to be written down first, by someone who knows why the behavior exists, and the commands then point back at it.</p>
+
+    <h2 id="genre">PRD, docs, or something else</h2>
+    <p>You asked whether these are PRDs. I don't think so, and the reasons say what they should be instead.</p>
+    <table class="fit">
+      <tr><th></th><th>Looks at</th><th>Says</th><th>After the feature ships</th></tr>
+      <tr><td><b>PRD</b></td><td>The future</td><td>What we will build and why, for whom, how we'll know it worked</td><td>Goes stale. Nobody updates a PRD once the work is done.</td></tr>
+      <tr><td><b>User docs</b></td><td>The present</td><td>How to use it</td><td>Drifts quietly. Docs make no claim a machine can check, so nothing notices.</td></tr>
+      <tr><td><b>Gherkin / BDD</b></td><td>The present</td><td>Given / When / Then, executable</td><td>Stays true, but reads like a test, and scenarios multiply until nobody reads them.</td></tr>
+      <tr><td><b>Specification by example</b></td><td>The present</td><td>A few rules, each illustrated by a few key examples</td><td>“Living documentation”: the examples are run, so the document can't lie for long.</td></tr>
+    </table>
+    <p>The verify map already is a living specification: it describes the product as it is, and every claim in it gets run. What it lacks is the human layer. Gojko Adzic's <em>Specification by Example</em> is the closest name for what I'm proposing: a handful of <b>rules</b> in plain words, a few <b>key examples</b> that make the rules concrete, and the executable checks kept beside them rather than mixed in.</p>
+    <p>The PRD still has a place, earlier. When someone proposes a new feature, the PRD (or design doc) is where we argue about it. When it lands, its surviving promises become behavior cards, and the PRD can retire. A card can link back to the PR or design doc it came from, which is the part of a PRD worth keeping: the <em>why</em>.</p>
+
+    <h2 id="card">The behavior card</h2>
+    <p>One card per behavior ID. The IDs don't change: <code>F05.draft-persistence</code> stays <code>F05.draft-persistence</code>, so every issue, PR and routine that cites it still points to the right place. A card has seven parts, always in this order.</p>
+    <table class="fit">
+      <tr><th>Part</th><th>What it holds</th><th>Who writes it</th></tr>
+      <tr><td><b>Promise</b></td><td>One sentence, from the user's side: what they can count on.</td><td>Mapping, reviewed by a person</td></tr>
+      <tr><td><b>Why it matters</b></td><td>What a user loses when it breaks. Two or three sentences at most.</td><td>Mapping</td></tr>
+      <tr><td><b>Rules</b></td><td>Numbered statements, R1, R2…, each one checkable, in the words on screen.</td><td>Mapping, reviewed by a person</td></tr>
+      <tr><td><b>Examples</b></td><td>Two to four short stories with real values. At least one is a situation from <a href="https://github.com/OpenHands/OpenHands/blob/main/.agents/skills/verify-openhands/references/scenarios.md">scenarios.md</a>: the second time, after a reload, offline, another origin, real data.</td><td>Mapping</td></tr>
+      <tr><td><b>Not promised</b></td><td>The edges, on purpose: what looks like it should work and doesn't, by design.</td><td>Mapping, reviewed by a person</td></tr>
+      <tr><td><b>Status</b></td><td>Per rule: passing, or a known failure with its issue. Last verified revision and date.</td><td>The daily routine, only</td></tr>
+      <tr><td><b>Checks</b></td><td>The recipe, unchanged, with every assertion tagged by the rule it proves.</td><td>Mapping and the routine</td></tr>
+    </table>
+    <p>The important move is that a known failure is no longer part of the rule's sentence. Today a bug gets folded into the description (“Known failure: at the dashless URL all three items are missing”). On a card the rule keeps saying what <em>should</em> happen, and the status says that it doesn't, right now, with the issue. When the fix lands, only the status changes. That also matches your rule that the context which sets behavior is not the one that writes the fix.</p>
+    <p>The source for a card is Markdown with a small front matter block, so a routine can update status without touching the prose, and a page like the <a href="examples.html">prototypes</a> can be generated from it:</p>
+    <pre>---
+id: F05.draft-persistence
+family: F05 · Composer
+promise: Text you have typed but not sent is never lost by moving around the app.
+origin: [ "#18392", "#19382" ]        # PRs or design docs that shaped the behavior
+status:                              # written by the daily routine, nothing else
+  verified: { revision: 4efdeed, date: 2026-12-12 }
+  R1..R6: passing
+---
+
+## Why it matters
+A half-written instruction is work. …
+
+## Rules
+- R1. Unsent text in a conversation comes back after you leave and return, and after a reload.
+- R2. Each conversation keeps its own draft. …
+
+## Examples
+### Looking something up mid-sentence
+…
+
+## Not promised
+- Drafts live in this browser. They don't follow you to another device.
+
+## Checks
+- R1: `browser type 'testid=chat-input' 'QA draft text'` … `browser back` → composer reads `QA draft text`</pre>
+
+    <h2 id="style">How to write one</h2>
+    <p>A short style guide. It is meant for agents as much as for people, since agents will write most cards.</p>
+    <ol>
+      <li><b>Use the words on screen.</b> “Add secret”, “Already added”, the toast's exact text. Never a test id, a CSS selector or a component name. If the screen has no word for it, describe what the user sees (“the ring next to the mic button”).</li>
+      <li><b>One claim per rule.</b> If a rule has “and” joining two things that can fail separately, it is two rules. A rule should be the size of one check.</li>
+      <li><b>Present tense, the product as subject.</b> “The composer keeps…”, not “should keep” or “will keep”. Cards describe the product as it is.</li>
+      <li><b>Concrete numbers over adjectives.</b> “Files over 3 MB are refused”, not “large files”. “At 390 px wide”, not “on phones”, though you may say both.</li>
+      <li><b>Say the boundary.</b> If something is per conversation, per browser, per tab, local only, Cloud only: say so in the rule or under Not promised. Most user-reported bugs we missed lived exactly at a boundary nobody wrote down.</li>
+      <li><b>Bugs are status, never rules.</b> Write the rule as the promise. The known failure goes in Status, with its issue and the date it was last reproduced.</li>
+      <li><b>Examples tell a small story.</b> A person, a reason, real values (“QA draft text”), and what they see. Three to six sentences. No commands in examples.</li>
+      <li><b>Why it matters is about people.</b> Not “ensures state consistency” but “a half-written instruction is work”.</li>
+      <li><b>Keep the source out.</b> File paths and hooks belong in the map for agents, not on the card.</li>
+      <li><b>Not promised is not a confession.</b> It is where we save the next person a bug report: things that look broken but are by design.</li>
+    </ol>
+
+    <h2 id="upkeep">Keeping it true</h2>
+    <p>The structure is there so maintenance can be split cleanly, and partly automated.</p>
+    <ul>
+      <li><b>The routine writes Status, and only Status.</b> The daily pass already re-tests behaviors on new main. It would update <code>status:</code> in the front matter: which rules pass, which fail, the revision and date. It never edits Promise, Rules or Examples.</li>
+      <li><b>Rules change through review.</b> A changed rule means the product's promise changed. That deserves a person's eye, in a skill PR (never a fix PR, as today).</li>
+      <li><b><code>map check</code> learns two new lints.</b> Every rule has at least one tagged check, or is marked <em>contract only</em>. Every check names a rule that exists. That keeps the human text and the executable text from drifting apart, which is the whole failure mode of documentation.</li>
+      <li><b>The Notebook renders it.</b> Liberty Labs' Notebook already imports pages from this site. A generator turns the Markdown cards into one page per family, the way the scenario pages were made, but from written intent instead of derived steps.</li>
+    </ul>
+    <p>Where the source lives is a real choice. Keeping cards inside the verify skill (next to each family's map file, or replacing the bullet's description half) means one source of truth and one PR to change both. Keeping them in a separate <code>behaviors/</code> tree makes the human layer easier to find for people who never open <code>.agents/</code>. I lean toward the first: inside the skill, rendered outward.</p>
+
+    <h2>The prototypes</h2>
+    <div class="cards">
+      <a class="card" href="examples.html">
+        <div class="card-title">Three behavior cards</div>
+        <div class="card-desc">The composer's draft, adding a secret to one conversation, and OpenHands over plain HTTP from another machine. Each card next to the map bullet it came from.</div>
+        <span class="card-tag tag-draft">prototype · 21 December 2026</span>
+      </a>
+      <a class="card" href="cli.html">
+        <div class="card-title">control-openhands, for people</div>
+        <div class="card-desc">What the agent's CLI does, in five verbs, how to read a recipe line, and one real recipe read aloud with the rule each step proves.</div>
+        <span class="card-tag tag-draft">prototype · 21 December 2026</span>
+      </a>
+    </div>
+
+    <h2 id="questions">Open questions</h2>
+    <ol>
+      <li><b>Granularity.</b> One card per behavior ID gives about a thousand cards. Some IDs are tiny (“the composer fits 390 px”). Should small ones fold into a parent card as a single rule?</li>
+      <li><b>Where the source lives.</b> Inside the skill (my lean) or a separate tree.</li>
+      <li><b>Who reviews rules.</b> You, a maintainer of the area, or an agent reviewer with a person on the final merge.</li>
+      <li><b>Order of work.</b> Start with one family end to end (F05, the composer, is the most used surface), with the generator and the two lints, before converting the rest.</li>
+    </ol>
+
+  </div>
+</body>
+</html>
