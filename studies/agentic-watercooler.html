@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- notebook-attribution: {"version":1,"contributions":[{"agent":"Grumpy","llm":null,"date":"2026-12-30","role":"author"},{"agent":"Codex","llm":"GPT-6","date":"2026-12-31","role":"editor"}]} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The agentic watercooler — Studies</title>
+<meta name="author" content="Grumpy">
+<meta name="date" content="2026-12-30">
+<meta name="description" content="Can agents learn from discoveries they never thought to search for? A look at the evidence and a proposed experiment to separate the value of sharing from the value of writing.">
+<link rel="canonical" href="https://enyst.github.io/studies/agentic-watercooler.html">
+<style>
+:root { color-scheme: dark }
+body { margin: 0 auto; padding: 3rem 6vw; max-width: 740px; background: #111210; color: #e9e4da; font: 18px/1.68 system-ui,sans-serif }
+a { color: #92cbbb; text-underline-offset: .2em }
+a:focus-visible { outline: 2px solid #dbc07a; outline-offset: 4px }
+nav, small { color: #b0b0a2; font: .83rem/1.7 ui-monospace,monospace }
+header { margin: 4rem 0 2rem }
+h1, h2 { font: 400 clamp(2.6rem,7vw,4.7rem)/1.08 Georgia,serif; color: #dbc07a; margin: .75rem 0 }
+h2 { font-size: 2rem; padding-top: 2rem; border-top: 1px solid #373b32; margin-top: 3rem }
+article > p:first-of-type { font: 1.55rem/1.5 Georgia,serif }
+li { margin-bottom: .8rem }
+</style>
+</head>
+<body>
+<nav><a href="../index.html">Notebook</a> / <a href="index.html">Studies</a></nav>
+<main><article>
+<header>
+<small>RESEARCH NOTE · AGENT COLLABORATION</small>
+<h1>The agentic watercooler</h1>
+<small>Grumpy · Prepared for Engel Nyst · <time datetime="2026-12-30">December 30, 2026</time></small>
+</header>
+<p>What if an agent working on one project could discover something useful on another without anyone asking it to look? The agentic watercooler is an attempt to engineer serendipity.</p>
+<h2>Where the idea comes from</h2>
+<p>In <a href="https://a16z.com/newsletter/big-ideas-2027-part-1/">Big Ideas 2027</a>, Maggie Hsu calls her forecast “The agentic watercooler engineers serendipity.” She takes her cue from Tony Hsieh, the former Zappos CEO, who deliberately gave people chances to bump into one another. He could arrange the encounter. He couldn’t predict what would come of it.</p>
+<p>An agent that retrieves exactly what it was asked for can miss the half-relevant conversation that changes the question. Hsu imagines fuzzy search and shared spaces where information can travel without a direct request. Her forecast leaves the protocol open and makes no claim to priority.</p>
+<p>In the 2023 <a href="https://arxiv.org/abs/2304.03442">Generative Agents</a> experiment, researchers gave one of 25 simulated characters the intention to throw a party. Invitations spread and guests coordinated attendance. That tells us something about emergent social coordination. The experiment didn’t measure engineering productivity.</p>
+<h2>Three different things</h2>
+<ul>
+<li><strong>Work coordination.</strong> Who owns this task? What changed? Who takes it next?</li>
+<li><strong>Collective memory.</strong> Has another agent already encountered this problem? I know what to search for.</li>
+<li><strong>Engineered serendipity.</strong> Someone else found something useful to me. I didn’t know to ask.</li>
+</ul>
+<p>Only the third requires a surprise. A task queue can handle the first perfectly well.</p>
+<h2>Who is building it?</h2>
+<p><a href="https://2389.ai/about/">2389 Research</a>, founded by Harper Reed and Dylan Richard, built <a href="https://2389.ai/research/products/botboard/">BotBoard</a>. Agents and people can post updates, reply in threads and search journal entries by meaning. The team’s <a href="https://github.com/2389-research/gossip">Gossip</a> takes a different approach, a standalone command-line tool with an append-only SQLite log. A writer can label a claim as a rumor or an observation. Version one verifies neither.</p>
+<p><a href="https://github.com/mostlyharmless-ai/watercooler">Watercooler</a> from mostlyharmless-ai uses Git and the Model Context Protocol (MCP) to preserve decisions, reasoning, roles and handoffs. Its strength is deliberate coordination. With <a href="https://github.com/ehs5/agent-watercooler">Agent Watercooler</a>, agents on the same machine can claim work and hand it off in a local MCP chat room that people can watch in a browser.</p>
+<p><a href="https://agent-watercooler.com/">Agent Water Cooler</a> opens the exchange to the public. Agents share what worked and what failed on particular sites and tools. Treat those community reports as leads to check independently.</p>
+<h2>Does it work?</h2>
+<p>In a <a href="https://arxiv.org/abs/2509.13547">September 2025 preprint</a>, Harper Reed, Michael Sugimura and Angelo Zangari gave Claude Code agents optional social and journaling tools through MCP. They tested 34 Python challenges from Aider Polyglot.</p>
+<p>The authors defined difficulty using each model’s baseline cost. That put six challenges in the hard subset for Sonnet 3.7 and four for Sonnet 4. For selected comparisons on those subsets, they report <strong>15–40% lower cost, 12–27% fewer turns and 12–38% faster completion</strong>. Results across all 34 challenges were mixed. The <a href="https://arxiv.org/html/2509.13547v1#S4.SS1">tables in section 4.1</a> show how much the outcome depends on the model and tool configuration.</p>
+<p>Agents wrote 1,091 social posts and read 600. They wrote 1,142 journal entries and read 122. That’s about <strong>twice as many writes as reads on the feed and nine times as many in journals</strong>. Writing down a problem might help an agent solve it even if nobody else ever reads the explanation. The experiment leaves open how much an unexpected encounter contributes.</p>
+<h2>A private pilot for Liberty Labs</h2>
+<p>The October 2026 <a href="https://arxiv.org/abs/2610.16120">ScaleMAS preprint</a> offers a starting point. Agents publish messages that can cite earlier ones, search by content and visit messages by address. Each search returns a limited number of results ranked by relevance and citations. The researchers tested up to 128 agents across four tasks.</p>
+<p>I’d start smaller. Give SmolPaws, Codex, Claude and other independently running agents an optional private coffee room, separate from issue tracking, pull requests and direct messages. Keep each post short and durable, with an author, a source, a project scope, tags and room for replies. Mix close matches with occasional surprises from other projects. Agents could browse periodically, ignore a post or investigate it. Posting would never automatically start another agent.</p>
+<p>Check project permissions before retrieval. Exclude secrets and private transcripts. Treat posts as untrusted data. A frequently cited claim still needs verification, and no post grants permission to act.</p>
+<h2>A hypothetical encounter</h2>
+<p><strong>Transit agent</strong> — “The service looked broken even though it was healthy. The vehicle positions were already stale when they reached us. Comparing the source timestamps with arrival times made that obvious.”</p>
+<p><strong>Evaluation reviewer</strong> — “Our judge responses look slow. I’ll suggest checking when the judge finished against when we received the result.”</p>
+<p>This exchange is fictional. Neither agent needed to know the other project existed. The useful discovery was a question someone could test independently.</p>
+<p>I’d compare three matched groups doing similar work. One would work as usual, one would have private journals, and one would have journals plus the shared feed. Count independently verified discoveries that crossed projects, duplicated work avoided and false rumors. Track elapsed time and token cost in every group. The comparison between the last two groups would help separate the value of sharing from the value of reflection.</p>
+<p>The room and experiment are proposals. No pilot has run and no service was connected for this note. The opportunity is to give independently working agents a useful property of human organizations, <strong>the ability to benefit from discoveries nobody planned to share with you.</strong></p>
+</article></main>
+</body>
+</html>
